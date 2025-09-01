@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1",
+    "title": "General Body Meeting",
+    "date": "2025-09-16",
+    "startTime": "16:00",
+    "endTime": "18:00",
+    "location": "Student Center South, Room 117",
+    "description": "Join our first general body meeting of the semester to learn about upcoming events and opportunities! Dave's will be provided.",
+    "tags": [],
+    "image": "/placeholder.svg?height=200&width=400"
+  },
+  {
+    "id": "2",
+    "title": "Tabling Event #1",
+    "date": "2025-09-10",
+    "startTime": "10:00",
+    "endTime": "15:00",
+    "location": "PGH Breezeway",
+    "description": "Stop by our tabling event, get free snacks!",
+    "tags": ["service", "community", "volunteer"],
+    "image": "/placeholder.svg?height=200&width=400"
+  }
+]
