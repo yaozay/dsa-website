@@ -23,6 +23,11 @@
    ```bash
    npm install
    ```
+5. **Run locally**
+
+   ```bash
+   npm run dev
+   ```
 
 ---
 
