@@ -73,7 +73,7 @@ const testimonials = [
     rating: 5
   },
   {
-    quote: "I've made lifelong friends while making a real difference in our Houston community.",
+    quote: "I made lifelong friends while making a real difference in our Houston community.",
     author: "Taylor R.",
     role: "Sophomore",
     rating: 5
