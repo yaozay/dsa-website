@@ -19,8 +19,8 @@ export function Navigation() {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+      <div className="container mx-auto px-4 h-22"> {/* Increased height from h-16 to h-20 */}
+        <div className="flex h-full items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
             <Image
@@ -32,16 +32,22 @@ export function Navigation() {
             />
           </Link>
 
+         
           {/* Desktop Navigation */}
-          <div className="hidden items-center space-x-6 md:flex">
-            {navigationItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium transition-colors hover:text-dsa-red focus:text-dsa-red focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2"
-              >
-                {item.name}
-              </Link>
+          <div className="hidden items-center md:flex">
+            {navigationItems.map((item, index) => (
+              <div key={item.name} className="flex items-center">
+                <Link
+                  href={item.href}
+                  className="text-lg font-medium transition-colors hover:text-dsa-red focus:text-dsa-red focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2"
+                >
+                  {item.name}
+                </Link>
+                {/* Add a vertical bar except after the last item */}
+                {index < navigationItems.length - 1 && (
+                  <span className="mx-4 h-6 w-px bg-gray-300"></span>
+                )}
+              </div>
             ))}
           </div>
 
