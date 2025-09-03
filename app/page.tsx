@@ -83,7 +83,8 @@ const testimonials = [
 const stats = [
   { number: "100+", label: "Active Members" },
   { number: "10+", label: "Events This Year" },
-  { number: "2+", label: "Years at UH" }
+  { number: "2+", label: "Years at UH" },
+  { number: "500+", label: "Students / Faculty Reached out to" }
 ]
 
 export default function HomePage() {
@@ -116,14 +117,13 @@ export default function HomePage() {
               <div className={`space-y-6 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 
                 
-                <h1 className="text-center text-4xl font-extralight tracking-tight lg:text-6xl font-heading leading-tight lg:text-left">
-                  Building bridges through{" "}
-                  <span className="inline-block whitespace-nowrap bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] 
-                                  bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient font-light leading-normal pb-1">
-                    dialogue
-                  </span>{" "}
-                  at University of Houston
-                </h1>
+              <h1 className="text-center text-4xl font-extralight tracking-tight lg:text-6xl font-heading leading-tight lg:text-left">
+                Connections begin with{" "}
+                <span className="inline-block whitespace-nowrap bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] 
+                                bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient font-light leading-normal pb-1">
+                  conversations
+                </span>
+              </h1>
                 
                 <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl">
                   We're a student-led community hosting conversations, service projects, and leadership workshops open
