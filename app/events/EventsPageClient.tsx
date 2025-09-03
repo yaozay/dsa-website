@@ -15,8 +15,22 @@ import Link from "next/link"
 import Image from "next/image"
 import eventsData from "@/data/events.json"
 
+// Define a type for the event
+type Event = {
+  id: string
+  title: string
+  date: string
+  startTime: string
+  endTime: string
+  location: string
+  description: string
+  tags: string[]
+  image: string
+  isPast?: boolean // Optional property for events without isPast
+}
+
 // Extended events data with past events for demonstration
-const allEvents = [
+const allEvents: Event[] = [
   ...eventsData,
   // Past events
   {
@@ -55,7 +69,6 @@ const allEvents = [
     image: "/placeholder.svg?height=200&width=400",
     isPast: true,
   },
-
 ]
 
 type FilterType = "all" | "this-month" | "next-month"
