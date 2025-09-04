@@ -153,7 +153,7 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-br from-dsa-red to-dsa-red/80 rounded-3xl transform rotate-6 opacity-20"></div>
                   <div className="relative bg-white p-2 rounded-3xl shadow-2xl">
                     <Image
-                      src="/dsagbm.jpg"
+                      src="/dsagbm.JPG"
                       alt="Students engaged in dialogue on UH campus"
                       width={600}
                       height={500}
