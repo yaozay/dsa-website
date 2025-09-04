@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const impactAreas = [
   {
     icon: Calendar,
-    title: "Event Programming",
+    title: "Event Programming!!!",
     description: "Fund dialogue nights, workshops, and community events that bring students together.",
     examples: ["Guest speaker fees", "Event materials and supplies", "Refreshments for participants"],
   },
