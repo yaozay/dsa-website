@@ -159,6 +159,7 @@ export default function HomePage() {
                       height={500}
                       className="rounded-2xl shadow-2xl"
                       priority
+                      unoptimized
                     />
                   </div>
                 </div>
