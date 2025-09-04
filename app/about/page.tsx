@@ -165,27 +165,7 @@ export default function AboutPage() {
 
         
 
-        
 
-        {/* Call to Action */}
-        <section className="py-16 lg:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">Ready to Get Involved?</h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Join our community of engaged students working to make a positive difference at UH and beyond.
-              </p>
-              <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-                <Button asChild size="lg" className="bg-dsa-red hover:bg-dsa-red/90">
-                  <Link href="/contact">Join DSA</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link href="/events">View Upcoming Events</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />
