@@ -16,9 +16,13 @@ export function AnnouncementBanner() {
         <div className="flex items-center justify-between py-3">
           <div className="flex items-center space-x-4">
             <div className="text-sm font-medium">
-              🎉 Next Event: General Body Meeting | Sep 9, 6:00 PM
+              🎉 Next Event: General Body Meeting | Sep 9, 4:30 PM
             </div>
-            <Link href="/events">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLScmoDPlPgBanm9-u1Vg7lQdKRiUH8U-K_kYDsC2eD_QBVT7TA/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Button
                 variant="outline"
                 size="sm"
@@ -26,12 +30,12 @@ export function AnnouncementBanner() {
               >
                 RSVP
               </Button>
-            </Link>
+            </a>
           </div>
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setIsVisible(false)}
+            onClick={() => setIsVisible(true)}
             className="text-white hover:bg-white/20"
             aria-label="Dismiss announcement"
           >
