@@ -32,15 +32,13 @@ export function AnnouncementBanner() {
               </Button>
             </a>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsVisible(true)}
-            className="text-white hover:bg-white/20"
-            aria-label="Dismiss announcement"
+          <button
+            onClick={() => setIsVisible(false)} // Close the banner when clicked
+            className="text-white hover:text-gray-300"
+            aria-label="Close"
           >
-            <X className="h-4 w-4" />
-          </Button>
+            <X size={20} />
+          </button>
         </div>
       </div>
     </div>
