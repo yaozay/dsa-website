@@ -8,7 +8,7 @@ type Props = { images: Img[]; className?: string };
 
 export function ImageSlider({ images, className = "" }: Props) {
   const [idx, setIdx] = useState(0);
-  const [paused, setPaused] = useState(false); // NEW
+  const [paused, setPaused] = useState(false); 
   const n = images.length;
   if (n === 0) return null;
 
