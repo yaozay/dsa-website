@@ -218,99 +218,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Upcoming Events */}
-        <section className="py-16 bg-dsa-light-gray lg:py-24">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-12">
-              <div>
-                <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">
-                  Upcoming <span className="text-dsa-red">Events</span>
-                </h2>
-                <p className="text-lg text-muted-foreground">Join us for our next activities and discussions.</p>
-              </div>
-              <Button asChild variant="outline" className="border-2 border-dsa-red text-dsa-red hover:bg-dsa-red hover:text-white transition-all duration-300">
-                <Link href="/events">
-                  View All Events
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
-            </div>
-            
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {upcomingEvents.map((event) => (
-                <Card key={event.id} className="group overflow-hidden hover:shadow-lg transition-all duration-500 hover:-translate-y-2">
-                  <div className="relative h-48">
-                    <Image src={event.image || "/placeholder.svg"} alt={event.title} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Calendar className="h-4 w-4 text-dsa-red" />
-                      <span className="text-sm text-muted-foreground">
-                        {new Date(event.date).toLocaleDateString()} • {event.startTime}
-                      </span>
-                    </div>
-                    <CardTitle className="text-lg group-hover:text-dsa-red transition-colors duration-300">{event.title}</CardTitle>
-                    <CardDescription className="text-sm text-muted-foreground">{event.location}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm mb-4 leading-relaxed">{event.description}</p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {event.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary" className="text-xs bg-dsa-red/10 text-dsa-red border border-dsa-red/20">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                    <Button asChild size="sm" className="w-full bg-dsa-red hover:bg-dsa-red/90">
-                      <Link href="/events">Details</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Get Involved */}
-        <section className="py-16 lg:py-24">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">
-                Get <span className="text-dsa-red">Involved</span>
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                There are many ways to be part of our community and make a difference.
-              </p>
-            </div>
-            
-            <div className="grid gap-8 md:grid-cols-3">
-              {getInvolvedOptions.map((option) => {
-                const Icon = option.icon
-                return (
-                  <Card key={option.title} className="group text-center border-2 hover:border-dsa-red/20 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
-                    <CardHeader>
-                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10 group-hover:scale-110 transition-transform duration-300">
-                        <Icon className="h-8 w-8 text-dsa-red" />
-                      </div>
-                      <CardTitle className="text-xl text-dsa-charcoal">{option.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <CardDescription className="text-base leading-relaxed">{option.description}</CardDescription>
-                      <Button asChild className="bg-dsa-red hover:bg-dsa-red/90 group/btn">
-                        <Link href={option.href}>
-                          {option.cta}
-                          <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                        </Link>
-                      </Button>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
+      
         {/* Testimonials */}
         <section className="py-16 bg-dsa-light-gray lg:py-24">
           <div className="container mx-auto px-4">
@@ -355,44 +263,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="py-16 lg:py-24 bg-gradient-to-br from-dsa-red to-dsa-red/90 text-white relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}></div>
-          </div>
-          
-          <div className="container mx-auto px-4 text-center relative">
-            <h2 className="text-4xl lg:text-5xl font-light mb-6">
-              Ready to make a <span className="font-bold">difference?</span>
-            </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
-              Join hundreds of UH students who are building bridges, serving communities, and developing leadership skills that last a lifetime.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg"
-                className="bg-white text-dsa-red hover:bg-gray-100 px-8 py-4 text-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
-                asChild
-              >
-                <Link href="/contact">
-                  Join DSA Today
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg"
-                className="border-2 border-white text-white hover:bg-white hover:text-dsa-red px-8 py-4 text-lg transition-all duration-300"
-                asChild
-              >
-                <Link href="/contact">Contact Us</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
+       
       </main>
 
       <Footer />
