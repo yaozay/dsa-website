@@ -11,6 +11,7 @@ import Link from "next/link"
 import Image from "next/image"
 import eventsData from "@/data/events.json"
 import { useState, useEffect } from "react"
+import { ImageSlider } from "@/components/ImageSlider"
 
 const pillars = [
   {
@@ -152,20 +153,16 @@ export default function HomePage() {
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-dsa-red to-dsa-red/80 rounded-3xl transform rotate-6 opacity-20"></div>
                   <div className="relative bg-white p-2 rounded-3xl shadow-2xl">
-                    <Image
-                      src="/dsagbm.JPG"
-                      alt="Students engaged in dialogue on UH campus"
-                      width={600}
-                      height={500}
-                      className="rounded-2xl shadow-2xl"
-                      priority
-                      unoptimized
+                    <ImageSlider
+                      images={[
+                        { url: "/dsagbm.JPG", alt: "DSA members engaging in dialogue" },
+                        { url: "/dsalogo.png", alt: "DSA community service event" },
+                        { url: "image_1.jpg", alt: "Officer"}
+                      ]}
+                      className = "aspect-[6/5]"
                     />
                   </div>
                 </div>
-                
-    
-               
               </div>
             </div>
           </div>
