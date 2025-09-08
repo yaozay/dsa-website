@@ -1,101 +1,79 @@
+
+import Image from "next/image"
 import Link from "next/link"
 import { Instagram, Linkedin } from "lucide-react"
 
-/*
-const quickLinks = [
-  { name: "About", href: "/about" },
+
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about" },
   { name: "Events", href: "/events" },
   { name: "Contact", href: "/contact" },
   { name: "Donate", href: "/donate" },
-
 ]
-*/
-const socialLinks = [
-  {
-    name: "Instagram",
-    href: "https://instagram.com/uh-dsa",
-    icon: Instagram,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://linkedin.com/company/dsauh",
-    icon: Linkedin,
-  },
 
+const socialLinks = [
+  { name: "Instagram", href: "https://instagram.com/uh-dsa", icon: Instagram },
+  { name: "LinkedIn", href: "https://linkedin.com/company/dsauh", icon: Linkedin },
+  
 ]
 
 export function Footer() {
   return (
     <footer className="bg-dsa-charcoal text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {/* Organization Info */}
-          <div className="lg:col-span-2">
-            <div className="mb-4">
-              <h3 className="text-lg font-semibold text-dsa-red">Dialogue Student Association</h3>
-              <p className="text-sm text-gray-300">University of Houston</p>
-            </div>
-            <p className="mb-4 text-sm text-gray-300 leading-relaxed">
-              Building bridges through dialogue, community service, and leadership development. Join our student-led
-              community for meaningful conversations and positive impact.
-            </p>
-            <div className="text-sm text-gray-300">
-              <p className="mb-1">
-                <strong>Email:</strong> dsauh@uh.edu
-              </p>
-            </div>
+      <div className="container mx-auto px-4">
+        {/* Top row: Logo (left) + Nav (right) */}
+        <div className="flex flex-col items-center justify-between gap-6 border-b border-white/10 md:flex-row">
+          <div className = "flex flex-col">
+            <Link href="/" className="flex items-center gap-3 pt-7">
+              <Image
+                src="/dsalogo2.png"
+                alt="Dialogue Student Association"
+                width={160}
+                height={40}
+                className="h-17 w-auto"
+                priority
+              />
+            </Link>
+            <p className = "pt-3 pb-3">University of Houston</p>
           </div>
-          {/*
-          {/* Quick Links */}
-          {/*
-          <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">Quick Links</h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-300 transition-colors hover:text-white focus:text-white focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2 focus:ring-offset-dsa-charcoal"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          /*
-          }
 
-          {/* Social Links */}
-          <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider">Follow Us</h4>
-            <div className="flex space-x-4">
-              {socialLinks.map((social) => {
-                const Icon = social.icon
-                return (
-                  <Link
-                    key={social.name}
-                    href={social.href}
-                    className="text-gray-300 transition-colors hover:text-white focus:text-white focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2 focus:ring-offset-dsa-charcoal"
-                    aria-label={social.name}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
+          <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white">
+            {navLinks.map((item, i) => (
+              <div key={item.name} className="flex items-center">
+                <Link
+                  href={item.href}
+                  className="transition-colors hover:text-dsa-red focus:text-white focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2 focus:ring-offset-dsa-charcoal"
+                >
+                  {item.name}
+                </Link>
+                {/* vertical divider between items, not after last */}
+                {i < navLinks.length - 1 && (
+                  <span className="mx-4 inline-block h-4 w-px bg-white/20" />
+                )}
+              </div>
+            ))}
+          </nav>
         </div>
 
-        {/* Bottom Section */}
-        <div className="mt-8 border-t border-gray-600 pt-8">
-          <div className="flex flex-col items-center justify-between space-y-4 text-sm text-gray-400 md:flex-row md:space-y-0">
-            <p>© {new Date().getFullYear()} Dialogue Student Association. All rights reserved.</p>
-            <p className="text-center md:text-right">
-              DSA is a registered student organization. Views expressed are those of the organization and not the
-              university.
-            </p>
+        {/* Bottom row: Social (left) + Copyright (right) */}
+        <div className="flex flex-col items-center justify-between gap-6 py-6 md:flex-row">
+          <div className="flex items-center gap-6">
+            {socialLinks.map(({ name, href, icon: Icon }) => (
+              <Link
+                key={name}
+                href={href}
+                aria-label={name}
+                className="text-gray-300 transition-colors hover:text-dsa-red focus:text-white focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2 focus:ring-offset-dsa-charcoal"
+              >
+                <Icon className="h-5 w-5" />
+              </Link>
+            ))}
           </div>
+
+          <p className="text-xs text-gray-400">
+            © {new Date().getFullYear()} Dialogue Student Association.
+          </p>
         </div>
       </div>
     </footer>
