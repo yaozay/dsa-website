@@ -47,10 +47,7 @@ export function Footer() {
                 >
                   {item.name}
                 </Link>
-                {/* vertical divider between items, not after last */}
-                {i < navLinks.length - 1 && (
-                  <span className="mx-4 inline-block h-4 w-px bg-white/20" />
-                )}
+              
               </div>
             ))}
           </nav>
@@ -58,7 +55,7 @@ export function Footer() {
 
         {/* Bottom row: Social (left) + Copyright (right) */}
         <div className="flex flex-col items-center justify-between gap-6 py-6 md:flex-row">
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-7">
             {socialLinks.map(({ name, href, icon: Icon }) => (
               <Link
                 key={name}
