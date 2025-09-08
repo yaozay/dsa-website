@@ -26,8 +26,8 @@ export function Navigation() {
             <Image
               src="/dsalogo.png" // Path to the logo in the public folder
               alt=""
-              width={140}
-              height={140}
+              width={180}
+              height={180}
               className=""
             />
           </Link>
