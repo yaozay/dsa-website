@@ -325,25 +325,7 @@ export default function EventsPageClient() {
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="py-16 bg-dsa-light-gray lg:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">Stay Connected</h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Don't miss out on our upcoming events. Join our community to stay informed about all DSA activities.
-              </p>
-              <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-                <Button asChild size="lg" className="bg-dsa-red hover:bg-dsa-red/90">
-                  <Link href="/contact">Join DSA</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link href="/contact">Get Event Updates</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
+        
       </main>
 
       <Footer />
