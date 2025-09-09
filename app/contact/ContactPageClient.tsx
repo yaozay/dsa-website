@@ -73,56 +73,56 @@ export default function ContactPageClient() {
 
     if (!formData.subject.trim()) {
       newErrors.subject = "Subject is required"
-    }
-
-    if (!formData.interest) {
-      newErrors.interest = "Please select your interest"
+    } else if (formData.subject.trim().length < 2) {
+      newErrors.subject = "Subject must be at least 2 characters"
     }
 
     if (!formData.message.trim()) {
       newErrors.message = "Message is required"
     } else if (formData.message.trim().length < 10) {
       newErrors.message = "Message must be at least 10 characters long"
+    } else if (formData.message.trim().length > 1000) {
+      newErrors.message = "Message must be less than 1000 characters"
     }
+
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-
+    e.preventDefault();
+  
     if (!validateForm()) {
-      return
+      return;
     }
-
-    setFormStatus("loading")
-
+  
+    setFormStatus("loading");
+  
     try {
       // TODO: Replace with actual API endpoint
       const response = await fetch("/api/contact", {
         method: "POST",
+        body: JSON.stringify(formData),
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
-      })
-
-      if (response.ok) {
-        setFormStatus("success")
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          interest: "",
-          message: "",
-        })
-        setErrors({})
-      } else {
-        throw new Error("Failed to send message")
+      });
+  
+      if (!response.ok) {
+        let errBody: any = null;
+        try {
+          errBody = await response.json();
+        } catch {}
+        console.error("Contact submit failed:", response.status, errBody);
+        setFormStatus("error");
+        return;
       }
+  
+      setFormStatus("success");
     } catch (error) {
-      setFormStatus("error")
+      console.error("Unexpected error:", error);
+      setFormStatus("error");
     }
   }
 
@@ -178,11 +178,11 @@ export default function ContactPageClient() {
                       <Alert className="mb-6 border-red-200 bg-red-50">
                         <AlertCircle className="h-4 w-4 text-red-600" />
                         <AlertDescription className="text-red-800">
-                          Sorry, there was an error sending your message. Please try again or email us directly.
+                          Please fill out all the sections.
                         </AlertDescription>
                       </Alert>
                     )}
-
+                    
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
@@ -252,7 +252,7 @@ export default function ContactPageClient() {
                         />
                         {errors.message && <p className="text-sm text-red-600">{errors.message}</p>}
                       </div>
-
+                      <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
                       <Button
                         type="submit"
                         className="w-full bg-dsa-red hover:bg-dsa-red/90"

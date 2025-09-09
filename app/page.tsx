@@ -189,7 +189,7 @@ export default function HomePage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">
-                Our <span className="text-dsa-red">Mission</span>
+                <span className="text-dsa-red">Our Mission</span>
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 We believe in the power of meaningful dialogue, community service, and leadership development to create
