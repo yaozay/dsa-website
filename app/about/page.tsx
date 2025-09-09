@@ -41,8 +41,7 @@ export default function AboutPage() {
 
       <main>
         {/* Hero Banner */}
-        <section className="relative bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white py-20 lg:py-32">
-          <div className="absolute inset-0 bg-black/20"></div>
+        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white py-16 lg:py-24">
           <div className="container mx-auto px-4 relative">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl font-bold mb-6 lg:text-6xl">About Our Organization</h1>
