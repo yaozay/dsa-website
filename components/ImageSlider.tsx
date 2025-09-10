@@ -22,7 +22,7 @@ export function ImageSlider({ images, className = "" }: Props) {
     if (paused || isFullScreen) return;
     const interval = setInterval(() => {
       setIdx((i) => (i === n - 1 ? 0 : i + 1));
-    }, 5000);
+    }, 3000);
     return () => clearInterval(interval);
   }, [n, paused, isFullScreen]);
 
