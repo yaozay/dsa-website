@@ -61,33 +61,57 @@ export default function AboutPage() {
                 Meet the dedicated students leading DSA and working to build a more connected campus community.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {teamData.map((member) => (
-                <Card key={member.name} className="text-center border-2 hover:border-dsa-red/20 transition-colors">
-                  <CardHeader>
-                    <div className="mx-auto mb-4 relative h-32 w-32 overflow-hidden rounded-full">
-                      <Image
-                        src={member.image || "/placeholder.svg"}
-                        alt={`${member.name}, ${member.role}`}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <CardTitle className="text-lg text-dsa-charcoal">{member.name}</CardTitle>
-                    <CardDescription className="text-dsa-red font-medium">{member.role}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-sm leading-relaxed">{member.bio}</p>
-                    <Button asChild variant="outline" size="sm" className="w-full bg-transparent">
-                      <Link href={`mailto:${member.email}`}>
-                        <Mail className="h-4 w-4 mr-2" />
-                        Contact
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <div className="grid gap-8 md:grid-cols-3 lg:grid-cols-3">
+  {teamData.map((member) => (
+    <Card
+      key={member.name}
+      className="group relative h-full overflow-hidden border-2 border-transparent bg-white/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-dsa-red/30 hover:shadow-lg dark:bg-neutral-900/60"
+    >
+      {/* subtle corner gradient */}
+      <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-b from-dsa-red/15 to-transparent blur-2xl" />
+      <CardHeader className="text-center">
+        {/* avatar */}
+        <div className="mx-auto mb-4 relative h-28 w-28">
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-dsa-red/20 to-transparent blur" />
+          <div className="relative h-full w-full overflow-hidden rounded-full ring-2 ring-dsa-red/30 transition-shadow duration-300 group-hover:ring-dsa-red/50">
+            <Image
+              src={member.image || "/placeholder.svg"}
+              alt={`${member.name}, ${member.role}`}
+              fill
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        <CardTitle className="text-lg text-dsa-charcoal dark:text-white">{member.name}</CardTitle>
+
+        {/* role badge */}
+        <div className="mt-2 inline-flex items-center justify-center rounded-full bg-dsa-red/10 px-3 py-1 text-xs font-medium text-dsa-red">
+          {member.role}
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        {/* bio (clamped) */}
+        <p className="mx-auto max-w-[38ch] text-sm leading-relaxed text-muted-foreground line-clamp-4">
+          {member.bio}
+        </p>
+
+        {/* actions */}
+        <div className="flex items-center justify-center gap-2 opacity-90 transition-opacity duration-200 group-hover:opacity-100">
+          <Button asChild size="sm" variant="outline" className="bg-transparent">
+            <Link href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>
+              <Mail className="mr-2 h-4 w-4" />
+              Contact
+            </Link>
+          </Button>
+
+        </div>
+      </CardContent>
+    </Card>
+  ))}
+</div>
+
           </div>
         </section>
 
