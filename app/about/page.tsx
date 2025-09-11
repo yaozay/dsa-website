@@ -68,7 +68,7 @@ export default function AboutPage() {
       className="group relative h-full overflow-hidden border-2 border-transparent bg-white/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-dsa-red/30 hover:shadow-lg dark:bg-neutral-900/60"
     >
       {/* subtle corner gradient */}
-      <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-b from-dsa-red/15 to-transparent blur-2xl" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle_at_center,theme(colors.dsa-red/25),transparent_70%)] blur-3xl" />
       <CardHeader className="text-center">
         {/* avatar */}
         <div className="mx-auto mb-4 relative h-28 w-28">
@@ -91,7 +91,7 @@ export default function AboutPage() {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 items-center text-center">
         {/* bio (clamped) */}
         <p className="mx-auto max-w-[38ch] text-sm leading-relaxed text-muted-foreground line-clamp-4">
           {member.bio}
