@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Calendar, Clock, MapPin, Search, Download, ExternalLink } from "lucide-react"
+import { Calendar, Clock, MapPin, Search, CalendarDays, UserRoundCheck } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import eventsData from "@/data/events.json"
@@ -259,14 +259,14 @@ export default function EventsPageClient() {
                           <div className="flex flex-col gap-2 sm:flex-row">
                             <Button asChild size="sm" className="bg-dsa-red hover:bg-dsa-red/90">
                               <Link href={generateICSLink(event)}>
-                                <Download className="h-4 w-4 mr-2" />
-                                Add to Calendar
+                                <UserRoundCheck className="h-4 w-4 mr-2" />
+                                RSVP
                               </Link>
                             </Button>
                             <Button asChild variant="outline" size="sm">
                               <Link href={generateMapsLink(event.location)} target="_blank" rel="noopener noreferrer">
-                                <ExternalLink className="h-4 w-4 mr-2" />
-                                Directions
+                              <CalendarDays className="h-4 w-4 mr-2" />
+                                Add to Calendar
                               </Link>
                             </Button>
                           </div>
