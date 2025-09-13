@@ -3,14 +3,14 @@
     "name": "Munise Yilmaz",
     "role": "President",
     "email": "president@dsauh.org",
-    "image": "/placeholder.svg?height=300&width=300",
+    "image": "munise.jpg",
     "bio": "Senior, Biomedical Engineering."
   },
   {
     "name": "Levent Cure",
     "role": "Vice President",
     "email": "vp@dsauh.org",
-    "image": "/placeholder.svg?height=300&width=300",
+    "image": "levant.jpg",
     "bio": "Senior, Computer Science"
   },
   {
@@ -22,9 +22,9 @@
   },
   {
     "name": "Ahmet Macan",
-    "role": "Treasurer",
-    "email": "treasurer@dsauh.org",
-    "image": "/placeholder.svg?height=300&width=300",
+    "role": "Financial Officer",
+    "email": "Afmacan@cougarnet.uh.edu",
+    "image": "ahmet.jpg",
     "bio": "Sophomore, Computer Engineering"
   },
   {
@@ -38,28 +38,28 @@
     "name": "Yahya Ozay",
     "role": "Member Relations",
     "email": "secretary@dsauh.org",
-    "image": "/image_1.jpg",
+    "image": "yahya.jpg",
     "bio": "Senior, Computer Science"
   },
   {
     "name": "Ayse Celik",
     "role": "Member Relations",
     "email": "secretary@dsauh.org",
-    "image": "/placeholder.svg?height=300&width=300",
+    "image": "ayse.jpg",
     "bio": "Senior, Psychology"
   },
   {
     "name": "Abdulazim Yalcin",
     "role": "Outreach Coordinator",
     "email": "secretary@dsauh.org",
-    "image": "/placeholder.svg?height=300&width=300",
+    "image": "abdulazim.jpg",
     "bio": "Senior, Nursing"
   },
   {
     "name": "Semiha Yilmaz",
     "role": "Secretary",
     "email": "secretary@dsauh.org",
-    "image": "/placeholder.svg?height=300&width=300",
+    "image": "semiha.jpg",
     "bio": "Junior, Biomedical Engineering"
   }
 ]
