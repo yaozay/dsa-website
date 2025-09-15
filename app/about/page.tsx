@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { MessageCircle, Heart, Users, FileText, Mail } from "lucide-react"
+import { MessageCircle, Heart, Users, Mail } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
@@ -61,57 +61,90 @@ export default function AboutPage() {
                 Meet the dedicated students leading DSA and working to build a more connected campus community.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-3 lg:grid-cols-3">
-  {teamData.map((member) => (
-    <Card
-      key={member.name}
-      className="group relative h-full overflow-hidden border-2 border-transparent bg-white/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-dsa-red/30 hover:shadow-lg dark:bg-neutral-900/60"
-    >
-      {/* subtle corner gradient */}
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle_at_center,theme(colors.dsa-red/25),transparent_70%)] blur-3xl" />
-      <CardHeader className="text-center">
-        {/* avatar */}
-        <div className="mx-auto mb-4 relative h-28 w-28">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-dsa-red/20 to-transparent blur" />
-          <div className="relative h-full w-full overflow-hidden rounded-full ring-2 ring-dsa-red/30 transition-shadow duration-300 group-hover:ring-dsa-red/50">
-            <Image
-              src={member.image || "/placeholder.svg"}
-              alt={`${member.name}, ${member.role}`}
-              fill
-              className="object-cover"
-            />
-          </div>
-        </div>
 
-        <CardTitle className="text-lg text-dsa-charcoal dark:text-white">{member.name}</CardTitle>
+            {/* Officer Cards */}
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {teamData.map((member) => (
+                <Card
+                  key={member.name}
+                  className="
+                    group relative h-full overflow-hidden
+                    rounded-2xl border border-neutral-200/60 dark:border-neutral-800
+                    bg-white dark:bg-neutral-900
+                    transform-gpu will-change-transform
+                    motion-safe:transition-transform motion-safe:duration-200
+                    hover:-translate-y-1
+                    shadow-sm hover:shadow-md
+                  "
+                >
+                  {/* Decorative corner glow (static) */}
+                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle_at_center,theme(colors.dsa-red/15),transparent_70%)] blur-sm" />
 
-        {/* role badge */}
-        <div className="mt-2 inline-flex items-center justify-center rounded-full bg-dsa-red/10 px-3 py-1 text-xs font-medium text-dsa-red">
-          {member.role}
-        </div>
-      </CardHeader>
+                  <CardHeader className="text-center">
+                    {/* Avatar with subtle gradient ring */}
+                    <div className="mx-auto mb-5 relative h-28 w-28">
+                      <div className="absolute inset-0 rounded-full p-[2px] bg-[conic-gradient(from_180deg,theme(colors.dsa-red),#f59e0b,transparent)] opacity-30" />
+                      <div className="relative h-full w-full overflow-hidden rounded-full ring-2 ring-white/70 dark:ring-neutral-800">
+                        <Image
+                          src={member.image || "/placeholder.svg"}
+                          alt={`${member.name}, ${member.role}`}
+                          fill
+                          sizes="112px"
+                          className="object-cover"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    </div>
 
-      <CardContent className="space-y-4 items-center text-center">
-        {/* bio (clamped) */}
-        <p className="mx-auto max-w-[38ch] text-sm leading-relaxed text-muted-foreground line-clamp-4">
-          {member.bio}
-        </p>
+                    <CardTitle className="text-xl font-semibold text-dsa-charcoal dark:text-white">
+                      {member.name}
+                    </CardTitle>
 
-        {/* actions */}
-        <div className="flex items-center justify-center gap-2 opacity-90 transition-opacity duration-200 group-hover:opacity-100">
-          <Button asChild size="sm" variant="outline" className="bg-transparent">
-            <Link href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>
-              <Mail className="mr-2 h-4 w-4" />
-              Contact
-            </Link>
-          </Button>
+                    {/* Role badge */}
+                    <div
+                      className="
+                        mt-3 inline-flex items-center justify-center
+                        rounded-full px-3 py-1 text-xs font-medium
+                        text-dsa-red bg-dsa-red/10 ring-1 ring-dsa-red/20
+                      "
+                    >
+                      {member.role}
+                    </div>
+                  </CardHeader>
 
-        </div>
-      </CardContent>
-    </Card>
-  ))}
-</div>
+                  <CardContent className="flex flex-col items-center text-center gap-5 pb-6">
+                    {/* Bio */}
+                    <p className="mx-auto max-w-[42ch] text-sm leading-relaxed text-muted-foreground line-clamp-4">
+                      {member.bio}
+                    </p>
 
+                    {/* Contact */}
+                    <div className="flex items-center justify-center">
+                      <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="
+                          bg-transparent
+                          motion-safe:transition-[transform,opacity] motion-safe:duration-150
+                          hover:scale-[1.02] focus:scale-[1.02]
+                          focus-visible:ring-2 focus-visible:ring-dsa-red/40
+                        "
+                      >
+                        <Link href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>
+                          <Mail className="mr-2 h-4 w-4" />
+                          Contact
+                        </Link>
+                      </Button>
+                    </div>
+
+                    {/* Subtle divider */}
+                    <div className="h-px w-24 bg-gradient-to-r from-transparent via-neutral-300/70 to-transparent dark:via-neutral-700/70" />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -127,7 +160,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <Card className="border-2 border-dsa-red/20 bg-dsa-light-gray/50">
+              <Card className="rounded-2xl border-2 border-dsa-red/20 bg-dsa-light-gray/50">
                 <CardContent className="p-8">
                   <h3 className="text-xl font-semibold text-dsa-charcoal mb-4">Our Story</h3>
                   <p className="text-base leading-relaxed mb-4">
@@ -167,7 +200,7 @@ export default function AboutPage() {
               {whatWeDo.map((activity) => {
                 const Icon = activity.icon
                 return (
-                  <Card key={activity.title} className="border-2 hover:border-dsa-red/20 transition-colors">
+                  <Card key={activity.title} className="rounded-2xl border-2 transition-colors hover:border-dsa-red/20">
                     <CardHeader className="text-center">
                       <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
                         <Icon className="h-8 w-8 text-dsa-red" />
@@ -185,10 +218,6 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-
-        
-
-
       </main>
 
       <Footer />
