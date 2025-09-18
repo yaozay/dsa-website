@@ -13,71 +13,21 @@ import eventsData from "@/data/events.json"
 import { useState, useEffect } from "react"
 
 const pillars = [
-  {
-    icon: MessageCircle,
-    title: "Dialogue",
-    description:
-      "Foster meaningful conversations across diverse perspectives and build understanding through respectful discourse.",
-    gradient: "from-red-50 to-red-100"
-  },
-  {
-    icon: Heart,
-    title: "Service",
-    description: "Make a positive impact in our community through volunteer work and collaborative service projects.",
-    gradient: "from-red-50 to-red-100"
-  },
-  {
-    icon: Users,
-    title: "Leadership",
-    description: "Develop essential leadership skills through workshops, mentorship, and hands-on experience.",
-    gradient: "from-red-50 to-red-100"
-  },
+  { icon: MessageCircle, title: "Dialogue", description: "Foster meaningful conversations across diverse perspectives and build understanding through respectful discourse.", gradient: "from-red-50 to-red-100" },
+  { icon: Heart, title: "Service", description: "Make a positive impact in our community through volunteer work and collaborative service projects.", gradient: "from-red-50 to-red-100" },
+  { icon: Users, title: "Leadership", description: "Develop essential leadership skills through workshops, mentorship, and hands-on experience.", gradient: "from-red-50 to-red-100" },
 ]
 
 const getInvolvedOptions = [
-  {
-    icon: UserPlus,
-    title: "Join the Club",
-    description: "Become a member and participate in all our activities and events.",
-    cta: "Learn More",
-    href: "/contact",
-  },
-  {
-    icon: Heart,
-    title: "Volunteer",
-    description: "Help with events and community service projects as your schedule allows.",
-    cta: "Get Started",
-    href: "/contact",
-  },
-  {
-    icon: Handshake,
-    title: "Partner/Sponsor",
-    description: "Support our mission through partnerships or sponsorship opportunities.",
-    cta: "Contact Us",
-    href: "/contact",
-  },
+  { icon: UserPlus, title: "Join the Club", description: "Become a member and participate in all our activities and events.", cta: "Learn More", href: "/contact" },
+  { icon: Heart, title: "Volunteer", description: "Help with events and community service projects as your schedule allows.", cta: "Get Started", href: "/contact" },
+  { icon: Handshake, title: "Partner/Sponsor", description: "Support our mission through partnerships or sponsorship opportunities.", cta: "Contact Us", href: "/contact" },
 ]
 
 const testimonials = [
-  {
-    quote:
-      "DSA has given me the confidence to engage in difficult conversations and truly listen to different viewpoints.",
-    author: "Alex M.",
-    role: "Junior",
-    rating: 5
-  },
-  {
-    quote: "The leadership workshops have been invaluable for my personal and professional development.",
-    author: "Jordan K.",
-    role: "Senior",
-    rating: 5
-  },
-  {
-    quote: "I made lifelong friends while making a real difference in our Houston community.",
-    author: "Taylor R.",
-    role: "Sophomore",
-    rating: 5
-  },
+  { quote: "DSA has given me the confidence to engage in difficult conversations and truly listen to different viewpoints.", author: "Alex M.", role: "Junior", rating: 5 },
+  { quote: "The leadership workshops have been invaluable for my personal and professional development.", author: "Jordan K.", role: "Senior", rating: 5 },
+  { quote: "I made lifelong friends while making a real difference in our Houston community.", author: "Taylor R.", role: "Sophomore", rating: 5 },
 ]
 
 const stats = [
@@ -89,12 +39,27 @@ const stats = [
 
 export default function HomePage() {
   const [isVisible, setIsVisible] = useState(false)
-  
+  const fullText = "Connections begin with conversations"
+  const [typed, setTyped] = useState("")
+
   useEffect(() => {
     setIsVisible(true)
   }, [])
 
-  // Get the next 3 upcoming events
+  useEffect(() => {
+    let i = 0
+    const startDelay = 300
+    const speed = 40
+    const t1 = setTimeout(() => {
+      const id = setInterval(() => {
+        i += 1
+        setTyped(fullText.slice(0, i))
+        if (i >= fullText.length) clearInterval(id)
+      }, speed)
+    }, startDelay)
+    return () => { clearTimeout(t1) }
+  }, [])
+
   const upcomingEvents = eventsData.slice(0, 3)
 
   return (
@@ -103,28 +68,20 @@ export default function HomePage() {
       <Navigation />
 
       <main className="relative">
-        {/* Hero Section */}
         <section className="relative overflow-hidden bg-gradient-to-br from-dsa-light-gray via-white to-red-50">
-          {/* Background Pattern */}
           <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8102E' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}></div>
+            <div className="absolute inset-0" style={{backgroundImage:`url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8102E' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`}}></div>
           </div>
           
           <div className="container mx-auto px-4 py-20 lg:py-32 relative">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
               <div className={`space-y-6 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                
-                
-              <h1 className="text-center text-4xl font-extralight tracking-tight lg:text-6xl font-heading leading-tight lg:text-left">
-                Connections begin with{" "}
-                <span className="inline-block whitespace-nowrap bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] 
-                                bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient font-light leading-normal pb-1">
-                  conversations
-                </span>
-              </h1>
-                
+                <h1 className="text-center text-4xl font-extralight tracking-tight lg:text-6xl font-heading leading-tight lg:text-left">
+                  <span className="inline-block bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient font-light leading-normal pb-1">
+                    {typed}
+                  </span>
+                </h1>
+
                 <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl">
                   We're a student-led community hosting conversations, service projects, and leadership workshops open
                   to everyone.
@@ -163,15 +120,11 @@ export default function HomePage() {
                     />
                   </div>
                 </div>
-                
-    
-               
               </div>
             </div>
           </div>
         </section>
 
-        {/* Stats Section */}
         <section className="py-16 bg-white border-b border-gray-100">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
@@ -187,7 +140,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Mission Section */}
         <section className="py-16 lg:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -201,12 +153,12 @@ export default function HomePage() {
             </div>
             
             <div className="grid gap-8 md:grid-cols-3">
-              {pillars.map((pillar, index) => {
+              {pillars.map((pillar) => {
                 const Icon = pillar.icon
                 return (
                   <Card key={pillar.title} className="group text-center border-2 hover:border-dsa-red/20 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
                     <CardHeader>
-                      <div className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10 group-hover:scale-110 transition-transform duration-300`}>
+                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10 group-hover:scale-110 transition-transform duration-300">
                         <Icon className="h-8 w-8 text-dsa-red" />
                       </div>
                       <CardTitle className="text-xl text-dsa-charcoal">{pillar.title}</CardTitle>
@@ -221,7 +173,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Upcoming Events */}
         <section className="py-16 bg-dsa-light-gray lg:py-24">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-12">
@@ -275,7 +226,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Get Involved */}
         <section className="py-16 lg:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -314,7 +264,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Testimonials */}
         <section className="py-16 bg-dsa-light-gray lg:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -358,12 +307,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CTA Section */}
         <section className="py-16 lg:py-24 bg-gradient-to-br from-dsa-red to-dsa-red/90 text-white relative overflow-hidden">
           <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}></div>
+            <div className="absolute inset-0" style={{backgroundImage:`url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`}}></div>
           </div>
           
           <div className="container mx-auto px-4 text-center relative">
