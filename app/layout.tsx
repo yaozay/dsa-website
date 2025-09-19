@@ -13,19 +13,13 @@ export const metadata: Metadata = {
   title: "Dialogue Student Association @ UH",
   description:
     "Building bridges through dialogue at the University of Houston. Join our student-led community for conversations, service projects, and leadership development.",
-  keywords: [
-    "University of Houston",
-    "student organization",
-    "dialogue",
-    "community service",
-    "leadership",
-  ],
+  keywords: ["University of Houston","student organization","dialogue","community service","leadership"],
   openGraph: {
     title: "Dialogue Student Association @ UH",
     description: "Building bridges through dialogue at the University of Houston",
     type: "website",
     siteName: "Dialogue Student Association @ UH",
-    images: ["/web-app-manifest-512x512.png"], // crisp share image
+    images: ["/web-app-manifest-512x512.png"], // share image
   },
   twitter: {
     card: "summary_large_image",
@@ -35,18 +29,16 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico" },                         // Google Search + legacy
-      { url: "/favicon.svg", type: "image/svg+xml" },  // sharp in modern browsers
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.ico" },                          
+      { url: "/favicon.svg", type: "image/svg+xml" },  
+  
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">{children}</body>
