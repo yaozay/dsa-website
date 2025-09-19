@@ -10,17 +10,37 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Dialogue Student Association - UH",
+  title: "Dialogue Student Association @ UH",
   description:
     "Building bridges through dialogue at the University of Houston. Join our student-led community for conversations, service projects, and leadership development.",
   generator: "v0.app",
-  keywords: ["University of Houston", "student organization", "dialogue", "community service", "leadership"],
+  keywords: [
+    "University of Houston",
+    "student organization",
+    "dialogue",
+    "community service",
+    "leadership",
+  ],
   openGraph: {
-    title: "Dialogue Student Association - UH",
-    description: "Building bridges through dialogue at the University of Houston",
+    title: "Dialogue Student Association @ UH",
+    description:
+      "Building bridges through dialogue at the University of Houston",
     type: "website",
+    images: ["/dsalogo.png"], 
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dialogue Student Association @ UH",
+    description:
+      "Building bridges through dialogue at the University of Houston",
+    images: ["/dsalogo.png"], 
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/dsalogo.png", 
   },
 }
+
 
 export default function RootLayout({
   children,
