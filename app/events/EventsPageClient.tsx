@@ -135,7 +135,7 @@ export default function EventsPageClient() {
       <Navigation />
 
       <main>
-        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white py-16 lg:py-24">
+        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white min-h-[400px] flex items-center">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl font-bold mb-6 lg:text-6xl">Events</h1>
             <p className="text-xl lg:text-2xl">
