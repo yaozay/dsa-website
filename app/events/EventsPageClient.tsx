@@ -135,7 +135,7 @@ export default function EventsPageClient() {
       <Navigation />
 
       <main>
-        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white py-16 lg:py-24">
+        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white min-h-[400px] flex items-center">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl font-bold mb-6 lg:text-6xl">Events</h1>
             <p className="text-xl lg:text-2xl">
@@ -144,31 +144,7 @@ export default function EventsPageClient() {
           </div>
         </section>
 
-        <section className="py-8 bg-dsa-light-gray">
-          <div className="container mx-auto px-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="Search events..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 w-full sm:w-64"
-              />
-            </div>
-            <Select value={filter} onValueChange={(value: FilterType) => setFilter(value)}>
-              <SelectTrigger className="w-full sm:w-48">
-                <SelectValue placeholder="Filter by date" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Events</SelectItem>
-                <SelectItem value="this-month">This Month</SelectItem>
-                <SelectItem value="next-month">Next Month</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </section>
-
-        <section className="py-16 lg:py-24">
+        <section className="py-16 ">
           <div className="container mx-auto px-4">
             <Tabs defaultValue="upcoming" className="w-full">
               <TabsList className="grid w-full grid-cols-2 max-w-md mx-auto mb-12">

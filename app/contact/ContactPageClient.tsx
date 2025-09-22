@@ -140,7 +140,7 @@ export default function ContactPageClient() {
 
       <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white py-16 lg:py-24">
+        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white min-h-[400px] flex items-center">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl font-bold mb-6 lg:text-6xl">Contact Us</h1>
