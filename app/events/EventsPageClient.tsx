@@ -35,7 +35,7 @@ const allEvents: Event[] = [
   ...eventsData,
 ]
 
-const fallbackImages = ["/dsagbm.JPG", "/DSAPIC1.JPG"]
+const fallbackImages = ["/dsagbm.jpg", "/DSAPIC1.jpg"]
 
 type FilterType = "all" | "this-month" | "next-month"
 
