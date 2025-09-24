@@ -2,11 +2,10 @@
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { AnnouncementBanner } from "@/components/announcement-banner"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { MessageCircle, Heart, Users, Calendar, UserPlus, Handshake, ArrowRight, Star, Quote } from "lucide-react"
+import { MessageCircle, Heart, Users, UserPlus, Handshake, ArrowRight, Star, Quote } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import eventsData from "@/data/events.json"
@@ -88,14 +87,50 @@ const stats = [
   { number: "500+", label: "Students / Faculty Reached out to" }
 ]
 
+/** Typing + animated gradient text with a caret that disappears after finish */
+function TypingGradientText({
+  text,
+  speed = 70, // slightly slower
+  className = "",
+}: {
+  text: string
+  speed?: number
+  className?: string
+}) {
+  const [n, setN] = useState(0)
+
+  useEffect(() => {
+    let i = 0
+    const id = setInterval(() => {
+      i++
+      setN(i)
+      if (i >= text.length) clearInterval(id)
+    }, speed)
+    return () => clearInterval(id)
+  }, [text, speed])
+
+  const done = n >= text.length
+
+  const gradientClasses =
+    "bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient"
+
+  return (
+    <span className={`whitespace-pre-line ${gradientClasses} ${className}`}>
+      {text.slice(0, n)}
+      {/* caret shows ONLY while typing */}
+      {!done && (
+        <span aria-hidden="true" className={`inline-block ${gradientClasses} animate-caret select-none`}>
+          |
+        </span>
+      )}
+    </span>
+  )
+}
+
 export default function HomePage() {
   const [isVisible, setIsVisible] = useState(false)
-  
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+  useEffect(() => { setIsVisible(true) }, [])
 
-  // Get the next 3 upcoming events
   const upcomingEvents = eventsData.slice(0, 3)
 
   return (
@@ -106,31 +141,36 @@ export default function HomePage() {
       <main className="relative">
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-gradient-to-br from-dsa-light-gray via-white to-red-50">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8102E' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}></div>
+          {/* Background Pattern behind everything */}
+          <div className="absolute inset-0 opacity-5 -z-10">
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8102E' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+              }}
+            />
           </div>
-          
+
           <div className="container mx-auto px-4 py-20 lg:py-32 relative">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-              <div className={`space-y-6 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                
-                
-              <h1 className="text-center text-4xl font-extralight tracking-tight lg:text-6xl font-heading leading-tight lg:text-left">
-                Connections begin with{" "}
-                <span className="inline-block whitespace-nowrap bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] 
-                                bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient font-light leading-normal pb-1">
-                  conversations
-                </span>
-              </h1>
-                
-                <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl">
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-24 items-center">
+              {/* LEFT: text column */}
+              <div
+                className={`relative z-10 space-y-6 transition-all duration-1000 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
+              >
+                <h1 className="text-4xl lg:text-6xl font-extralight tracking-tight font-heading leading-tight text-left max-w-[20ch]">
+                  <TypingGradientText
+                    // Forces “with” onto the second line
+                    text={"Connections begin\nwith conversations"}
+                  />
+                </h1>
+
+                <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl max-w-prose">
                   We're a student-led community hosting conversations, service projects, and leadership workshops open
                   to everyone.
                 </p>
-                
+
                 <div className="flex flex-col gap-4 sm:flex-row">
                   <Button asChild size="lg" className="bg-dsa-red hover:bg-dsa-red/90 shadow-lg hover:shadow-xl transition-all duration-300 group">
                     <Link href="/contact">
@@ -142,16 +182,27 @@ export default function HomePage() {
                     <Link href="/events">View Events</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg" className="border-2 hover:border-dsa-red hover:text-dsa-red transition-all duration-300">
-                    <Link href="https://www.gofundme.com/f/help-restore-sight-support-cataract-surgeries-in-africa/cl/s?utm_campaign=fp_sharesheet&utm_content=amp13_c&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3Ab4bd1beb-7571-4d0c-9276-92a638bf9421&ts=1756225240" target="_blank" rel="noopener noreferrer">
+                    <Link
+                      href="https://www.gofundme.com/f/help-restore-sight-support-cataract-surgeries-in-africa/cl/s?utm_campaign=fp_sharesheet&utm_content=amp13_c&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3Ab4bd1beb-7571-4d0c-9276-92a638bf9421&ts=1756225240"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       Donate
                     </Link>
                   </Button>
                 </div>
               </div>
-              
-              <div className={`relative transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+
+              {/* RIGHT: slider */}
+              <div
+                className={`relative z-0 transition-all duration-1000 delay-300 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
+              >
                 <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-br from-dsa-red to-dsa-red/80 rounded-3xl transform rotate-6 opacity-20"></div>
+                  {/* Decorative rotated plate behind the card */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-dsa-red to-dsa-red/80 rounded-3xl transform rotate-6 opacity-20 -z-10"></div>
+
                   <div className="relative bg-white p-2 rounded-3xl shadow-2xl">
                     <ImageSlider
                       images={[
@@ -160,9 +211,8 @@ export default function HomePage() {
                         { url: "/DSAPIC2.JPG", alt: "Officer"},
                         { url: "/DSAPIC3.jpg", alt: "DSA members having fun"},
                         { url: "/DSAPIC5.jpg", alt: "DSA is the best!"}
-
                       ]}
-                      className = "aspect-[6/5]"
+                      className="aspect-[6/5]"
                     />
                   </div>
                 </div>
@@ -201,12 +251,12 @@ export default function HomePage() {
             </div>
             
             <div className="grid gap-8 md:grid-cols-3">
-              {pillars.map((pillar, index) => {
+              {pillars.map((pillar) => {
                 const Icon = pillar.icon
                 return (
                   <Card key={pillar.title} className="group text-center border-2 hover:border-dsa-red/20 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
                     <CardHeader>
-                      <div className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10 group-hover:scale-110 transition-transform duration-300`}>
+                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10 group-hover:scale-110 transition-transform duration-300">
                         <Icon className="h-8 w-8 text-dsa-red" />
                       </div>
                       <CardTitle className="text-xl text-dsa-charcoal">{pillar.title}</CardTitle>
@@ -221,13 +271,13 @@ export default function HomePage() {
           </div>
         </section>
 
-      
         {/* Testimonials */}
         <section className="py-16 bg-dsa-light-gray lg:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">
-                What Our <span className="text-dsa-red">Members</span> Say
+              {/* Entire heading red now */}
+              <h2 className="text-3xl font-bold text-dsa-red mb-4 lg:text-4xl">
+                What Our Members Say
               </h2>
               <p className="text-lg text-muted-foreground">Hear from students who have been part of our community.</p>
             </div>
@@ -265,11 +315,28 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-       
       </main>
 
       <Footer />
+
+      {/* Keyframes for gradient + caret */}
+      <style jsx>{`
+        @keyframes gradientShift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+          animation: gradientShift 6s ease-in-out infinite;
+        }
+        @keyframes caretBlink {
+          0%, 49% { opacity: 1; }
+          50%, 100% { opacity: 0; }
+        }
+        .animate-caret {
+          animation: caretBlink 1s step-end infinite;
+        }
+      `}</style>
     </div>
   )
 }
