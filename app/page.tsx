@@ -61,20 +61,20 @@ const getInvolvedOptions = [
 const testimonials = [
   {
     quote:
-      "DSA has given me the confidence to engage in difficult conversations and truly listen to different viewpoints.",
-    author: "Alex M.",
-    role: "Junior",
+      "DSA is a joy to be a part of. I love the opportunity I get to converse with people from different backgrounds. Hearing their stories, purposes, and dreams inspire me to strive to be the best version of myself.",
+    author: "Sameeha O.",
+    role: "Sophmore",
     rating: 5
   },
   {
-    quote: "The leadership workshops have been invaluable for my personal and professional development.",
-    author: "Jordan K.",
-    role: "Senior",
+    quote: "Being part of DSA has been a great experience. It has allowed me to meet new people from different backgrounds, have meaningful conversations and exchange new ideas. It has also given me opportunity to get out of my comfort zone while learning from others and growing as a person.",
+    author: "Mildred J.",
+    role: "Sophmore",
     rating: 5
   },
   {
-    quote: "I made lifelong friends while making a real difference in our Houston community.",
-    author: "Taylor R.",
+    quote: "DSA is such a wondeful organization to be a part of. I found them at their first tabling event, at the library, and I have been here ever since. I feel like I can authentically be me and I don't have to hide who I am and my pagan faith because they respect everyone equally and genuinely regardless of who you are.",
+    author: "Trinity D.",
     role: "Sophomore",
     rating: 5
   },
