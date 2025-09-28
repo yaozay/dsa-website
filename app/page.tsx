@@ -109,48 +109,7 @@ const testimonials = [
   },
 ];
 
-/** Typing + animated gradient text with a caret that disappears after finish */
-function TypingGradientText({
-  text,
-  speed = 70, // slightly slower
-  className = "",
-}: {
-  text: string;
-  speed?: number;
-  className?: string;
-}) {
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    let i = 0;
-    const id = setInterval(() => {
-      i++;
-      setN(i);
-      if (i >= text.length) clearInterval(id);
-    }, speed);
-    return () => clearInterval(id);
-  }, [text, speed]);
-
-  const done = n >= text.length;
-
-  const gradientClasses =
-    "bg-gradient-to-r from-[#C8102E] via-[#FF0000] to-[#C8102E] bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient";
-
-  return (
-    <span className={`whitespace-pre-line ${gradientClasses} ${className}`}>
-      {text.slice(0, n)}
-      {/* caret shows ONLY while typing */}
-      {!done && (
-        <span
-          aria-hidden="true"
-          className={`inline-block ${gradientClasses} animate-caret select-none`}
-        >
-          |
-        </span>
-      )}
-    </span>
-  );
-}
+// Removed typing effect component per request; using static hero heading now.
 
 export default function HomePage() {
   const [isVisible, setIsVisible] = useState(false);
@@ -202,11 +161,12 @@ export default function HomePage() {
                     : "opacity-0 translate-y-8"
                 }`}
               >
-                <h1 className="text-5xl lg:text-7xl font-light tracking-tight leading-[1.1] text-left">
-                  <TypingGradientText
-                    // Forces “with” onto the second line
-                    text={"Connections begin\nwith conversations"}
-                  />
+                <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+                  <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
+                    Connections begin
+                  </span>
+                  <br />
+                  with conversations
                 </h1>
 
                 <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl max-w-prose">
@@ -618,35 +578,7 @@ export default function HomePage() {
 
       <Footer />
 
-      <style jsx>{`
-        @keyframes gradientShift {
-          0% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-          100% {
-            background-position: 0% 50%;
-          }
-        }
-        .animate-gradient {
-          animation: gradientShift 8s ease-in-out infinite;
-        }
-        @keyframes caretBlink {
-          0%,
-          49% {
-            opacity: 1;
-          }
-          50%,
-          100% {
-            opacity: 0;
-          }
-        }
-        .animate-caret {
-          animation: caretBlink 1.2s step-end infinite;
-        }
-      `}</style>
+      {/* Removed typing effect styles */}
     </div>
   );
 }
