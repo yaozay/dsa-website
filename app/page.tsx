@@ -28,6 +28,7 @@ import Link from "next/link";
 import eventsData from "@/data/events.json";
 import { useState, useEffect } from "react";
 import { ImageSlider } from "@/components/ImageSlider";
+import Image from "next/image";
 
 const stats = [
   { number: "100+", label: "Active Members" },
@@ -402,7 +403,50 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        
+
+        {/* Partner Universities Section */}
+        <section className="py-16 lg:py-24 relative">
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50/40 to-white -z-10" />
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12 lg:mb-16">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dsa-red/10 border border-dsa-red/20 text-dsa-red text-sm font-medium mb-6">
+                <Target className="w-4 h-4" />
+                <span>Growing Presence</span>
+              </div>
+              <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+                DSA at Other{" "}
+                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
+                  Universities
+                </span>
+              </h2>
+              <p className="text-slate-600 max-w-2xl mx-auto text-base lg:text-lg leading-relaxed">
+                Expanding dialogue and service beyond our home campus.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 md:gap-12 items-center">
+              {[
+                { src: "/ut-austin-logo.png", alt: "UT Austin" },
+                { src: "/ut-dallas-logo.png", alt: "UT Dallas" },
+                { src: "/nau-logo.png", alt: "Northern Arizona University" },
+              ].map((logo) => (
+                <div
+                  key={logo.src}
+                  className="relative group flex items-center justify-center"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.alt}
+                    width={250}
+                    height={150}
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Enhanced Testimonials */}
         <section className="py-20 lg:py-28 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
           {/* Background Elements */}
