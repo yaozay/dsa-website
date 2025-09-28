@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-
+import { SiGroupme } from "react-icons/si"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Mail, Phone, MapPin, Instagram, Linkedin, CheckCircle, AlertCircle } from "lucide-react"
+import { Instagram, Linkedin, CheckCircle, AlertCircle } from "lucide-react"
 import Link from "next/link"
 
 type FormData = {
@@ -27,10 +27,10 @@ type FormStatus = "idle" | "loading" | "success" | "error"
 
 const contactInfo = [
   {
-    icon: Phone,
+    icon: SiGroupme,
     label: "Groupme",
     value: "Click Here to join our GroupMe!",
-    href: "mailto:info@dsauh.org",
+    href: "https://groupme.com/join_group/104271311/WYwXCI9J",
   },
 ]
 
@@ -85,50 +85,47 @@ export default function ContactPageClient() {
       newErrors.message = "Message must be less than 1000 characters"
     }
 
-
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-  
+    e.preventDefault()
+
     if (!validateForm()) {
-      return;
+      return
     }
-  
-    setFormStatus("loading");
-  
+
+    setFormStatus("loading")
+
     try {
-      // TODO: Replace with actual API endpoint
       const response = await fetch("/api/contact", {
         method: "POST",
         body: JSON.stringify(formData),
         headers: {
           "Content-Type": "application/json",
         },
-      });
-  
+      })
+
       if (!response.ok) {
-        let errBody: any = null;
+        let errBody: any = null
         try {
-          errBody = await response.json();
+          errBody = await response.json()
         } catch {}
-        console.error("Contact submit failed:", response.status, errBody);
-        setFormStatus("error");
-        return;
+        console.error("Contact submit failed:", response.status, errBody)
+        setFormStatus("error")
+        return
       }
-  
-      setFormStatus("success");
+
+      setFormStatus("success")
     } catch (error) {
-      console.error("Unexpected error:", error);
-      setFormStatus("error");
+      console.error("Unexpected error:", error)
+      setFormStatus("error")
     }
   }
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
-    // Clear error when user starts typing
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }))
     }
@@ -157,7 +154,7 @@ export default function ContactPageClient() {
             <div className="grid gap-12 lg:grid-cols-2">
               {/* Contact Form */}
               <div>
-                <Card className="border-2">
+                <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                   <CardHeader>
                     <CardTitle className="text-2xl text-dsa-charcoal">Send us an email</CardTitle>
                     <CardDescription>
@@ -182,7 +179,7 @@ export default function ContactPageClient() {
                         </AlertDescription>
                       </Alert>
                     )}
-                    
+
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
@@ -247,7 +244,7 @@ export default function ContactPageClient() {
                           id="message"
                           value={formData.message}
                           onChange={(e) => handleInputChange("message", e.target.value)}
-                          className={`min-h-32 ${errors.message ? "border-red-500" : ""}`}
+                          className={`min-h-70 ${errors.message ? "border-red-500" : ""}`}
                           placeholder="Tell us more about your interest or question..."
                         />
                         {errors.message && <p className="text-sm text-red-600">{errors.message}</p>}
@@ -265,58 +262,83 @@ export default function ContactPageClient() {
                 </Card>
               </div>
 
-              {/* Contact Information */}
-              <div className="space-y-8">
-                <div>
-                  <h2 className="text-2xl font-bold text-dsa-charcoal mb-6">Get in touch</h2>
-                  <div className="space-y-4">
-                    {contactInfo.map((info) => {
-                      const Icon = info.icon
-                      return (
-                        <div key={info.label} className="flex items-start gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-dsa-red/10">
-                            <Icon className="h-6 w-6 text-dsa-red" />
-                          </div>
-                          <div>
-                            <h3 className="font-semibold text-dsa-charcoal">{info.label}</h3>
-                            <Link
-                              href={info.href}
-                              className="text-muted-foreground hover:text-dsa-red transition-colors focus:text-dsa-red focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2"
-                            >
-                              {info.value}
-                            </Link>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
+              {/* Right column: Become a Member + FAQ aligned */}
+              <div className="flex flex-col h-full space-y-12">
+                {/* Become a Member */}
+                <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                  <CardHeader>
+                    <CardTitle className="text-2xl text-dsa-charcoal">Become a Member</CardTitle>
+                    <CardDescription>
+                      Stay updated on events, opportunities, and more by joining our GroupMe and following us online.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-6">
+                      <Link
+                        href={contactInfo[0].href}
+                        className="flex items-center gap-3 w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-dsa-red hover:bg-dsa-red hover:text-white transition-colors"
+                      >
+                        <SiGroupme className="h-5 w-5" />
+                        <span className="font-medium">Join our GroupMe</span>
+                      </Link>
 
-                {/* Social Media */}
-                <div>
-                  <h3 className="text-lg font-semibold text-dsa-charcoal mb-4">Follow us</h3>
-                  <div className="flex space-x-4">
-                    {socialLinks.map((social) => {
-                      const Icon = social.icon
-                      return (
-                        <Link
-                          key={social.name}
-                          href={social.href}
-                          className="flex h-12 w-12 items-center justify-center rounded-full bg-dsa-red/10 text-dsa-red hover:bg-dsa-red hover:text-white transition-colors focus:bg-dsa-red focus:text-white focus:outline-none focus:ring-2 focus:ring-dsa-red focus:ring-offset-2"
-                          aria-label={social.name}
-                        >
-                          <Icon className="h-6 w-6" />
-                        </Link>
-                      )
-                    })}
-                  </div>
-                </div>
+                      <div>
+                        <h3 className="text-lg font-semibold text-dsa-charcoal mb-4">Follow us</h3>
+                        <div className="space-y-4">
+                          {socialLinks.map((social) => {
+                            const Icon = social.icon
+                            return (
+                              <Link
+                                key={social.name}
+                                href={social.href}
+                                className="flex items-center gap-3 w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-dsa-red hover:bg-dsa-red hover:text-white transition-colors"
+                              >
+                                <Icon className="h-5 w-5" />
+                                <span className="font-medium">Follow on {social.name}</span>
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* FAQ */}
+                  {/* FAQ */}
+                  <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                    <CardHeader>
+                      <CardTitle className="text-2xl text-dsa-charcoal">FAQ</CardTitle>
+                      <CardDescription>
+                        Quick answers to common questions about joining DSA.
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-4">
+                        {[
+                          { q: "💸 Does it cost anything to join?", a: "No, it’s free!" },
+                          { q: "🎓 Do I need experience?", a: "Not at all — just bring your interest." },
+                          { q: "📅 How often are meetings?", a: "Weekly or bi-weekly depending on the semester." },
+                        ].map((faq, index) => (
+                          <div
+                            key={index}
+                            className="group relative flex items-center w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-dsa-charcoal hover:bg-dsa-red hover:text-white transition-colors cursor-pointer"
+                          >
+                            <span className="font-medium">{faq.q}</span>
+                            {/* Hover answer */}
+                            <div className="absolute inset-0 flex items-center justify-center text-center px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-dsa-red text-white rounded-lg">
+                              <span className="text-sm">{faq.a}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
               </div>
             </div>
           </div>
         </section>
-
-        
       </main>
 
       <Footer />
