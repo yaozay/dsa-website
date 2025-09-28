@@ -187,7 +187,7 @@ export default function EventsPageClient() {
                 <div className="lg:col-span-7 xl:col-span-8">
                   <Card className="relative overflow-hidden border border-neutral-200/70 backdrop-blur-sm bg-white/95 shadow-lg shadow-dsa-red/5 hover:shadow-dsa-red/10 transition-shadow">
                     <div className="grid md:grid-cols-2">
-                      <div className="relative h-60 sm:h-72 md:h-full order-2 md:order-1">
+                      <div className="relative h-75 order-2 md:order-1">
                         <Image
                           src={resolveImage(featuredEvent.image, 0)}
                           alt={featuredEvent.title}
@@ -210,7 +210,7 @@ export default function EventsPageClient() {
                           </div>
                         </div>
                       </div>
-                      <div className="relative p-6 sm:p-8 flex flex-col order-1 md:order-2">
+                      <div className="relative p-5 sm:p-6 flex flex-col order-1 md:order-2">
                         <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-dsa-red">
                           <span className="bg-dsa-red/10 text-dsa-red px-2 py-1 rounded-md">
                             Featured
