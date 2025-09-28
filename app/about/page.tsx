@@ -1,226 +1,355 @@
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { MessageCircle, Heart, Users, Mail } from "lucide-react"
-import Link from "next/link"
-import Image from "next/image"
-import type { Metadata } from "next"
-import teamData from "@/data/team.json"
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import {
+  MessageCircle,
+  Heart,
+  Users,
+  Mail,
+  ArrowRight,
+  Sparkles,
+  Target,
+  Handshake,
+} from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+import teamData from "@/data/team.json";
 
 export const metadata: Metadata = {
   title: "About Us - Dialogue Student Association - UH",
-  description: "Learn about DSA's mission, history, leadership team, and what we do at the University of Houston.",
-}
+  description:
+    "Learn about DSA's mission, history, leadership team, and what we do at the University of Houston.",
+};
 
 const whatWeDo = [
   {
     icon: MessageCircle,
     title: "Dialogue Nights",
     description:
-      "Monthly facilitated discussions on important topics affecting our campus and community. We create safe spaces for respectful dialogue across different perspectives.",
+      "Facilitated, student-led conversations about identity, belief, justice, and community—designed for listening and perspective-taking.",
   },
   {
     icon: Heart,
     title: "Community Projects",
     description:
-      "Hands-on service opportunities including food bank volunteering, campus beautification, and partnerships with local nonprofits to address community needs.",
+      "Service initiatives and partnerships that translate conversation into collective action and tangible impact in Houston.",
   },
   {
     icon: Users,
     title: "Campus Collaborations",
     description:
-      "Working with other student organizations, academic departments, and university administration to foster inclusive dialogue and positive change on campus.",
+      "Strategic partnerships with orgs, departments, and centers to co-create inclusive programming and amplify student voices.",
   },
-]
+];
+
+const coreValues = [
+  {
+    icon: Sparkles,
+    title: "Curiosity First",
+    desc: "We ask before we assume. Inquiry is the starting place for connection and understanding.",
+  },
+  {
+    icon: Target,
+    title: "Purposeful Action",
+    desc: "Dialogue matters most when it inspires action rooted in empathy and shared responsibility.",
+  },
+  {
+    icon: Handshake,
+    title: "Radical Welcome",
+    desc: "We intentionally create spaces where every student feels seen, safe, and valued.",
+  },
+];
 
 export default function AboutPage() {
+  const getMemberImage = (img?: string) => {
+    if (!img) return "/placeholder-user.jpg";
+    return img.startsWith("/") ? img : `/${img}`;
+  };
+
+  const SectionDivider = () => (
+    <div className="w-full" aria-hidden="true">
+      <div className="container mx-auto px-4">
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-neutral-300/70 to-transparent dark:via-neutral-700/60" />
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-
       <main>
-        {/* Hero Banner */}
-        <section className="bg-gradient-to-r from-dsa-red to-dsa-red/80 text-white min-h-[400px] flex items-center">
-          <div className="container mx-auto px-4 relative">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl font-bold mb-6 lg:text-6xl">About Our Organization</h1>
-              <p className="text-xl leading-relaxed lg:text-2xl">
-                Fostering meaningful dialogue, community service, and leadership development at the UofH.
+        {/* HERO */}
+        <section className="relative overflow-hidden bg-white">
+          <div className="pointer-events-none absolute inset-0">
+            <div className="absolute -top-40 -left-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.18),transparent_65%)]" />
+            <div className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.12),transparent_70%)]" />
+            <div className="absolute bottom-[-180px] left-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.14),transparent_68%)]" />
+            <div className="absolute top-10 right-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
+          </div>
+          <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
+            <div className="max-w-3xl">
+              <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
+                Building Bridges Through Dialogue
+              </h1>
+              <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
+                We cultivate campuses where curiosity triumphs over division and
+                students lead with empathy, service, and intellectual courage.
               </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button
+                  asChild
+                  className="rounded-xl bg-dsa-red hover:bg-dsa-red/90"
+                >
+                  <Link href="#officers">
+                    Meet the Team <ArrowRight className="h-4 w-4 ml-2" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="rounded-xl">
+                  <Link href="#mission">Our Mission</Link>
+                </Button>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Leadership Team */}
+        <SectionDivider />
+
+        {/* OFFICERS */}
+        <section
+          id="officers"
+          className="py-20 lg:py-28 bg-gradient-to-b from-white via-dsa-light-gray/40 to-white"
+        >
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl lg:text-5xl font-bold text-dsa-charcoal tracking-tight mb-4">
+                Leadership Team
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Students shaping a culture of mindful dialogue and authentic
+                service.
+              </p>
+            </div>
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {teamData.map((member, idx) => {
+                const img = getMemberImage(member.image);
+                return (
+                  <Card
+                    key={member.name}
+                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-sm hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative h-56 w-full overflow-hidden">
+                      <Image
+                        src={img}
+                        alt={member.name}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width:768px) 100vw, 300px"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
+                    </div>
+                    <CardHeader className="px-5 pt-5 pb-0">
+                      <CardTitle className="text-lg font-bold text-dsa-charcoal group-hover:text-dsa-red transition-colors">
+                        {member.name}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="px-5 pt-2 pb-5 flex flex-col gap-3">
+                      <div className="inline-flex items-center max-w-full">
+                        <span className="inline-flex items-center rounded-full bg-dsa-red/10 text-dsa-red text-[11px] font-semibold tracking-wide px-3 py-1 ring-1 ring-dsa-red/20">
+                          {member.role}
+                        </span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-neutral-600 min-h-[48px]">
+                        {member.bio}
+                      </p>
+                      <div className="flex justify-between items-center">
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="rounded-lg hover:border-dsa-red/40 hover:text-dsa-red transition-colors"
+                        >
+                          <Link
+                            href={`mailto:${member.email}`}
+                            aria-label={`Email ${member.name}`}
+                          >
+                            <Mail className="h-4 w-4 mr-2" /> Contact
+                          </Link>
+                        </Button>
+                        <div className="text-[11px] font-medium text-neutral-400">
+                          #{String(idx + 1).padStart(2, "0")}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <SectionDivider />
+
+        {/* CORE VALUES (moved after officers, tighter spacing) */}
         <section className="py-16 lg:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">Meet the Officers</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Meet the dedicated students leading DSA and working to build a more connected campus community.
+              <h2 className="text-3xl lg:text-4xl font-bold text-dsa-charcoal tracking-tight">
+                What Grounds Us
+              </h2>
+              <p className="mt-3 text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto">
+                A culture shaped by values that make meaningful dialogue
+                possible.
               </p>
             </div>
-
-            {/* Officer Cards */}
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {teamData.map((member) => (
-                <Card
-                  key={member.name}
-                  className="
-                    group relative h-full overflow-hidden
-                    rounded-2xl border border-neutral-200/60 dark:border-neutral-800
-                    bg-white dark:bg-neutral-900
-                    transform-gpu will-change-transform
-                    motion-safe:transition-transform motion-safe:duration-200
-                    hover:-translate-y-1
-                    shadow-sm hover:shadow-md
-                  "
-                >
-                  {/* Decorative corner glow (static) */}
-                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle_at_center,theme(colors.dsa-red/15),transparent_70%)] blur-sm" />
-
-                  <CardHeader className="text-center">
-                    {/* Avatar with subtle gradient ring */}
-                    <div className="mx-auto mb-5 relative h-28 w-28">
-                      <div className="absolute inset-0 rounded-full p-[2px] bg-[conic-gradient(from_180deg,theme(colors.dsa-red),#f59e0b,transparent)] opacity-30" />
-                      <div className="relative h-full w-full overflow-hidden rounded-full ring-2 ring-white/70 dark:ring-neutral-800">
-                        <Image
-                          src={member.image || "/placeholder.svg"}
-                          alt={`${member.name}, ${member.role}`}
-                          fill
-                          sizes="112px"
-                          className="object-cover"
-                          loading="lazy"
-                          decoding="async"
-                        />
+            <div className="grid gap-6 md:grid-cols-3">
+              {coreValues.map((v) => {
+                const Icon = v.icon;
+                return (
+                  <Card
+                    key={v.title}
+                    className="relative overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 hover:border-dsa-red/30 transition-colors"
+                  >
+                    <CardHeader className="relative pb-3">
+                      <div className="h-12 w-12 rounded-lg bg-dsa-red/10 flex items-center justify-center">
+                        <Icon className="h-6 w-6 text-dsa-red" />
                       </div>
-                    </div>
+                      <CardTitle className="mt-3 text-lg font-semibold text-dsa-charcoal">
+                        {v.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-0 pb-5">
+                      <p className="text-sm leading-relaxed text-neutral-600">
+                        {v.desc}
+                      </p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
-                    <CardTitle className="text-xl font-semibold text-dsa-charcoal dark:text-white">
-                      {member.name}
-                    </CardTitle>
+        <SectionDivider />
 
-                    {/* Role badge */}
-                    <div
-                      className="
-                        mt-3 inline-flex items-center justify-center
-                        rounded-full px-3 py-1 text-xs font-medium
-                        text-dsa-red bg-dsa-red/10 ring-1 ring-dsa-red/20
-                      "
-                    >
-                      {member.role}
-                    </div>
-                  </CardHeader>
-
-                  <CardContent className="flex flex-col items-center text-center gap-5 pb-6">
-                    {/* Bio */}
-                    <p className="mx-auto max-w-[42ch] text-sm leading-relaxed text-muted-foreground line-clamp-4">
-                      {member.bio}
+        {/* MISSION + STORY */}
+        <section id="mission" className="py-20 lg:py-28 relative">
+          <div className="pointer-events-none absolute inset-0 opacity-60">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[900px] w-[900px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
+          </div>
+          <div className="relative container mx-auto px-4">
+            <div className="grid lg:grid-cols-12 gap-14 items-start">
+              <div className="lg:col-span-5 space-y-8">
+                <div>
+                  <h2 className="text-3xl lg:text-4xl font-bold text-dsa-charcoal tracking-tight mb-4">
+                    Our Mission
+                  </h2>
+                  <p className="text-lg leading-relaxed text-neutral-700">
+                    We exist to build bridges across difference through
+                    meaningful dialogue, collaborative service, and
+                    transformative student leadership formation.
+                  </p>
+                </div>
+                <Card className="rounded-2xl border border-dsa-red/20 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+                  <CardContent className="p-7 space-y-5">
+                    <h3 className="text-lg font-semibold text-dsa-red">
+                      Why It Matters
+                    </h3>
+                    <p className="text-sm leading-relaxed text-neutral-600">
+                      Polarization and social fragmentation can shrink our sense
+                      of community. We create intentional spaces where students
+                      discover shared humanity and practice civic empathy.
                     </p>
-
-                    {/* Contact */}
-                    <div className="flex items-center justify-center">
-                      <Button
-                        asChild
-                        size="sm"
-                        variant="outline"
-                        className="
-                          bg-transparent
-                          motion-safe:transition-[transform,opacity] motion-safe:duration-150
-                          hover:scale-[1.02] focus:scale-[1.02]
-                          focus-visible:ring-2 focus-visible:ring-dsa-red/40
-                        "
-                      >
-                        <Link href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>
-                          <Mail className="mr-2 h-4 w-4" />
-                          Contact
-                        </Link>
-                      </Button>
-                    </div>
-
-                    {/* Subtle divider */}
-                    <div className="h-px w-24 bg-gradient-to-r from-transparent via-neutral-300/70 to-transparent dark:via-neutral-700/70" />
+                    <p className="text-sm leading-relaxed text-neutral-600">
+                      Our approach blends reflection, skill-building, and
+                      collaborative action—equipping students to listen deeply,
+                      speak thoughtfully, and lead responsibly.
+                    </p>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Mission Statement */}
-        <section className="py-16 lg:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold text-dsa-charcoal mb-6 lg:text-4xl">Our Mission</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl">
-                  The Dialogue Student Association exists to build bridges across diverse communities at the University
-                  of Houston through meaningful conversation, collaborative service, and leadership development.
-                </p>
               </div>
-
-              <Card className="rounded-2xl border-2 border-dsa-red/20 bg-dsa-light-gray/50">
-                <CardContent className="p-8">
-                  <h3 className="text-xl font-semibold text-dsa-charcoal mb-4">Our Story</h3>
-                  <p className="text-base leading-relaxed mb-4">
-                    Founded in 2019 by a group of passionate UH students, the Dialogue Student Association emerged from
-                    a recognition that our increasingly diverse campus needed spaces for authentic conversation and
-                    connection. What started as informal discussion groups in residence halls has grown into a vibrant
-                    organization serving hundreds of students each year.
-                  </p>
-                  <p className="text-base leading-relaxed mb-4">
-                    We believe that meaningful dialogue is the foundation of understanding, and that through respectful
-                    conversation across differences, we can build a stronger, more inclusive campus community. Our
-                    commitment to service reflects our belief that dialogue must be paired with action to create lasting
-                    positive change.
-                  </p>
-                  <p className="text-base leading-relaxed">
-                    Today, DSA continues to evolve while staying true to our core values of dialogue, service, and
-                    leadership. We're proud to be a space where all Cougars can engage with important issues, develop
-                    their leadership skills, and make a meaningful impact in our Houston community.
-                  </p>
-                </CardContent>
-              </Card>
+              <div className="lg:col-span-7 space-y-10">
+                <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40">
+                  <CardContent className="p-8 space-y-5">
+                    <h3 className="text-xl font-semibold text-dsa-charcoal">
+                      Our Story
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-700">
+                      Founded in 2019 by students who believed conversation
+                      could be a catalyst for change, DSA began as small
+                      living-learning gatherings. Those early circles of trust
+                      evolved into a campus-wide movement for inclusive
+                      dialogue.
+                    </p>
+                    <p className="text-base leading-relaxed text-neutral-700">
+                      Today we facilitate structured dialogues, coordinate
+                      service partnerships, and mentor emerging student leaders.
+                      What started as a handful of students has grown into a
+                      community shaping campus culture one conversation at a
+                      time.
+                    </p>
+                    <p className="text-base leading-relaxed text-neutral-700">
+                      We continue to experiment, iterate, and learn—remaining
+                      committed to hospitality, intellectual humility, and
+                      building a more connected Houston community.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* What We Do */}
-        <section className="py-16 bg-dsa-light-gray lg:py-24">
+        <SectionDivider />
+
+        {/* PROGRAM PILLARS / WHAT WE DO */}
+        <section className="py-20 lg:py-28 bg-dsa-light-gray/60">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-dsa-charcoal mb-4 lg:text-4xl">What We Do</h2>
+            <div className="text-center mb-14">
+              <h2 className="text-3xl lg:text-4xl font-bold text-dsa-charcoal tracking-tight mb-4">
+                What We Do
+              </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Our activities are designed to foster meaningful connections and create positive impact both on campus
-                and in our broader community.
+                Programming that turns values into lived practice & sustained
+                impact.
               </p>
             </div>
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-10 lg:grid-cols-3">
               {whatWeDo.map((activity) => {
-                const Icon = activity.icon
+                const Icon = activity.icon;
                 return (
-                  <Card key={activity.title} className="rounded-2xl border-2 transition-colors hover:border-dsa-red/20">
-                    <CardHeader className="text-center">
-                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
+                  <Card
+                    key={activity.title}
+                    className="relative overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 hover:border-dsa-red/30 transition-colors"
+                  >
+                    <CardHeader className="relative">
+                      <div className="h-16 w-16 rounded-2xl bg-dsa-red/10 flex items-center justify-center">
                         <Icon className="h-8 w-8 text-dsa-red" />
                       </div>
-                      <CardTitle className="text-xl text-dsa-charcoal">{activity.title}</CardTitle>
+                      <CardTitle className="mt-6 text-xl font-semibold text-dsa-charcoal">
+                        {activity.title}
+                      </CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-base leading-relaxed text-center">
+                    <CardContent className="relative pt-0">
+                      <CardDescription className="text-base leading-relaxed text-neutral-600">
                         {activity.description}
                       </CardDescription>
                     </CardContent>
                   </Card>
-                )
+                );
               })}
             </div>
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
-  )
+  );
 }
