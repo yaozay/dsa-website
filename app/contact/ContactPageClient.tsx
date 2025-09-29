@@ -145,8 +145,6 @@ export default function ContactPageClient() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
-
       <main>
         {/* Hero Section (modern white variant with radial gradient bursts) */}
         <section className="relative overflow-hidden bg-white">

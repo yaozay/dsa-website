@@ -122,8 +122,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <AnnouncementBanner />
-      <Navigation />
-
+      
       <main className="relative">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-red-50/30">

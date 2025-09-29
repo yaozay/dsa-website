@@ -158,7 +158,6 @@ export default function EventsPageClient() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
       <main>
         {/* HERO + FEATURED EVENT (White with red gradient bursts) */}
         <section className="relative overflow-hidden bg-white">

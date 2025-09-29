@@ -16,8 +16,6 @@ const zelleEmail = "donate@dsa-uh.org"; // temporary placeholder per request
 export default function DonatePage() {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
-
       <main>
         {/* Hero Section (modern white variant with radial bursts) */}
         <section className="relative overflow-hidden bg-white">

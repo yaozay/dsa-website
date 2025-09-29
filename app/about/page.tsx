@@ -84,7 +84,6 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden bg-white">
