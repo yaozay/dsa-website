@@ -204,10 +204,6 @@ export default function HomePage() {
                           url: "/dsagbm.JPG",
                           alt: "DSA members engaging in dialogue",
                         },
-                        {
-                          url: "/DSAPIC1.JPG",
-                          alt: "DSA community service event",
-                        },
                         { url: "/DSAPIC2.JPG", alt: "Officer" },
                         { url: "/DSAPIC3.jpg", alt: "DSA members having fun" },
                         { url: "/DSAPIC5.jpg", alt: "DSA is the best!" },
