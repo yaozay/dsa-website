@@ -127,30 +127,6 @@ export default function HomePage() {
       <main className="relative">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-red-50/30">
-          {/* Enhanced Background Elements */}
-          <div className="absolute inset-0 -z-10">
-            {/* Gradient Orbs */}
-            <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-dsa-red/20 to-red-300/20 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-r from-blue-200/20 to-purple-200/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-
-            {/* Geometric Pattern */}
-            <div className="absolute inset-0 opacity-[0.02]">
-              <div
-                className="absolute inset-0"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8102E' fill-opacity='0.4'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v30H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Floating Elements */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-dsa-red/30 rounded-full animate-bounce delay-0"></div>
-            <div className="absolute top-1/3 right-1/4 w-3 h-3 bg-blue-400/30 rounded-full animate-bounce delay-500"></div>
-            <div className="absolute bottom-1/3 left-1/3 w-1.5 h-1.5 bg-purple-400/30 rounded-full animate-bounce delay-1000"></div>
-          </div>
-
           <div className="container mx-auto px-4 py-16 lg:py-20 relative">
             <div className="grid gap-16 lg:grid-cols-2 lg:gap-20 items-center">
               {/* LEFT: text column */}
@@ -384,11 +360,13 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 md:gap-12 items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-10 md:gap-12 items-center">
               {[
                 { src: "/ut-austin-logo.png", alt: "UT Austin" },
                 { src: "/ut-dallas-logo.png", alt: "UT Dallas" },
-                { src: "/nau-logo.png", alt: "Northern Arizona University" },
+                { src: "/nau-logo.png", alt: "North American University" },
+                // Filename uses underscore in /public, adjust path accordingly
+                { src: "/tamu-logo.png", alt: "Texas A&M University" },
               ].map((logo) => (
                 <div
                   key={logo.src}
