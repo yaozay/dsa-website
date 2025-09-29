@@ -19,7 +19,13 @@ import {
 } from "@/components/ui/accordion";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { Clock, MapPin, CalendarDays, UserRoundCheck } from "lucide-react";
+import {
+  Clock,
+  MapPin,
+  CalendarDays,
+  UserRoundCheck,
+  Star,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import eventsData from "@/data/events.json";
@@ -185,6 +191,12 @@ export default function EventsPageClient() {
               {featuredEvent && (
                 <div className="lg:col-span-7 xl:col-span-8">
                   <Card className="relative overflow-hidden border border-neutral-200/70 backdrop-blur-sm bg-white/95 shadow-lg shadow-dsa-red/5 hover:shadow-dsa-red/10 transition-shadow">
+                    {/* Featured Ribbon */}
+                    <div className="absolute -top-3 left-6 z-20">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red text-white text-[11px] font-semibold tracking-wide px-3 py-1 shadow-lg ring-1 ring-white/40">
+                        <Star className="w-3.5 h-3.5" /> Featured Event
+                      </span>
+                    </div>
                     <div className="grid md:grid-cols-2">
                       <div className="relative h-75 order-2 md:order-1">
                         <Image
@@ -210,15 +222,14 @@ export default function EventsPageClient() {
                         </div>
                       </div>
                       <div className="relative p-5 sm:p-6 flex flex-col order-1 md:order-2">
-                        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-dsa-red">
-                          <span className="bg-dsa-red/10 text-dsa-red px-2 py-1 rounded-md">
-                            Featured
-                          </span>
-                          <span className="text-neutral-400">Upcoming</span>
-                        </div>
                         <CardTitle className="mt-4 text-2xl sm:text-3xl font-extrabold leading-snug text-dsa-red">
                           {featuredEvent.title}
                         </CardTitle>
+                        <div className="mt-2 inline-flex items-center gap-2">
+                          <span className="inline-flex items-center rounded-md bg-dsa-red/10 text-dsa-red px-2 py-1 text-[10px] font-semibold tracking-wide uppercase">
+                            Upcoming
+                          </span>
+                        </div>
                         <CardDescription className="mt-4 text-base font-medium leading-relaxed text-neutral-600">
                           {featuredEvent.description}
                         </CardDescription>
@@ -346,6 +357,12 @@ export default function EventsPageClient() {
                                 <div
                                   className={`absolute inset-0 bg-gradient-to-tr ${theme.overlay}`}
                                 />
+                                {/* Upcoming badge */}
+                                <div className="absolute top-4 right-4">
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-dsa-red shadow-sm border border-dsa-red/20">
+                                    <Clock className="w-3 h-3" /> Upcoming
+                                  </span>
+                                </div>
                                 <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md bg-black/55 text-white/95 backdrop-blur-sm px-3 py-1.5 shadow-sm">
                                   <span className="text-xs font-semibold tracking-wide">
                                     {monthLabel}

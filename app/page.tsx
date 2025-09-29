@@ -122,15 +122,15 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <AnnouncementBanner />
-      
+
       <main className="relative">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-red-50/30">
-          <div className="container mx-auto px-4 py-16 lg:py-20 relative">
+          <div className="container mx-auto px-4 py-12 lg:py-20 relative">
             <div className="grid gap-16 lg:grid-cols-2 lg:gap-20 items-center">
               {/* LEFT: text column */}
               <div
-                className={`relative z-10 space-y-6 transition-all duration-1000 ${
+                className={`relative z-10 space-y-3 transition-all duration-1000 ${
                   isVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-8"
