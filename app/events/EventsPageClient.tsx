@@ -11,13 +11,6 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Clock, MapPin, CalendarDays, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
@@ -35,8 +28,6 @@ type Event = {
   tags: string[];
   image: string;
   isPast?: boolean;
-  monthShort?: string;
-  day?: string;
   theme?: "red" | "blue" | "green" | "amber";
 };
 
@@ -44,42 +35,31 @@ const allEvents: Event[] = [...eventsData];
 
 const fallbackImages = ["/dsagbm.jpg", "/DSAPIC1.jpg"];
 
-type FilterType = "all";
-
 type MonthFilter = string | "All";
 
 export default function EventsPageClient() {
-  // Month chip filter (computed from upcoming events)
   const [monthFilter, setMonthFilter] = useState<MonthFilter>("All");
-
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth();
-  const currentYear = currentDate.getFullYear();
 
   const THEME = {
     red: {
       overlay: "from-dsa-red/15 via-dsa-red/5 to-transparent",
       rsvp: "bg-dsa-red hover:bg-dsa-red/90",
       title: "text-dsa-red",
-      banner: "bg-dsa-red",
     },
     blue: {
       overlay: "from-indigo-700/15 via-indigo-400/5 to-transparent",
       rsvp: "bg-indigo-700 hover:bg-indigo-800",
       title: "text-indigo-800",
-      banner: "bg-indigo-700",
     },
     green: {
       overlay: "from-emerald-600/15 via-emerald-400/5 to-transparent",
       rsvp: "bg-emerald-600 hover:bg-emerald-700",
       title: "text-emerald-700",
-      banner: "bg-emerald-600",
     },
     amber: {
       overlay: "from-amber-600/15 via-amber-400/5 to-transparent",
       rsvp: "bg-amber-600 hover:bg-amber-700",
       title: "text-amber-700",
-      banner: "bg-amber-600",
     },
   } as const;
 
@@ -95,7 +75,9 @@ export default function EventsPageClient() {
     return { upcomingEvents: upcoming, pastEvents: past };
   }, []);
 
-  // Derive month chips from upcoming events
+  // Copy some dummy events into past
+  const dummyPastEvents = upcomingEvents.slice(0, 4);
+
   const availableMonths = useMemo<MonthFilter[]>(() => {
     const set = new Set<string>();
     upcomingEvents.forEach((e) => {
@@ -129,9 +111,6 @@ export default function EventsPageClient() {
     });
   }, [upcomingEvents, monthFilter]);
 
-  // We'll still determine a featured event (first upcoming) but render it in-line with the others
-  const featuredEvent = filteredUpcomingEvents[0];
-
   const generateICSLink = (_event: any) => "#";
 
   const formatTime = (timeString: string) =>
@@ -140,15 +119,6 @@ export default function EventsPageClient() {
       minute: "2-digit",
       hour12: true,
     });
-
-  const getMonthShort = (e: Event) =>
-    e.monthShort ||
-    new Date(e.date)
-      .toLocaleDateString("en-US", { month: "short" })
-      .toUpperCase();
-
-  const getDay = (e: Event) =>
-    e.day || new Date(e.date).toLocaleDateString("en-US", { day: "2-digit" });
 
   const resolveImage = (img: string | undefined, idx: number) => {
     const missing =
@@ -159,29 +129,16 @@ export default function EventsPageClient() {
   return (
     <div className="min-h-screen bg-background">
       <main>
-        {/* HERO + FEATURED EVENT (White with red gradient bursts) */}
+        {/* HERO */}
         <section className="relative overflow-hidden bg-white">
-          {/* Gradient Bursts */}
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-40 -left-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.18),transparent_65%)]" />
-            <div className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.12),transparent_70%)]" />
-            <div className="absolute bottom-[-180px] left-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.14),transparent_68%)]" />
-            <div className="absolute top-10 right-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
-          </div>
           <div className="relative container mx-auto px-4 pt-24 lg:pt-28 pb-10 lg:pb-12">
-            <div className="grid lg:grid-cols-12 gap-12 items-start">
-              {/* Heading Block */}
-              <div className="lg:col-span-6 xl:col-span-5 max-w-2xl mb-10">
-                <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
-                  Events
-                </h1>
-                <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed">
-                  Join us for dialogue nights, community service projects, and
-                  leadership development opportunities.
-                </p>
-              </div>
-              {/* No separate featured card: featured event is included in timeline below */}
-            </div>
+            <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
+              Events
+            </h1>
+            <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed">
+              Join us for dialogue nights, community service projects, and
+              leadership development opportunities.
+            </p>
           </div>
         </section>
 
@@ -206,7 +163,6 @@ export default function EventsPageClient() {
 
               {/* UPCOMING */}
               <TabsContent value="upcoming" className="space-y-16">
-                {/* Month Chips */}
                 {availableMonths.length > 1 && (
                   <div className="flex gap-2 flex-wrap -mt-4">
                     {availableMonths.map((m) => {
@@ -215,7 +171,7 @@ export default function EventsPageClient() {
                         <button
                           key={m}
                           onClick={() => setMonthFilter(m)}
-                          className={`relative rounded-full border px-4 py-1.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-dsa-red/50 ${
+                          className={`relative rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
                             active
                               ? "border-dsa-red bg-dsa-red text-white shadow-sm"
                               : "border-neutral-200 bg-white/70 hover:border-dsa-red/50 hover:text-dsa-red"
@@ -247,9 +203,8 @@ export default function EventsPageClient() {
                       }).format(dateObj);
                       return (
                         <li key={event.id} className="relative md:pl-16">
-                          {/* Dot */}
                           <div className="hidden md:block absolute left-2.5 top-4 h-3 w-3 rounded-full border-2 border-white bg-dsa-red shadow ring-4 ring-dsa-red/20" />
-                          <Card className="group overflow-hidden border-neutral-200/70 transition-all hover:border-dsa-red/40 hover:shadow-md">
+                          <Card className="group overflow-hidden border-neutral-200/70 bg-white transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:border-dsa-red/40">
                             <div className="flex flex-col lg:flex-row">
                               <div className="relative w-full lg:w-80 h-52 lg:h-auto shrink-0">
                                 <Image
@@ -261,14 +216,8 @@ export default function EventsPageClient() {
                                 <div
                                   className={`absolute inset-0 bg-gradient-to-tr ${theme.overlay}`}
                                 />
-                                {/* Upcoming badge
-                                <div className="absolute top-4 right-4">
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-dsa-red shadow-sm border border-dsa-red/20">
-                                    <Clock className="w-3 h-3" /> Upcoming
-                                  </span>
-                                </div> */}
-                                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md bg-black/55 text-white/95 backdrop-blur-sm px-3 py-1.5 shadow-sm">
-                                  <span className="text-xs font-semibold tracking-wide">
+                                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md bg-black/55 text-white/95 px-3 py-1.5 shadow-sm">
+                                  <span className="text-xs font-semibold">
                                     {monthLabel}
                                   </span>
                                   <span className="text-lg font-extrabold leading-none">
@@ -313,14 +262,14 @@ export default function EventsPageClient() {
                                       ))}
                                     </div>
                                   )}
-                                  <div className="mt-auto pt-6 flex flex-wrap gap-2 items-center">
+                                  <div className="mt-auto pt-6 flex gap-2">
                                     <Button
                                       asChild
                                       size="sm"
-                                      className={`${theme.rsvp} rounded-xl`}
+                                      className={`${theme.rsvp} rounded-xl transform transition-transform duration-300 hover:scale-105`}
                                     >
                                       <Link href={generateICSLink(event)}>
-                                        <UserRoundCheck className="h-4 w-4 mr-2" />{" "}
+                                        <UserRoundCheck className="h-4 w-4 mr-2" />
                                         RSVP
                                       </Link>
                                     </Button>
@@ -328,18 +277,13 @@ export default function EventsPageClient() {
                                       asChild
                                       variant="outline"
                                       size="sm"
-                                      className="rounded-xl"
+                                      className="rounded-xl transform transition-transform duration-300 hover:scale-105"
                                     >
                                       <Link href={generateICSLink(event)}>
-                                        <CalendarDays className="h-4 w-4 mr-2" />{" "}
+                                        <CalendarDays className="h-4 w-4 mr-2" />
                                         Add to Calendar
                                       </Link>
                                     </Button>
-                                    {event.id === featuredEvent?.id && (
-                                      <span className="inline-flex items-center rounded-md bg-gradient-to-r from-dsa-red/15 to-red-500/15 text-dsa-red px-2 py-1 text-[10px] font-semibold tracking-wide uppercase border border-dsa-red/30">
-                                        Featured
-                                      </span>
-                                    )}
                                   </div>
                                 </CardContent>
                               </div>
@@ -348,43 +292,51 @@ export default function EventsPageClient() {
                         </li>
                       );
                     })}
-                    {filteredUpcomingEvents.length === 0 && (
-                      <li className="text-sm text-muted-foreground ml-1">
-                        No events in this month.
-                      </li>
-                    )}
                   </ol>
                 </div>
               </TabsContent>
 
               {/* PAST */}
               <TabsContent value="past" className="mt-4">
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="past-events">
-                    <AccordionTrigger className="text-lg font-semibold">
-                      Past Events ({pastEvents.length})
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="grid gap-6 mt-8 lg:grid-cols-2">
-                        {pastEvents.map((event, idx) => {
-                          const displayImage = resolveImage(event.image, idx);
-                          return (
-                            <Card
-                              key={event.id}
-                              className="h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 transition-all duration-300 hover:border-dsa-red/30 hover:shadow-md"
-                            >
-                              <div className="relative h-40">
+                <div className="relative">
+                  <div className="absolute left-4 top-0 bottom-0 hidden md:block">
+                    <div className="h-full w-px bg-gradient-to-b from-dsa-red via-dsa-red/30 to-transparent" />
+                  </div>
+                  <ol className="space-y-10 md:space-y-14">
+                    {[...pastEvents, ...dummyPastEvents].map((event, idx) => {
+                      const displayImage = resolveImage(event.image, idx);
+                      const dateObj = new Date(event.date);
+                      const monthLabel = new Intl.DateTimeFormat("en-US", {
+                        month: "short",
+                      }).format(dateObj);
+                      const dayLabel = new Intl.DateTimeFormat("en-US", {
+                        day: "2-digit",
+                      }).format(dateObj);
+                      return (
+                        <li key={`${event.id}-past`} className="relative md:pl-16">
+                          <div className="hidden md:block absolute left-2.5 top-4 h-3 w-3 rounded-full border-2 border-white bg-dsa-red shadow ring-4 ring-dsa-red/20" />
+                          <Card className="group overflow-hidden border-neutral-200/70 bg-white transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 hover:border-dsa-red/40">
+                            <div className="flex flex-col lg:flex-row">
+                              <div className="relative w-full lg:w-80 h-52 lg:h-auto shrink-0">
                                 <Image
                                   src={displayImage}
                                   alt={event.title}
                                   fill
-                                  className="object-cover"
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                                <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-black/10 to-transparent" />
+                                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md bg-black/55 text-white/95 px-3 py-1.5 shadow-sm">
+                                  <span className="text-xs font-semibold">
+                                    {monthLabel}
+                                  </span>
+                                  <span className="text-lg font-extrabold leading-none">
+                                    {dayLabel}
+                                  </span>
+                                </div>
                               </div>
-                              <div className="flex flex-col flex-1">
-                                <CardHeader className="pt-6">
-                                  <CardTitle className="text-lg font-extrabold text-dsa-charcoal">
+                              <div className="flex flex-col flex-1 p-6">
+                                <CardHeader className="p-0">
+                                  <CardTitle className="text-xl font-extrabold text-dsa-charcoal">
                                     {event.title}
                                   </CardTitle>
                                   <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -392,16 +344,16 @@ export default function EventsPageClient() {
                                     <span>{event.location}</span>
                                   </div>
                                 </CardHeader>
-                                <CardContent className="flex flex-col flex-1">
-                                  <p className="text-sm font-medium mt-4 leading-relaxed">
+                                <CardContent className="p-0 mt-5 flex flex-col flex-1">
+                                  <CardDescription className="text-base font-medium leading-relaxed">
                                     {event.description}
-                                  </p>
+                                  </CardDescription>
                                   {!!event.tags?.length && (
-                                    <div className="mt-4 flex flex-wrap gap-2">
+                                    <div className="flex flex-wrap gap-2 mt-4">
                                       {event.tags.map((tag) => (
                                         <Badge
                                           key={tag}
-                                          variant="outline"
+                                          variant="secondary"
                                           className="text-[11px] tracking-wide"
                                         >
                                           {tag}
@@ -409,38 +361,16 @@ export default function EventsPageClient() {
                                       ))}
                                     </div>
                                   )}
-                                  <div className="mt-auto pt-6 flex gap-2">
-                                    <Button
-                                      asChild
-                                      size="sm"
-                                      className="bg-dsa-red hover:bg-dsa-red/90 rounded-xl"
-                                    >
-                                      <Link href={generateICSLink(event)}>
-                                        <UserRoundCheck className="h-4 w-4 mr-2" />{" "}
-                                        RSVP
-                                      </Link>
-                                    </Button>
-                                    <Button
-                                      asChild
-                                      variant="outline"
-                                      size="sm"
-                                      className="rounded-xl"
-                                    >
-                                      <Link href={generateICSLink(event)}>
-                                        <CalendarDays className="h-4 w-4 mr-2" />{" "}
-                                        Add to Calendar
-                                      </Link>
-                                    </Button>
-                                  </div>
+                                  {/* Notice: No RSVP or Add to Calendar buttons here */}
                                 </CardContent>
                               </div>
-                            </Card>
-                          );
-                        })}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
+                            </div>
+                          </Card>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
               </TabsContent>
             </Tabs>
           </div>
