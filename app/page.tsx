@@ -31,10 +31,10 @@ import { ImageSlider } from "@/components/ImageSlider";
 import Image from "next/image";
 
 const stats = [
-  { number: "100+", label: "Active Members" },
+  { number: "150+", label: "Active Members" },
   { number: "10+", label: "Events This Year" },
-  { number: "2+", label: "Years at UH" },
-  { number: "500+", label: "People Reached" }, // shortened per request
+  { number: "1+", label: "Years at UH" },
+  { number: "500+", label: "People Reached" },
 ];
 
 const pillars = [
@@ -52,9 +52,9 @@ const pillars = [
   },
   {
     icon: Users,
-    title: "Leadership",
+    title: "Collaboration",
     description:
-      "Develop essential leadership skills through workshops, mentorship, and hands-on experience.",
+      "Collaborate with other student organizations and community groups to amplify our impact and reach.",
   },
 ];
 
@@ -90,21 +90,21 @@ const testimonials = [
     quote:
       "DSA is a joy to be a part of. I love the opportunity I get to converse with people from different backgrounds. Hearing their stories, purposes, and dreams inspire me to strive to be the best version of myself.",
     author: "Sameeha O.",
-    role: "Sophomore",
+    role: "Junior",
     rating: 5,
   },
   {
     quote:
       "Being part of DSA has been a great experience. It has allowed me to meet new people from different backgrounds, have meaningful conversations and exchange new ideas. It has also given me opportunity to get out of my comfort zone while learning from others and growing as a person.",
     author: "Mildred J.",
-    role: "Sophomore",
+    role: "Junior",
     rating: 5,
   },
   {
     quote:
       "DSA is such a wonderful organization to be a part of. I found them at their first tabling event, at the library, and I have been here ever since. I feel like I can authentically be me and I don't have to hide who I am because they respect everyone equally and genuinely regardless of who you are.",
     author: "Trinity D.",
-    role: "Sophomore",
+    role: "Junior",
     rating: 5,
   },
 ];
@@ -138,15 +138,15 @@ export default function HomePage() {
               >
                 <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
                   <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                    Connections begin
+                    "Connections begin
                   </span>
                   <br />
-                  with conversations
+                  with Conversations"
                 </h1>
 
                 <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl max-w-prose">
                   We're a student-led community hosting conversations, service
-                  projects, and leadership workshops open to everyone.
+                  projects, and collaborations that is open to everyone.
                 </p>
 
                 <div className="flex flex-col gap-4 sm:flex-row">
@@ -167,20 +167,6 @@ export default function HomePage() {
                     className="border-2 hover:border-dsa-red hover:text-dsa-red transition-all duration-300"
                   >
                     <Link href="/events">View Events</Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="border-2 hover:border-dsa-red hover:text-dsa-red transition-all duration-300"
-                  >
-                    <Link
-                      href="https://www.gofundme.com/f/help-restore-sight-support-cataract-surgeries-in-africa/cl/s?utm_campaign=fp_sharesheet&utm_content=amp13_c&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3Ab4bd1beb-7571-4d0c-9276-92a638bf9421&ts=1756225240"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Donate
-                    </Link>
                   </Button>
                 </div>
               </div>
@@ -204,7 +190,7 @@ export default function HomePage() {
                           url: "/dsagbm.JPG",
                           alt: "DSA members engaging in dialogue",
                         },
-                        { url: "/DSAPIC2.JPG", alt: "Officer" },
+                        { url: "/dsaxumr.jpeg", alt: "Collaboration on Project Downtown" },
                         { url: "/DSAPIC3.jpg", alt: "DSA members having fun" },
                         { url: "/DSAPIC5.jpg", alt: "DSA is the best!" },
                       ]}
@@ -234,7 +220,7 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Building connections that matter
+                Building connections that matter!
               </p>
             </div>
 
@@ -290,7 +276,7 @@ export default function HomePage() {
               </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
                 We believe in the power of meaningful dialogue, community
-                service, and leadership development to create lasting positive
+                service, and collaborations to create lasting positive
                 change in our world.
               </p>
             </div>
@@ -397,7 +383,7 @@ export default function HomePage() {
 
               <h2 className="text-4xl lg:text-5xl font-bold mb-6">
                 Stories from Our{" "}
-                <span className="bg-gradient-to-r from-dsa-red via-red-400 to-orange-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
                   Community
                 </span>
               </h2>
@@ -475,10 +461,7 @@ export default function HomePage() {
                 <span>Join Our Movement</span>
               </div>
               <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight tracking-tight">
-                Ready to Make a <br className="hidden lg:block" />
-                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  Difference?
-                </span>
+                Ready to Make a <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">Difference?</span>
               </h2>
               <p className="text-xl text-slate-600 mb-12 max-w-2xl mx-auto leading-relaxed">
                 Whether you want to join our community, volunteer for causes you
@@ -515,35 +498,7 @@ export default function HomePage() {
                   );
                 })}
               </div>
-              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-dsa-red hover:bg-dsa-red/90 text-white text-lg px-8 py-6 rounded-2xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
-                >
-                  <Link href="/contact">
-                    <span className="flex items-center gap-3">
-                      Join DSA Today <ArrowRight className="w-5 h-5" />
-                    </span>
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-dsa-red/30 text-dsa-red hover:bg-dsa-red hover:text-white text-lg px-8 py-6 rounded-2xl backdrop-blur-sm transition-colors"
-                >
-                  <Link
-                    href="https://www.gofundme.com/f/help-restore-sight-support-cataract-surgeries-in-africa/cl/s?utm_campaign=fp_sharesheet&utm_content=amp13_c&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3Ab4bd1beb-7571-4d0c-9276-92a638bf9421&ts=1756225240"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Heart className="w-4 h-4" /> Support Our Cause
-                    </span>
-                  </Link>
-                </Button>
-              </div>
+              
             </div>
           </div>
         </section>
@@ -551,7 +506,6 @@ export default function HomePage() {
 
       <Footer />
 
-      {/* Removed typing effect styles */}
     </div>
   );
 }

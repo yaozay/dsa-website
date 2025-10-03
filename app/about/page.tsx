@@ -64,11 +64,15 @@ export default function AboutPage() {
         <section className="relative overflow-hidden bg-white">
           <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
             <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
-                Building Bridges Through Dialogue
-              </h1>
+            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+                  <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
+                    "Building Bridges
+                  </span>
+                  <br />
+                  Through Dialogue"
+                </h1>
               <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
-                We cultivate campuses where curiosity triumphs over division and
+                We create spaces where curiosity wins over division and
                 students lead with empathy, service, and intellectual courage.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
@@ -89,6 +93,85 @@ export default function AboutPage() {
         </section>
 
         <SectionDivider />
+
+
+        {/* MISSION + STORY */}
+        <section id="mission" className="py-20 lg:py-28 relative">
+          <div className="relative container mx-auto px-4">
+            <div className="grid lg:grid-cols-12 gap-14 items-start">
+              <div className="lg:col-span-5 space-y-8">
+                <div>
+                  <h2 className="text-3xl lg:text-4xl font-bold text-dsa-charcoal tracking-tight mb-4">
+                    Our Mission
+                  </h2>
+                  <p className="text-lg leading-relaxed text-neutral-700">
+                    We exist to build bridges across difference through
+                    meaningful dialogue, collaborative service, and
+                    transformative student leadership formation.
+                  </p>
+                </div>
+                <Card className="rounded-2xl border border-dsa-red/20 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+                  <CardContent className="p-7 space-y-5">
+                    <h3 className="text-lg font-semibold text-dsa-red">
+                      Why It Matters
+                    </h3>
+                    <p className="text-sm leading-relaxed text-neutral-600">
+                      Polarization and social fragmentation can shrink our sense
+                      of community. We create intentional spaces where students
+                      discover shared humanity and practice civic empathy.
+                    </p>
+                    <p className="text-sm leading-relaxed text-neutral-600">
+                      Our approach blends reflection, skill-building, and
+                      collaborative action—equipping students to listen deeply,
+                      speak thoughtfully, and lead responsibly.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="lg:col-span-7 space-y-10">
+                <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40">
+                  <CardContent className="p-8 space-y-5">
+                    <h3 className="text-xl font-semibold text-dsa-charcoal">
+                      Our Story
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-700">
+                      At the University of Houston, recognized as the most
+                      diverse university in Houston, we noticed something
+                      missing. While there were many specialized clubs for
+                      different cultures, religions, and interests, there wasn’t
+                      a single space that truly brought everyone together.
+                      That’s why in October 2024, we founded the Dialogue
+                      Student Association (DSA) to create a home where students
+                      from all races, languages, religions, backgrounds, and
+                      cultures could connect, share their perspectives, and
+                      build bridges of understanding.
+                    </p>
+                    <p className="text-base leading-relaxed text-neutral-700">
+                      Since our founding, we’ve grown from zero members to over
+                      130 in less than a year. We believe this rapid growth
+                      reflects a deep need for dialogue, spaces where students
+                      feel safe to vocalize their ideas, learn from one another,
+                      and form meaningful connections. Through general body
+                      meetings, tabling events, social services, and
+                      collaborations with other organizations, DSA not only
+                      strengthens our community but also introduces students to
+                      the wide variety of clubs across UH and different
+                      perspectives.
+                    </p>
+                    <p className="text-base leading-relaxed text-neutral-700">
+                      Looking ahead, we see DSA as more than just a student
+                      organization, it’s a movement to make sure every Cougar
+                      feels they belong. Our vision is to create lasting circles
+                      of dialogue and friendship where everyone is welcome,
+                      celebrated, and inspired to give back. At DSA, we’re not
+                      just building a club, we’re building a community!
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* OFFICERS */}
         <section
@@ -207,83 +290,7 @@ export default function AboutPage() {
 
         <SectionDivider />
 
-        {/* MISSION + STORY */}
-        <section id="mission" className="py-20 lg:py-28 relative">
-          <div className="relative container mx-auto px-4">
-            <div className="grid lg:grid-cols-12 gap-14 items-start">
-              <div className="lg:col-span-5 space-y-8">
-                <div>
-                  <h2 className="text-3xl lg:text-4xl font-bold text-dsa-charcoal tracking-tight mb-4">
-                    Our Mission
-                  </h2>
-                  <p className="text-lg leading-relaxed text-neutral-700">
-                    We exist to build bridges across difference through
-                    meaningful dialogue, collaborative service, and
-                    transformative student leadership formation.
-                  </p>
-                </div>
-                <Card className="rounded-2xl border border-dsa-red/20 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-                  <CardContent className="p-7 space-y-5">
-                    <h3 className="text-lg font-semibold text-dsa-red">
-                      Why It Matters
-                    </h3>
-                    <p className="text-sm leading-relaxed text-neutral-600">
-                      Polarization and social fragmentation can shrink our sense
-                      of community. We create intentional spaces where students
-                      discover shared humanity and practice civic empathy.
-                    </p>
-                    <p className="text-sm leading-relaxed text-neutral-600">
-                      Our approach blends reflection, skill-building, and
-                      collaborative action—equipping students to listen deeply,
-                      speak thoughtfully, and lead responsibly.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-              <div className="lg:col-span-7 space-y-10">
-                <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40">
-                  <CardContent className="p-8 space-y-5">
-                    <h3 className="text-xl font-semibold text-dsa-charcoal">
-                      Our Story
-                    </h3>
-                    <p className="text-base leading-relaxed text-neutral-700">
-                      At the University of Houston, recognized as the most
-                      diverse university in Houston, we noticed something
-                      missing. While there were many specialized clubs for
-                      different cultures, religions, and interests, there wasn’t
-                      a single space that truly brought everyone together.
-                      That’s why in October 2024, we founded the Dialogue
-                      Student Association (DSA) to create a home where students
-                      from all races, languages, religions, backgrounds, and
-                      cultures could connect, share their perspectives, and
-                      build bridges of understanding.
-                    </p>
-                    <p className="text-base leading-relaxed text-neutral-700">
-                      Since our founding, we’ve grown from zero members to over
-                      130 in less than a year. We believe this rapid growth
-                      reflects a deep need for dialogue, spaces where students
-                      feel safe to vocalize their ideas, learn from one another,
-                      and form meaningful connections. Through general body
-                      meetings, tabling events, social services, and
-                      collaborations with other organizations, DSA not only
-                      strengthens our community but also introduces students to
-                      the wide variety of clubs across UH and different
-                      perspectives.
-                    </p>
-                    <p className="text-base leading-relaxed text-neutral-700">
-                      Looking ahead, we see DSA as more than just a student
-                      organization, it’s a movement to make sure every Cougar
-                      feels they belong. Our vision is to create lasting circles
-                      of dialogue and friendship where everyone is welcome,
-                      celebrated, and inspired to give back. At DSA, we’re not
-                      just building a club, we’re building a community!
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </div>
-        </section>
+
       </main>
       <Footer />
     </div>

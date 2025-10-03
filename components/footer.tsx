@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Instagram, Linkedin } from "lucide-react"
+import { Instagram, Linkedin, Mail } from "lucide-react"
+import { SiGroupme } from "react-icons/si"
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -11,8 +12,10 @@ const navLinks = [
 ]
 
 const socialLinks = [
-  { name: "Instagram", href: "https://instagram.com/uh-dsa", icon: Instagram },
-  { name: "LinkedIn", href: "https://linkedin.com/company/dsauh", icon: Linkedin },
+  { name: "Instagram", href: "https://instagram.com/uh_dsa", icon: Instagram },
+  { name: "LinkedIn", href: "https://linkedin.com/in/uhdsa", icon: Linkedin },
+  { name: "GroupMe", href: "https://groupme.com/join_group/104271311/WYwXCI9J", icon: SiGroupme },
+  { name: "Email", href: "mailto:uhdsaclub@gmail.com", icon: Mail },
 ]
 
 export function Footer() {
