@@ -2,16 +2,12 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import {
-  MessageCircle,
-  Heart,
-  Users,
   Mail,
   ArrowRight,
   Sparkles,
@@ -26,29 +22,8 @@ import teamData from "@/data/team.json";
 export const metadata: Metadata = {
   title: "About Us - Dialogue Student Association - UH",
   description:
-    "Learn about DSA's mission, history, leadership team, and what we do at the University of Houston.",
+    "Learn about DSA's mission, history, and leadership team at the University of Houston.",
 };
-
-const whatWeDo = [
-  {
-    icon: MessageCircle,
-    title: "Dialogue Nights",
-    description:
-      "Facilitated, student-led conversations about identity, belief, justice, and community—designed for listening and perspective-taking.",
-  },
-  {
-    icon: Heart,
-    title: "Community Projects",
-    description:
-      "Service initiatives and partnerships that translate conversation into collective action and tangible impact in Houston.",
-  },
-  {
-    icon: Users,
-    title: "Campus Collaborations",
-    description:
-      "Strategic partnerships with orgs, departments, and centers to co-create inclusive programming and amplify student voices.",
-  },
-];
 
 const coreValues = [
   {
@@ -87,12 +62,6 @@ export default function AboutPage() {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden bg-white">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-40 -left-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.18),transparent_65%)]" />
-            <div className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.12),transparent_70%)]" />
-            <div className="absolute bottom-[-180px] left-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.14),transparent_68%)]" />
-            <div className="absolute top-10 right-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
-          </div>
           <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
             <div className="max-w-3xl">
               <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
@@ -196,7 +165,7 @@ export default function AboutPage() {
 
         <SectionDivider />
 
-        {/* CORE VALUES (moved after officers, tighter spacing) */}
+        {/* CORE VALUES */}
         <section className="py-16 lg:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -240,9 +209,6 @@ export default function AboutPage() {
 
         {/* MISSION + STORY */}
         <section id="mission" className="py-20 lg:py-28 relative">
-          <div className="pointer-events-none absolute inset-0 opacity-60">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[900px] w-[900px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
-          </div>
           <div className="relative container mx-auto px-4">
             <div className="grid lg:grid-cols-12 gap-14 items-start">
               <div className="lg:col-span-5 space-y-8">
@@ -281,69 +247,40 @@ export default function AboutPage() {
                       Our Story
                     </h3>
                     <p className="text-base leading-relaxed text-neutral-700">
-                      Founded in 2019 by students who believed conversation
-                      could be a catalyst for change, DSA began as small
-                      living-learning gatherings. Those early circles of trust
-                      evolved into a campus-wide movement for inclusive
-                      dialogue.
+                      At the University of Houston, recognized as the most
+                      diverse university in Houston, we noticed something
+                      missing. While there were many specialized clubs for
+                      different cultures, religions, and interests, there wasn’t
+                      a single space that truly brought everyone together.
+                      That’s why in October 2024, we founded the Dialogue
+                      Student Association (DSA) to create a home where students
+                      from all races, languages, religions, backgrounds, and
+                      cultures could connect, share their perspectives, and
+                      build bridges of understanding.
                     </p>
                     <p className="text-base leading-relaxed text-neutral-700">
-                      Today we facilitate structured dialogues, coordinate
-                      service partnerships, and mentor emerging student leaders.
-                      What started as a handful of students has grown into a
-                      community shaping campus culture one conversation at a
-                      time.
+                      Since our founding, we’ve grown from zero members to over
+                      130 in less than a year. We believe this rapid growth
+                      reflects a deep need for dialogue, spaces where students
+                      feel safe to vocalize their ideas, learn from one another,
+                      and form meaningful connections. Through general body
+                      meetings, tabling events, social services, and
+                      collaborations with other organizations, DSA not only
+                      strengthens our community but also introduces students to
+                      the wide variety of clubs across UH and different
+                      perspectives.
                     </p>
                     <p className="text-base leading-relaxed text-neutral-700">
-                      We continue to experiment, iterate, and learn—remaining
-                      committed to hospitality, intellectual humility, and
-                      building a more connected Houston community.
+                      Looking ahead, we see DSA as more than just a student
+                      organization, it’s a movement to make sure every Cougar
+                      feels they belong. Our vision is to create lasting circles
+                      of dialogue and friendship where everyone is welcome,
+                      celebrated, and inspired to give back. At DSA, we’re not
+                      just building a club, we’re building a community!
                     </p>
                   </CardContent>
                 </Card>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <SectionDivider />
-
-        {/* PROGRAM PILLARS / WHAT WE DO */}
-        <section className="py-20 lg:py-28 bg-dsa-light-gray/60">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-14">
-              <h2 className="text-3xl lg:text-4xl font-bold text-dsa-charcoal tracking-tight mb-4">
-                What We Do
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Programming that turns values into lived practice & sustained
-                impact.
-              </p>
-            </div>
-            <div className="grid gap-10 lg:grid-cols-3">
-              {whatWeDo.map((activity) => {
-                const Icon = activity.icon;
-                return (
-                  <Card
-                    key={activity.title}
-                    className="relative overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 hover:border-dsa-red/30 transition-colors"
-                  >
-                    <CardHeader className="relative">
-                      <div className="h-16 w-16 rounded-2xl bg-dsa-red/10 flex items-center justify-center">
-                        <Icon className="h-8 w-8 text-dsa-red" />
-                      </div>
-                      <CardTitle className="mt-6 text-xl font-semibold text-dsa-charcoal">
-                        {activity.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="relative pt-0">
-                      <CardDescription className="text-base leading-relaxed text-neutral-600">
-                        {activity.description}
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                );
-              })}
             </div>
           </div>
         </section>
