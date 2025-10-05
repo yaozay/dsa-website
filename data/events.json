@@ -8,7 +8,7 @@
     "location": "Student Center South - Astrodome",
     "description": "The DSA Club & Intern Info Session introduced students to officer positions and internal internship opportunities, giving them a chance to develop leadership skills and get more involved with the club.",
     "tags": ["career", "leadership", "internship", "students"],
-    "image": "/shelter_volunteer.jpg?height=200&width=400"
+    "image": "dsagbm.JPG"
   },
   {
     "id": "4",
@@ -53,16 +53,5 @@
     "description": "Join our first general body meeting of the semester to learn about upcoming events and opportunities! Food from Dave's will be provided.",
     "tags": ["club", "meeting", "networking", "students"],
     "image": "/dsagbm.jpg?height=200&width=400"
-  },
-  {
-    "id": "6",
-    "title": "DSA x UMR Project Downtown Collab",
-    "date": "2025-09-27",
-    "startTime": "12:00",
-    "endTime": "15:00",
-    "location": "AD Bruce Religion Center - Atrium",
-    "description": "In the DSA x UMR Project Downtown collaboration, members from both organizations came together to serve meals to those in need, demonstrating a shared commitment to community service and giving back.",
-    "tags": ["service", "volunteering", "community", "collaboration"],
-    "image": "/UMRXDSA.JPG?height=200&width=400"
   }
 ]

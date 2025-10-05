@@ -1,0 +1,58 @@
+[
+    {
+      "id": "3",
+      "title": "DSA Club & Intern Info Session",
+      "date": "2025-08-23",
+      "startTime": "11:00",
+      "endTime": "13:00",
+      "location": "Student Center South - Astrodome",
+      "description": "The DSA Club & Intern Info Session introduced students to officer positions and internal internship opportunities, giving them a chance to develop leadership skills and get more involved with the club.",
+      "tags": ["career", "leadership", "internship", "students"],
+      "image": "/dsagbm.jpg?height=200&width=400"
+    },
+    {
+      "id": "4",
+      "title": "Cat's Back",
+      "date": "2025-08-25",
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "location": "Student Center South - Multipurpose Room",
+      "description": "Welcomed both new and returning students to campus. At this event, attendees were connected with hundreds of student organizations.",
+      "tags": ["welcome", "orientation", "campus life", "networking"],
+      "image": "/DSAPIC1.jpg?height=200&width=400"
+    },
+    {
+      "id": "5",
+      "title": "General Body Meeting 2025",
+      "date": "2025-09-09",
+      "startTime": "16:30",
+      "endTime": "18:30",
+      "location": "AD Bruce Religion Center - Atrium",
+      "description": "The General Body Meeting 2025 brought together all members to kick off the new academic year, share upcoming plans, and introduce the executive board. Attendees learned about the club’s mission, events, and ways to get involved throughout the semester.",
+      "tags": ["club", "kickoff", "students", "community"],
+      "image": "/DSAPIC1.jpg?height=200&width=400"
+    },
+    {
+      "id": "1",
+      "title": "General Body Meeting",
+      "date": "2025-09-16",
+      "startTime": "16:30",
+      "endTime": "18:30",
+      "location": "AD Bruce Religion Center - Atrium",
+      "description": "Join our first general body meeting of the semester to learn about upcoming events and opportunities! Food from Dave's will be provided.",
+      "tags": ["club", "meeting", "networking", "students"],
+      "image": "/dsagbm.jpg?height=200&width=400"
+    },
+    {
+      "id": "6",
+      "title": "DSA x UMR Project Downtown Collab",
+      "date": "2025-09-27",
+      "startTime": "12:00",
+      "endTime": "15:00",
+      "location": "AD Bruce Religion Center - Atrium",
+      "description": "In the DSA x UMR Project Downtown collaboration, members from both organizations came together to serve meals to those in need, demonstrating a shared commitment to community service and giving back.",
+      "tags": ["service", "volunteering", "community", "collaboration"],
+      "image": "/UMRXDSA.JPG?height=200&width=400"
+    }
+  ]
+  
