@@ -16,7 +16,7 @@ export function AnnouncementBanner() {
         <div className="flex items-center justify-between py-3">
           <div className="flex items-center space-x-4">
             <div className="text-sm font-medium">
-              🎉 Next Event: General Body Meeting | Sep 9, 4:30 PM
+              🎉 Next Event: DSA X Coog Runners - Breast Cancer Awareness Marathon | Oct 16, 6:00pm
             </div>
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLScmoDPlPgBanm9-u1Vg7lQdKRiUH8U-K_kYDsC2eD_QBVT7TA/viewform"
