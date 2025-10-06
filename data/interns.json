@@ -1,0 +1,24 @@
+[
+    {
+      "name": "Omer Polat",
+      "role": "Web Development Intern",
+      "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
+      "email": "xxxxxxxx@example.edu",
+      "image": "levant.png"
+    },
+    {
+      "name": "Usmaan Sayed",
+      "role": "Web Development Intern",
+      "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
+      "email": "uasayed@cougarnet.uh.edu",
+      "image": "levant.png"
+    },
+    {
+        "name": "Said Akhmermer",
+        "role": "Web Development Intern",
+        "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
+        "email": "xxxxxx@cougarnet.uh.edu",
+        "image": "levant.png"
+      }
+  ]
+  
