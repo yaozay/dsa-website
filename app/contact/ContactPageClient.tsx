@@ -156,9 +156,13 @@ export default function ContactPageClient() {
           </div>
           <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
             <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
-                Contact Us
-              </h1>
+            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+                  <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
+                    "Let’s Keep the
+                  </span>
+                  <br />
+                  Conversation Going"
+            </h1>
               <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
                 Ready to connect, collaborate, or learn more? Reach out—whether
                 you're a prospective member, campus partner, or just curious
