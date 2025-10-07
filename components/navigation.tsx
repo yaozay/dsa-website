@@ -120,15 +120,7 @@ export function Navigation() {
                     <span className="text-sm font-semibold tracking-wide text-dsa-red">
                       Dialogue Student Association
                     </span>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Close menu"
-                      onClick={() => setIsOpen(false)}
-                      className="rounded-lg"
-                    >
-                      <X className="h-5 w-5" />
-                    </Button>
+                    
                   </div>
                 </div>
                 {/* Links */}
