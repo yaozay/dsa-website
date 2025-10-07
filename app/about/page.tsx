@@ -18,6 +18,9 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import teamData from "@/data/team.json";
+import internsData from "@/data/interns.json";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 export const metadata: Metadata = {
   title: "About Us - Dialogue Student Association - UH",
@@ -80,7 +83,7 @@ export default function AboutPage() {
                   asChild
                   className="rounded-xl bg-dsa-red hover:bg-dsa-red/90"
                 >
-                  <Link href="#officers">
+                  <Link href="#team">
                     Meet the Team <ArrowRight className="h-4 w-4 ml-2" />
                   </Link>
                 </Button>
@@ -175,7 +178,7 @@ export default function AboutPage() {
 
         {/* OFFICERS */}
         <section
-          id="officers"
+          id="team"
           className="py-20 lg:py-28 bg-gradient-to-b from-white via-dsa-light-gray/40 to-white"
         >
           <div className="container mx-auto px-4">
@@ -188,61 +191,132 @@ export default function AboutPage() {
                 service.
               </p>
             </div>
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-              {teamData.map((member, idx) => {
-                const img = getMemberImage(member.image);
-                return (
-                  <Card
-                    key={member.name}
-                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-sm hover:shadow-md transition-shadow"
-                  >
-                    <div className="relative h-56 w-full overflow-hidden">
-                      <Image
-                        src={img}
-                        alt={member.name}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width:768px) 100vw, 300px"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
-                    </div>
-                    <CardHeader className="px-5 pt-5 pb-0">
-                      <CardTitle className="text-lg font-bold text-dsa-charcoal group-hover:text-dsa-red transition-colors">
-                        {member.name}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="px-5 pt-2 pb-5 flex flex-col gap-3">
-                      <div className="inline-flex items-center max-w-full">
-                        <span className="inline-flex items-center rounded-full bg-dsa-red/10 text-dsa-red text-[11px] font-semibold tracking-wide px-3 py-1 ring-1 ring-dsa-red/20">
-                          {member.role}
-                        </span>
-                      </div>
-                      <p className="text-sm leading-relaxed text-neutral-600 min-h-[48px]">
-                        {member.bio}
-                      </p>
-                      <div className="flex justify-between items-center">
-                        <Button
-                          asChild
-                          variant="outline"
-                          size="sm"
-                          className="rounded-lg hover:border-dsa-red/40 hover:text-dsa-red transition-colors"
-                        >
-                          <Link
-                            href={`mailto:${member.email}`}
-                            aria-label={`Email ${member.name}`}
-                          >
-                            <Mail className="h-4 w-4 mr-2" /> Contact
-                          </Link>
-                        </Button>
-                        <div className="text-[11px] font-medium text-neutral-400">
-                          #{String(idx + 1).padStart(2, "0")}
+            <Tabs defaultValue = "officers" className = "w-full">
+              <TabsList className = "mx-auto mb-12 grid w-full max-w-md grid-cols-2 rounded-xl bg-neutral-100/70 p-1 backdrop-blur">
+                <TabsTrigger value="officers" className = "data-[state=active]:bg-white data-[state=active]:shadow-sm">
+                  Officers
+                </TabsTrigger>
+                <TabsTrigger value="interns" className = "data-[state=active]:bg-white data-[state=active]:shadow-sm">
+                  Interns
+                </TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value = "officers" className = "mt-0">
+                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+                  {teamData.map((member, idx) => {
+                    const img = getMemberImage(member.image);
+                    return (
+                      <Card
+                        key={member.name}
+                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-sm hover:shadow-md transition-shadow"
+                      >
+                        <div className="relative h-56 w-full overflow-hidden">
+                          <Image
+                            src={img}
+                            alt={member.name}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="(max-width:768px) 100vw, 300px"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
                         </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
+                        <CardHeader className="px-5 pt-5 pb-0">
+                          <CardTitle className="text-lg font-bold text-dsa-charcoal group-hover:text-dsa-red transition-colors">
+                            {member.name}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="px-5 pt-2 pb-5 flex flex-col gap-3">
+                          <div className="inline-flex items-center max-w-full">
+                            <span className="inline-flex items-center rounded-full bg-dsa-red/10 text-dsa-red text-[11px] font-semibold tracking-wide px-3 py-1 ring-1 ring-dsa-red/20">
+                              {member.role}
+                            </span>
+                          </div>
+                          <p className="text-sm leading-relaxed text-neutral-600 min-h-[48px]">
+                            {member.bio}
+                          </p>
+                          <div className="flex justify-between items-center">
+                            <Button
+                              asChild
+                              variant="outline"
+                              size="sm"
+                              className="rounded-lg hover:border-dsa-red/40 hover:text-dsa-red transition-colors"
+                            >
+                              <Link
+                                href={`mailto:${member.email}`}
+                                aria-label={`Email ${member.name}`}
+                              >
+                                <Mail className="h-4 w-4 mr-2" /> Contact
+                              </Link>
+                            </Button>
+                            <div className="text-[11px] font-medium text-neutral-400">
+                              #{String(idx + 1).padStart(2, "0")}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </TabsContent>
+              <TabsContent value="interns" className="mt-0">
+                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+                  {(internsData as any[]).map((member, idx) => {
+                    const img = (() => {
+                      const m = member.image;
+                      if (!m) return "/placeholder-user.jpg";
+                      return m.startsWith("/") ? m : `/${m}`;
+                    })();
+                    return (
+                      <Card
+                        key={`${member.name}-${member.email ?? idx}`}
+                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-sm hover:shadow-md transition-shadow"
+                      >
+                        <div className="relative h-56 w-full overflow-hidden">
+                          <Image
+                            src={img}
+                            alt={member.name}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="(max-width:768px) 100vw, 300px"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
+                        </div>
+                        <CardHeader className="px-5 pt-5 pb-0">
+                          <CardTitle className="text-lg font-bold text-dsa-charcoal group-hover:text-dsa-red transition-colors">
+                            {member.name}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="px-5 pt-2 pb-5 flex flex-col gap-3">
+                          <div className="inline-flex items-center max-w-full">
+                            <span className="inline-flex items-center rounded-full bg-dsa-red/10 text-dsa-red text-[11px] font-semibold tracking-wide px-3 py-1 ring-1 ring-dsa-red/20">
+                              {member.role}
+                            </span>
+                          </div>
+                          <p className="text-sm leading-relaxed text-neutral-600 min-h-[48px]">
+                            {member.bio}
+                          </p>
+                          <div className="flex justify-between items-center">
+                            <Button
+                              asChild
+                              variant="outline"
+                              size="sm"
+                              className="rounded-lg hover:border-dsa-red/40 hover:text-dsa-red transition-colors"
+                            >
+                              <Link href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>
+                                <Mail className="h-4 w-4 mr-2" /> Contact
+                              </Link>
+                            </Button>
+                            <div className="text-[11px] font-medium text-neutral-400">
+                              #{String(idx + 1).padStart(2, "0")}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+            </TabsContent>
+            </Tabs>
           </div>
         </section>
 
