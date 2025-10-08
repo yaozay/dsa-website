@@ -107,6 +107,9 @@
     "location": "TBA",
     "description": "An end-of-November interfaith gathering focused on community, understanding, and shared celebration.",
     "tags": ["interfaith", "community", "gathering"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
+    "images": ["/Dinner1.jpg?height=200&width=400",
+              "/Dinner2.jpg?height=200&width=400",
+              "/Dinner3.jpg?height=200&width=400",
+              "/Dinner4.jpg?height=200&width=400" ]
   }
 ]
