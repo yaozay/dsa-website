@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Footer } from "@/components/footer";
-import { Clock, MapPin, CalendarDays, UserRoundCheck } from "lucide-react";
+import { MapPin, CalendarDays, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image"; // still used elsewhere
+import Image from "next/image";
 import eventsData from "@/data/events.json";
 import pastEventsData from "@/data/past_events.json";
 import { ImageSlider } from "@/components/ImageSlider";
@@ -22,10 +22,8 @@ type Event = {
   location: string;
   description: string;
   tags: string[];
-  image?: string;           // optional single image
-  images?: string[];        // optional multi-image gallery
-  monthShort?: string;
-  day?: string;
+  image?: string;
+  images?: string[];
   theme?: "red" | "blue" | "green" | "amber";
 };
 
@@ -41,28 +39,20 @@ export default function EventsPageClient() {
 
   const THEME = {
     red: {
-      overlay: "from-dsa-red/15 via-dsa-red/5 to-transparent",
       rsvp: "bg-dsa-red hover:bg-dsa-red/90",
       title: "text-dsa-red",
-      banner: "bg-dsa-red",
     },
     blue: {
-      overlay: "from-indigo-700/15 via-indigo-400/5 to-transparent",
       rsvp: "bg-indigo-700 hover:bg-indigo-800",
       title: "text-indigo-800",
-      banner: "bg-indigo-700",
     },
     green: {
-      overlay: "from-emerald-600/15 via-emerald-400/5 to-transparent",
       rsvp: "bg-emerald-600 hover:bg-emerald-700",
       title: "text-emerald-700",
-      banner: "bg-emerald-600",
     },
     amber: {
-      overlay: "from-amber-600/15 via-amber-400/5 to-transparent",
       rsvp: "bg-amber-600 hover:bg-amber-700",
       title: "text-amber-700",
-      banner: "bg-amber-600",
     },
   } as const;
 
@@ -115,19 +105,15 @@ export default function EventsPageClient() {
     return missing ? fallbackImages[idx % fallbackImages.length] : img;
   };
 
-  // ---------- NEW: Build slides for ImageSlider ----------
   const buildSlides = (event: Event, idx: number) => {
-    const srcs = (event.images && event.images.length > 0)
-      ? event.images
-      : [resolveImage(event.image, idx)];
-
+    const srcs = event.images && event.images.length > 0 ? event.images : [resolveImage(event.image, idx)];
     const dateObj = new Date(event.date);
     const monthLabel = new Intl.DateTimeFormat("en-US", { month: "short" }).format(dateObj);
     const dayLabel = new Intl.DateTimeFormat("en-US", { day: "2-digit" }).format(dateObj);
 
     const chip = {
       dateLabel: `${monthLabel} ${dayLabel}`,
-      timeLabel: `${formatTime(event.startTime)} – ${formatTime(event.endTime)}`
+      timeLabel: `${formatTime(event.startTime)} – ${formatTime(event.endTime)}`,
     };
 
     return srcs.map((url, i) => ({
@@ -136,41 +122,57 @@ export default function EventsPageClient() {
       chip,
     }));
   };
-  // -------------------------------------------------------
 
   return (
     <div className="min-h-screen bg-background">
       <main>
+        {/* HERO SECTION */}
         <section className="relative overflow-hidden bg-white">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -top-40 -left-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.18),transparent_65%)]" />
             <div className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.12),transparent_70%)]" />
             <div className="absolute bottom-[-180px] left-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.14),transparent_68%)]" />
-            <div className="absolute top-10 right-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
           </div>
-          <div className="relative container mx-auto px-4 pt-24 lg:pt-28 pb-10 lg:pb-12">
-            <div className="grid lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-6 xl:col-span-5 max-w-2xl mb-10">
-                <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">Events</h1>
-                <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed">
-                  Join us for dialogue nights, community service projects, and leadership development opportunities.
-                </p>
+
+          <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
+            <div className="max-w-5xl">
+              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
+                  "Creating Moments
+                </span>{" "}
+              <span className="text-dsa-charcoal">That Inspire Connection and Growth"</span>
+              </h1>
+              <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
+                We host events where curiosity meets community — from dialogue nights to service projects —
+                uniting students through empathy, learning, and shared purpose.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button asChild className="rounded-xl bg-dsa-red hover:bg-dsa-red/90">
+                  <Link href="#upcoming">View Upcoming Events</Link>
+                </Button>
+                <Button asChild variant="outline" className="rounded-xl">
+                  <Link href="#past">Past Highlights</Link>
+                </Button>
               </div>
             </div>
           </div>
         </section>
 
+        {/* EVENTS SECTION */}
         <section className="py-20">
           <div className="container mx-auto px-4">
-            {/* Open Past first as requested */}
             <Tabs defaultValue="past" className="w-full">
               <TabsList className="mx-auto mb-14 grid w-full max-w-md grid-cols-2 rounded-xl bg-neutral-100/70 p-1 backdrop-blur">
-                <TabsTrigger value="upcoming" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">Upcoming</TabsTrigger>
-                <TabsTrigger value="past" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">Past</TabsTrigger>
+                <TabsTrigger value="upcoming" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
+                  Upcoming
+                </TabsTrigger>
+                <TabsTrigger value="past" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
+                  Past
+                </TabsTrigger>
               </TabsList>
 
-              {/* ---------------- UPCOMING ---------------- */}
-              <TabsContent value="upcoming" className="space-y-16">
+              {/* UPCOMING EVENTS */}
+              <TabsContent value="upcoming" className="space-y-16" id="upcoming">
                 {availableMonths.length > 1 && (
                   <div className="flex gap-2 flex-wrap -mt-4">
                     {availableMonths.map((m) => {
@@ -198,15 +200,12 @@ export default function EventsPageClient() {
                   </div>
                   <ol className="space-y-10 md:space-y-14">
                     {filteredUpcomingEvents.map((event, idx) => {
-                      const themeKey = event.theme || "red";
-                      const theme = THEME[themeKey as keyof typeof THEME];
-
+                      const theme = THEME[event.theme || "red"];
                       return (
                         <li key={event.id} className="relative md:pl-16">
                           <div className="hidden md:block absolute left-2.5 top-4 h-3 w-3 rounded-full border-2 border-white bg-dsa-red shadow ring-4 ring-dsa-red/20" />
                           <Card className="group overflow-hidden border-neutral-200/70 transition-all hover:border-dsa-red/40 hover:shadow-md">
                             <div className="flex flex-col lg:flex-row">
-                              {/* REPLACED static image with slider */}
                               <div className="w-full lg:w-80 shrink-0">
                                 <ImageSlider
                                   images={buildSlides(event, idx)}
@@ -215,7 +214,6 @@ export default function EventsPageClient() {
                                   intervalMs={3500}
                                 />
                               </div>
-
                               <div className="flex flex-col flex-1 p-6">
                                 <CardHeader className="p-0">
                                   <CardTitle className={`text-xl font-extrabold ${theme.title}`}>{event.title}</CardTitle>
@@ -260,29 +258,26 @@ export default function EventsPageClient() {
                       );
                     })}
                     {filteredUpcomingEvents.length === 0 && (
-                      <li className="text-sm text-muted-foreground ml-1">No events in this month.</li>
+                      <li className="text-sm text-muted-foreground ml-1">No events this month.</li>
                     )}
                   </ol>
                 </div>
               </TabsContent>
 
-              {/* ---------------- PAST ---------------- */}
-              <TabsContent value="past" className="space-y-16">
+              {/* PAST EVENTS */}
+              <TabsContent value="past" className="space-y-16" id="past">
                 <div className="relative">
                   <div className="absolute left-4 top-0 bottom-0 hidden md:block">
                     <div className="h-full w-px bg-gradient-to-b from-neutral-300 via-neutral-200 to-transparent" />
                   </div>
                   <ol className="space-y-10 md:space-y-14">
                     {pastEvents.map((event, idx) => {
-                      const themeKey = event.theme || "red";
-                      const theme = THEME[themeKey as keyof typeof THEME];
-
+                      const theme = THEME[event.theme || "red"];
                       return (
                         <li key={event.id} className="relative md:pl-16">
                           <div className="hidden md:block absolute left-2.5 top-4 h-3 w-3 rounded-full border-2 border-white bg-neutral-400 shadow ring-4 ring-neutral-300/50" />
                           <Card className="group overflow-hidden border-neutral-200/70 transition-all hover:border-neutral-400/60 hover:shadow-md">
                             <div className="flex flex-col lg:flex-row">
-                              {/* REPLACED static image with slider */}
                               <div className="w-full lg:w-80 shrink-0">
                                 <ImageSlider
                                   images={buildSlides(event, idx)}
@@ -291,7 +286,6 @@ export default function EventsPageClient() {
                                   intervalMs={3500}
                                 />
                               </div>
-
                               <div className="flex flex-col flex-1 p-6">
                                 <CardHeader className="p-0">
                                   <CardTitle className="text-xl font-extrabold text-dsa-charcoal">{event.title}</CardTitle>
