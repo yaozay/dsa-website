@@ -64,10 +64,10 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background">
       <main>
         {/* HERO */}
-        <section className="relative overflow-hidden bg-white">
-          <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
-            <div className="max-w-3xl">
-            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+        <section className="relative overflow-hidden bg-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.18),transparent_70%)] before:z-0">
+          <div className="relative z-10 container mx-auto px-4 pt-24 lg:pt-32 pb-20">
+            <div className="max-w-5xl">
+              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
                   <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
                     "Building Bridges
                   </span>

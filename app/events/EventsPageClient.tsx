@@ -125,12 +125,12 @@ export default function EventsPageClient() {
             <div className="max-w-5xl">
               <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
                 <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  "Creating Moments
+                  "Creating Moments That
                 </span>{" "}
-                <span className="text-dsa-charcoal">That Inspire Connection and Growth"</span>
+                <span className="text-dsa-charcoal">Inspire Connection"</span>
               </h1>
               <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
-                We host events where curiosity meets community — from dialogue nights to service projects —
+                We host events where curiosity meets community. From dialogue nights to service projects,
                 uniting students through empathy, learning, and shared purpose.
               </p>
 
