@@ -11,7 +11,7 @@ import { Menu, X } from "lucide-react";
 const navigationItems = [
   { name: "About", href: "/about" },
   { name: "Events", href: "/events" },
-  { name: "Contact", href: "/contact" },
+  { name: "Contact & Join", href: "/contact" },
 ];
 
 export function Navigation() {
