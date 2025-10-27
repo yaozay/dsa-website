@@ -18,17 +18,15 @@ export default function DonatePage() {
     <div className="min-h-screen bg-background">
       <main>
         {/* Hero Section (modern white variant with radial bursts) */}
-        <section className="relative overflow-hidden bg-white">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-40 -left-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.18),transparent_65%)]" />
-            <div className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.12),transparent_70%)]" />
-            <div className="absolute bottom-[-180px] left-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.14),transparent_68%)]" />
-            <div className="absolute top-10 right-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
-          </div>
-          <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-6xl font-black tracking-tight text-dsa-charcoal">
-                Support Our Mission
+        <section className="relative overflow-hidden bg-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.18),transparent_70%)] before:z-0">
+          <div className="relative z-10 container mx-auto px-4 pt-24 lg:pt-32 pb-20">
+            <div className="max-w-5xl">
+              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+                  <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
+                    "Support
+                  </span>
+                  <br />
+                  Our Mission"
               </h1>
               <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
                 Your generosity sustains student-led dialogue, inclusive
@@ -55,7 +53,7 @@ export default function DonatePage() {
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
                   <Mail className="h-10 w-10 text-dsa-red" />
                 </div>
-                <h3 className="text-3xl font-bold text-dsa-charcoal">
+                <h3 className="text-3xl font-bold text-black">
                   Donate via Zelle
                 </h3>
                 <p className="mt-4 text-lg text-muted-foreground">

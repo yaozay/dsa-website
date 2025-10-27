@@ -147,16 +147,10 @@ export default function ContactPageClient() {
     <div className="min-h-screen bg-background">
       <main>
         {/* Hero Section (modern white variant with radial gradient bursts) */}
-        <section className="relative overflow-hidden bg-white">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-40 -left-32 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.18),transparent_65%)]" />
-            <div className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.12),transparent_70%)]" />
-            <div className="absolute bottom-[-180px] left-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.14),transparent_68%)]" />
-            <div className="absolute top-10 right-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,16,46,0.10),transparent_70%)]" />
-          </div>
-          <div className="relative container mx-auto px-4 pt-24 lg:pt-32 pb-20">
-            <div className="max-w-3xl">
-            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
+        <section className="relative overflow-hidden bg-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.18),transparent_70%)] before:z-0">
+          <div className="relative z-10 container mx-auto px-4 pt-24 lg:pt-32 pb-20">
+            <div className="max-w-5xl">
+              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
                   <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
                     "Let’s Keep the
                   </span>
@@ -180,7 +174,7 @@ export default function ContactPageClient() {
               <div>
                 <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                   <CardHeader>
-                    <CardTitle className="text-2xl text-dsa-charcoal">
+                    <CardTitle className="text-2xl text-black">
                       Send us an email
                     </CardTitle>
                     <CardDescription>
@@ -345,7 +339,7 @@ export default function ContactPageClient() {
                 {/* Become a Member */}
                 <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                   <CardHeader>
-                    <CardTitle className="text-2xl text-dsa-charcoal">
+                    <CardTitle className="text-2xl text-black">
                       Become a Member
                     </CardTitle>
                     <CardDescription>
@@ -364,7 +358,7 @@ export default function ContactPageClient() {
                       </Link>
 
                       <div>
-                        <h3 className="text-lg font-semibold text-dsa-charcoal mb-4">
+                        <h3 className="text-lg font-semibold text-black mb-4">
                           Follow us
                         </h3>
                         <div className="space-y-4">
@@ -393,7 +387,7 @@ export default function ContactPageClient() {
                 {/* FAQ */}
                 <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                   <CardHeader>
-                    <CardTitle className="text-2xl text-dsa-charcoal">
+                    <CardTitle className="text-2xl text-black">
                       FAQ
                     </CardTitle>
                     <CardDescription>
@@ -409,16 +403,16 @@ export default function ContactPageClient() {
                         },
                         {
                           q: "🎓 Do I need experience?",
-                          a: "Not at all — just bring your interest.",
+                          a: "Not at all! Just bring your interest.",
                         },
                         {
                           q: "📅 How often are meetings?",
-                          a: "Weekly or bi-weekly depending on the semester.",
+                          a: "2 events and 2 tabling events per month, generally :)",
                         },
                       ].map((faq, index) => (
                         <div
                           key={index}
-                          className="group relative flex items-center w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-dsa-charcoal hover:bg-dsa-red hover:text-white transition-colors cursor-pointer"
+                          className="group relative flex items-center w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-black hover:bg-dsa-red hover:text-white transition-colors cursor-pointer"
                         >
                           <span className="font-medium">{faq.q}</span>
                           {/* Hover answer */}

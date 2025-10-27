@@ -127,7 +127,7 @@ export default function EventsPageClient() {
                 <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
                   "Creating Moments That
                 </span>{" "}
-                <span className="text-dsa-charcoal">Inspire Connection"</span>
+                <span className="text-black">Inspire Connection"</span>
               </h1>
               <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
                 We host events where curiosity meets community. From dialogue nights to service projects,
@@ -195,7 +195,7 @@ export default function EventsPageClient() {
                           {/* TEXT */}
                           <div className="flex flex-col justify-between p-6 lg:w-1/2">
                             <CardHeader className="p-0">
-                              <CardTitle className="text-xl font-extrabold text-dsa-charcoal">{event.title}</CardTitle>
+                              <CardTitle className="text-xl font-extrabold text-black">{event.title}</CardTitle>
                               <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                                 <MapPin className="h-4 w-4 text-dsa-red" />
                                 <span>{event.location}</span>
@@ -232,7 +232,7 @@ export default function EventsPageClient() {
                                     align="start"
                                     className="w-72 bg-white border shadow-lg rounded-xl p-4 text-sm space-y-3"
                                   >
-                                    <p className="font-semibold text-dsa-charcoal">{event.title}</p>
+                                    <p className="font-semibold text-black">{event.title}</p>
                                     <div className="flex items-start gap-2 text-muted-foreground">
                                       <MapPin className="h-4 w-4 mt-0.5 text-dsa-red" />
                                       <div className="flex flex-col">
@@ -311,7 +311,7 @@ export default function EventsPageClient() {
                           </div>
                           <div className="flex flex-col justify-between p-6 lg:w-1/2">
                             <CardHeader className="p-0">
-                              <CardTitle className="text-xl font-extrabold text-dsa-charcoal">{event.title}</CardTitle>
+                              <CardTitle className="text-xl font-extrabold text-black">{event.title}</CardTitle>
                               <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                                 <MapPin className="h-4 w-4 text-dsa-red" />
                                 <span>{event.location}</span>
@@ -342,7 +342,7 @@ export default function EventsPageClient() {
                                     align="start"
                                     className="w-72 bg-white border shadow-lg rounded-xl p-4 text-sm space-y-3"
                                   >
-                                    <p className="font-semibold text-dsa-charcoal">{event.title}</p>
+                                    <p className="font-semibold text-black">{event.title}</p>
                                     <div className="flex items-start gap-2 text-muted-foreground">
                                       <MapPin className="h-4 w-4 mt-0.5 text-dsa-red" />
                                       <div className="flex flex-col">
