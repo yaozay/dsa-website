@@ -43,16 +43,14 @@
     },
     {
       "id": "1",
-      "title": "General Body Meeting",
-      "date": "2025-09-16",
-      "startTime": "16:30",
-      "endTime": "18:30",
-      "location": "AD Bruce Religion Center - Atrium",
-      "description": "Join our first general body meeting of the semester to learn about upcoming events and opportunities! Food from Dave's will be provided.",
+      "title": "Tabling Event 1",
+      "date": "2025-09-25",
+      "startTime": "10:00",
+      "endTime": "15:00",
+      "location": "PGH - Breezeway Table 2",
+      "description": "At Tabling Event 1, we handed out free popsicles to students as a fun way to introduce our club, connect with the campus community, and increase our social media following. The event helped spark interest and spread the word about our upcoming activities.",
       "tags": ["club", "meeting", "networking", "students"],
-      "images":["/GBM2025-1.jpg?height=200&width=400",
-               "/GBM2025-2.jpg?height=200&width=400",
-               "/GBM2025-3.png?height=200&width=400"]
+      "images":[]
     },
     {
       "id": "6",
@@ -67,6 +65,31 @@
                 "/PD2.JPEG?height=200&width=400",
                 "/PD3.JPEG?height=200&width=400",
                 "/PD4.JPEG?height=200&width=400" ]
+    },
+    {
+      "id": "7",
+      "title": "DSA x Coog Runners Breast Cancer Awareness Marathon",
+      "date": "2025-10-16",
+      "startTime": "18:00",
+      "endTime": "19:30",
+      "location": "REC Center",
+      "description": "We ran a 2.5 miles track for Breast Cancer Awareness with Coog Runners ",
+      "tags": ["service", "volunteering", "community", "charity", "collaboration"],
+      "images": ["/dsalogo.png?height=200&width=400", 
+                "/coogrunners.png?height=200&width=400" ]
+    },
+    {
+      "id": "8",
+      "title": "DSA x Active Minds Children's Mental Health Awareness Month Part 1",
+      "date": "2025-10-23",
+      "startTime": "17:00",
+      "endTime": "19:00",
+      "location": "TBA",
+      "description": "We will write cards for children with Cancer, for Children's Mental Health Awareness month. Part 1 of 2 ",
+      "tags": ["service", "volunteering", "community", "charity", "collaboration"],
+      "images": ["/dsalogo.png?height=200&width=400", 
+                "/activeminds.jpeg?height=200&width=400"
+                 ]
     }
   ]
   
