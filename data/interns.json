@@ -4,21 +4,49 @@
       "role": "Web Development Intern",
       "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
       "email": "xxxxxxxx@example.edu",
-      "image": "levant.png"
+      "image": "omer.JPG"
     },
     {
       "name": "Usmaan Sayed",
       "role": "Web Development Intern",
       "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
       "email": "uasayed@cougarnet.uh.edu",
-      "image": "levant.png"
+      "image": "usmaan.JPG"
     },
     {
         "name": "Said Akhmermer",
-        "role": "Web Development Intern",
+        "role": "Event Coordinator/Website Intern",
         "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
         "email": "xxxxxx@cougarnet.uh.edu",
-        "image": "levant.png"
-      }
+        "image": "said.JPG"
+      },
+    {
+      "name": "Syed Aariz",
+      "role": "Web Development Intern",
+      "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
+      "email": "saariz@cougarnet.uh.edu",
+      "image": "aariz.JPG"
+      },
+    {
+      "name": "Emre Ak",
+      "role": "Outreach Intern",
+      "bio": "Supports the DSA’s outreach initiatives by managing digital content, improving accessibility, and helping promote community engagement across UH.",
+      "email": "meak@cougarnet.uh.edu",
+      "image": "emre.JPG"
+      },
+    {
+      "name": "Kayra Durna",
+      "role": "Social Media Intern",
+      "bio": "Supports the DSA’s outreach initiatives by managing digital content, improving accessibility, and helping promote community engagement across UH.",
+      "email": "meak@cougarnet.uh.edu",
+      "image": "kayra.JPG"
+      },
+    {
+      "name": "Rana Alpak",
+      "role": "Event Coordinator Intern",
+      "bio": "Organizes fun and impactful DSA events that bring students together, encourage networking, and build a stronger community at UH.",
+      "email": "hralpak@cougarnet.uh.edu",
+      "image": "rana.JPG"
+    }
   ]
   
