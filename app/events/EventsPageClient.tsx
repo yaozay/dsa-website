@@ -225,8 +225,6 @@ export default function EventsPageClient() {
                                       <UserRoundCheck className="h-4 w-4 mr-2" /> Details
                                     </Button>
                                   </PopoverTrigger>
-
-                                  {/* ✅ UPDATED POPOVER LOGIC */}
                                   <PopoverContent
                                     side="top"
                                     align="start"
@@ -330,6 +328,7 @@ export default function EventsPageClient() {
                                   ))}
                                 </div>
                               )}
+                              {/* ✅ PAST EVENTS: Only Details button, calendar removed */}
                               <div className="mt-auto pt-6 flex flex-wrap gap-2 items-center">
                                 <Popover>
                                   <PopoverTrigger asChild>
@@ -376,15 +375,6 @@ export default function EventsPageClient() {
                                     </div>
                                   </PopoverContent>
                                 </Popover>
-
-                                <Button
-                                  onClick={() => handleGoogleCalendar(event)}
-                                  variant="outline"
-                                  size="sm"
-                                  className="rounded-xl"
-                                >
-                                  <CalendarDays className="h-4 w-4 mr-2" /> View
-                                </Button>
                               </div>
                             </CardContent>
                           </div>
