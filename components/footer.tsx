@@ -25,13 +25,13 @@ export function Footer() {
         {/* Top: Logo row */}
         <div className="flex flex-col items-center justify-center gap-2 border-b border-white/10 py-6 md:flex-row md:justify-between md:gap-6">
           <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/dsalogo2.png"
-              alt="Dialogue Student Association"
-              width={160}
-              height={40}
-              className="h-12 w-auto md:h-16"
-              priority
+          <Image
+            src="/dsa-logo.png"
+            alt="Dialogue Student Association"
+            width={160}
+            height={40}
+            className="h-12 w-auto md:h-16"
+            priority
             />
           </Link>
           <p className="text-sm text-gray-300 md:ml-4 md:pt-0">University of Houston</p>
