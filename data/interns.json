@@ -1,9 +1,30 @@
 [
+  {
+      "name": "Rana Alpak",
+      "role": "Event Coordinator Intern",
+      "bio": "Organizes fun and impactful DSA events that bring students together, encourage networking, and build a stronger community at UH.",
+      "email": "hralpak@cougarnet.uh.edu",
+      "image": "rana.JPG"
+    }, 
+    {
+      "name": "Rana Yildrim",
+      "role": "Social Media Intern",
+      "bio": "Manages DSA’s social media presence, creates engaging content, and supports outreach initiatives to strengthen community engagement across UH.",
+      "email": "ryildri@cougarnet.uh.edu",
+      "image": "IMG_3963.JPG"
+    }, 
+    {
+      "name": "Nilgun Ebrar Coskuner",
+      "role": "Outreach Intern",
+      "bio": "Assists with DSA outreach efforts, helping plan events, promote initiatives, and engage the student community",
+      "email": "ncoskuner@cougarnet.uh.edu",
+      "image": "ncoskuner.JPG"
+    },
     {
       "name": "Omer Polat",
-      "role": "Web Development Intern",
-      "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
-      "email": "xxxxxxxx@example.edu",
+      "role": "Outreach/Website Intern",
+      "bio": "Assists with DSA outreach initiatives and maintains the website by optimizing visuals, updating content, and improving accessibility",
+      "email": "ospolat@cougarnet.uh.edu",
       "image": "omer.JPG"
     },
     {
@@ -16,8 +37,8 @@
     {
         "name": "Said Akhmermer",
         "role": "Event Coordinator/Website Intern",
-        "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
-        "email": "xxxxxx@cougarnet.uh.edu",
+        "bio": "Helps organize DSA events and keeps the website running smoothly with optimized visuals and accessible design",
+        "email": "syakmermer@cougarnet.uh.edu",
         "image": "said.JPG"
       },
     {
@@ -26,6 +47,13 @@
       "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
       "email": "saariz@cougarnet.uh.edu",
       "image": "aariz.JPG"
+      },
+    {
+      "name": "Ammar Khan",
+      "role": "Web Development Intern",
+      "bio": "Helps maintain the DSA site, optimizes images, and improves accessibility.",
+      "email": "aukhan6@cougarnet.uh.edu",
+      "image": "ammar.JPG"
       },
     {
       "name": "Emre Ak",
@@ -37,16 +65,10 @@
     {
       "name": "Kayra Durna",
       "role": "Social Media Intern",
-      "bio": "Supports the DSA’s outreach initiatives by managing digital content, improving accessibility, and helping promote community engagement across UH.",
+      "bio": "Manages DSA’s social media presence, creates engaging content, and supports outreach initiatives to strengthen community engagement across UH.",
       "email": "meak@cougarnet.uh.edu",
       "image": "kayra.JPG"
-      },
-    {
-      "name": "Rana Alpak",
-      "role": "Event Coordinator Intern",
-      "bio": "Organizes fun and impactful DSA events that bring students together, encourage networking, and build a stronger community at UH.",
-      "email": "hralpak@cougarnet.uh.edu",
-      "image": "rana.JPG"
-    }
+      }
+    
   ]
   
