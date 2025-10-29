@@ -348,10 +348,10 @@ export default function HomePage() {
                 { src: "/nau-logo.png", alt: "North American University" },
                 // Filename uses underscore in /public, adjust path accordingly
                 { src: "/tamu-logo.png", alt: "Texas A&M University" },
-                { src: "/unt2.png", alt: "Texas A&M University" },
-                { src: "/collin2.webp", alt: "Texas A&M University" },
-                { src: "/dallascollege.png", alt: "Texas A&M University" },
-                { src: "/smu.png", alt: "Texas A&M University" },
+                { src: "/unt.png", alt: "University of North Texas" },
+                { src: "/collin2.webp", alt: "Collin College" },
+                { src: "/dallascollege.png", alt: "Dallas College" },
+                { src: "/smu.png", alt: "Southern Methodist University" },
               ].map((logo) => (
                 <div
                   key={logo.src}
