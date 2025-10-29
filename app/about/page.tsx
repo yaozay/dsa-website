@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 import teamData from "@/data/team.json";
 import internsData from "@/data/interns.json";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ImageSlider } from "@/components/ImageSlider"; // ✅ Named import
+import { ImageSlider } from "@/components/ImageSlider";
 
 export const metadata: Metadata = {
   title: "About Us - Dialogue Student Association - UH",
@@ -99,7 +99,6 @@ export default function AboutPage() {
         {/* MISSION + STORY */}
         <section id="mission" className="py-20 lg:py-28 relative">
           <div className="relative container mx-auto px-4">
-            {/* ✅ FLEX ensures both columns end evenly */}
             <div className="flex flex-col lg:flex-row gap-14 items-stretch">
               {/* LEFT COLUMN */}
               <div className="flex flex-col lg:w-5/12 h-full">
@@ -114,18 +113,23 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                {/* ✅ This flex-1 and h-full ensures it fills remaining height */}
-                <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
-                  <ImageSlider
-                    images={[
-                      { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
-                      { url: "/interngrouppic.jpg", alt: "Intern Pic" },
-                      { url: "/dsagrouppic.jpg", alt: "Group Pic" },
-                    ]}
-                    aspect="aspect-[6/5]"
-                    intervalMs={3500}
-                  />
+                <div className="mt-8 flex-1 flex flex-col justify-end">
+                <div className="p-[6px] rounded-[1.5rem] bg-gradient-to-r from-neutral-200 via-white to-neutral-200 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+                  <div className="rounded-[1.2rem] overflow-hidden">
+                    <ImageSlider
+                      images={[
+                        { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
+                        { url: "/interngrouppic.jpg", alt: "Intern Pic" },
+                        { url: "/dsagrouppic.jpg", alt: "Group Pic" },
+                      ]}
+                      aspect="aspect-[6/5]"
+                      intervalMs={3500}
+                    />
+                  </div>
                 </div>
+              </div>
+
+
               </div>
               {/* RIGHT COLUMN */}
                 <div className="flex-1 flex items-center">
