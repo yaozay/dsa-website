@@ -118,9 +118,9 @@ export default function AboutPage() {
                 <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
                   <ImageSlider
                     images={[
-                      { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
-                      { url: "/interngrouppic.jpg", alt: "Intern Pic" },
-                      { url: "/dsagrouppic.jpg", alt: "Group Pic" },
+                      { url: "/dsaguyspic.JPG", alt: "Guys Pic" },
+                      { url: "/interngrouppic.JPG", alt: "Intern Pic" },
+                      { url: "/dsagrouppic.JPG", alt: "Group Pic" },
                     ]}
                     aspect="aspect-[6/5]"
                     intervalMs={3500}
