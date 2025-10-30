@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 import teamData from "@/data/team.json";
 import internsData from "@/data/interns.json";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ImageSlider } from "@/components/ImageSlider"; // ✅ Named import
+import { ImageSlider } from "@/components/ImageSlider";
 
 export const metadata: Metadata = {
   title: "About Us - Dialogue Student Association - UH",
@@ -99,7 +99,6 @@ export default function AboutPage() {
         {/* MISSION + STORY */}
         <section id="mission" className="py-20 lg:py-28 relative">
           <div className="relative container mx-auto px-4">
-            {/* ✅ FLEX ensures both columns end evenly */}
             <div className="flex flex-col lg:flex-row gap-14 items-stretch">
               {/* LEFT COLUMN */}
               <div className="flex flex-col lg:w-5/12 h-full">
@@ -126,6 +125,9 @@ export default function AboutPage() {
                     intervalMs={3500}
                   />
                 </div>
+              </div>
+
+
               </div>
               {/* RIGHT COLUMN */}
                 <div className="flex-1 flex items-center">
