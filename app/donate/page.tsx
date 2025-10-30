@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Support DSA's mission of fostering dialogue, community service, and leadership development at the University of Houston.",
 };
 
-const zelleEmail = "donate@dsa-uh.org"; // placeholder
+const zelleEmail = "donate@dsauh.org"; // placeholder
 const venmoHandle = "@DSA-UH"; // placeholder
 const gofundmeLink =
   "https://www.gofundme.com/f/help-restore-sight-support-cataract-surgeries-in-africa?utm_campaign=fp_sharesheet&utm_content=amp13_c&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3Ab4bd1beb-7571-4d0c-9276-92a638bf9421&ts=1756225240";
