@@ -113,19 +113,17 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="mt-8 flex-1 flex flex-col justify-end">
-                <div className="p-[6px] rounded-[1.5rem] bg-gradient-to-r from-neutral-200 via-white to-neutral-200 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                  <div className="rounded-[1.2rem] overflow-hidden">
-                    <ImageSlider
-                      images={[
-                        { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
-                        { url: "/interngrouppic.jpg", alt: "Intern Pic" },
-                        { url: "/dsagrouppic.jpg", alt: "Group Pic" },
-                      ]}
-                      aspect="aspect-[6/5]"
-                      intervalMs={3500}
-                    />
-                  </div>
+                {/* ✅ This flex-1 and h-full ensures it fills remaining height */}
+                <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
+                  <ImageSlider
+                    images={[
+                      { url: "/dsaguyspic.JPG", alt: "Guys Pic" },
+                      { url: "/interngrouppic.JPG", alt: "Intern Pic" },
+                      { url: "/dsagrouppic.JPG", alt: "Group Pic" },
+                    ]}
+                    aspect="aspect-[6/5]"
+                    intervalMs={3500}
+                  />
                 </div>
               </div>
 
