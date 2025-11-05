@@ -20,6 +20,9 @@ import teamData from "@/data/team.json";
 import internsData from "@/data/interns.json";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImageSlider } from "@/components/ImageSlider";
+import dsaguyspic from "@/public/dsaguyspic.jpg";
+import interngrouppic from "@/public/interngrouppic.jpg";
+import dsagrouppic from "@/public/dsagrouppic.jpg";
 
 export const metadata: Metadata = {
   title: "About Us - Dialogue Student Association - UH",
@@ -117,9 +120,9 @@ export default function AboutPage() {
                 <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
                   <ImageSlider
                     images={[
-                      { url: "/dsaguyspic.JPG", alt: "Guys Pic" },
-                      { url: "/interngrouppic.JPG", alt: "Intern Pic" },
-                      { url: "/dsagrouppic.JPG", alt: "Group Pic" },
+                      { url: dsaguyspic, alt: "Guys Pic" },
+                      { url: interngrouppic, alt: "Intern Pic" },
+                      { url: dsagrouppic, alt: "Group Pic" },
                     ]}
                     aspect="aspect-[6/5]"
                     intervalMs={3500}
@@ -128,7 +131,7 @@ export default function AboutPage() {
               </div>
 
 
-              </div>
+              
               {/* RIGHT COLUMN */}
                 <div className="flex-1 flex items-center">
                   <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40 flex flex-col justify-center h-full w-full">
