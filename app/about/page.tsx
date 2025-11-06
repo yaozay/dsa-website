@@ -116,21 +116,18 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                {/* ✅ This flex-1 and h-full ensures it fills remaining height */}
                 <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
-                  <ImageSlider
-                    images={[
-                      { url: dsaguyspic, alt: "Guys Pic" },
-                      { url: interngrouppic, alt: "Intern Pic" },
-                      { url: dsagrouppic, alt: "Group Pic" },
-                    ]}
-                    aspect="aspect-[6/5]"
-                    intervalMs={3500}
-                  />
+                <ImageSlider
+                  images={[
+                    { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
+                    { url: "/interngrouppic.jpg", alt: "Intern Pic" },
+                    { url: "/dsagrouppic.jpg", alt: "Group Pic" },
+                  ]}
+                  aspect="aspect-[6/5]"
+                  intervalMs={3500}
+                />
                 </div>
               </div>
-
-
               
               {/* RIGHT COLUMN */}
                 <div className="flex-1 flex items-center">
