@@ -1,79 +1,13 @@
 [
   {
-    "id": "6",
-    "title": "Tabling Event #4",
-    "date": "2025-11-04",
-    "startTime": "10:00",
-    "endTime": "15:00",
-    "location": "PGH Breezeway Table 2",
-    "description": "At Tabling Event 4, we will hand out free cookies to students as a fun way to introduce our club, connect with the campus community, and increase our social media following.",
-    "tags": ["outreach", "campus", "promotion"],
-    "image": "/dsalogo.png?height=200&width=400"
-  },
-  {
-    "id": "7",
-    "title": "DSA x SFR",
-    "date": "2025-11-06",
-    "startTime": null,
-    "endTime": null,
-    "location": "TBA",
-    "description": "Raising awareness for refugees — discussion panel with SFR.",
-    "tags": ["health", "awareness", "collaboration"],
-    "image": "/dsalogo.png?height=200&width=400"
-  },
-  {
-    "id": "8",
-    "title": "Tabling Event #5",
-    "date": null,
-    "startTime": null,
-    "endTime": null,
-    "location": "TBA",
-    "description": "At Tabling Event 5, we will hand out free cookies to students as a fun way to introduce our club, connect with the campus community, and increase our social media following.",
-    "tags": ["outreach", "campus", "promotion"],
-    "image": "/dsalogo.png?height=200&width=400"
-  },
-  {
-    "id": "15",
-    "title": "Special Dinner with Interfaith Convention Collaborators",
-    "date": "2025-10-25",
-    "startTime": null,
-    "endTime": null,
-    "location": "TBA",
-    "description": "A special dinner with Interfaith Convention collaborators to foster understanding and shared goals across organizations.",
-    "tags": ["interfaith", "community", "collaboration"],
-    "image": "/dsalogo.png?height=200&width=400"
-  },
-  {
-    "id": "12",
-    "title": "DSA x Active Minds — Children's Mental Health Awareness Month (Part 2)",
-    "date": "2025-11-08",
-    "startTime": null,
-    "endTime": null,
-    "location": "TBA",
-    "description": "We will give out the cards we wrote previously for children with cancer by going to hospitals, for Children's Mental Health Awareness Month (Part 2).",
-    "tags": ["mental health", "service", "collaboration"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
-  },
-  {
-    "id": "14",
+    "id": "10",
     "title": "Thanksgiving Dinner",
     "date": "2025-11-20",
-    "startTime": null,
-    "endTime": null,
+    "startTime": "17:00",
+    "endTime": "19:00",
     "location": "TBA",
     "description": "DSA will host its annual Thanksgiving Dinner, bringing together students and community members for food and fellowship.",
     "tags": ["thanksgiving", "community", "tradition"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
-  },
-  {
-    "id": "16",
-    "title": "Interfaith Gathering",
-    "date": "2025-11-28",
-    "startTime": null,
-    "endTime": null,
-    "location": "TBA",
-    "description": "An end-of-November interfaith gathering focused on community, understanding, and shared celebration.",
-    "tags": ["interfaith", "community", "gathering"],
-    "image": "/dsalogo.png?height=200&width=400"
+    "image": "/dsalogo.png"
   }
 ]
