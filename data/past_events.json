@@ -8,7 +8,10 @@
     "location": "Agnes Arnold Hall 115",
     "description": "Celebrated Thanksgiving with a dinner and the Fall 24 General Body Meeting.",
     "tags": ["thanksgiving", "community", "tradition"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
+    "images": [
+      "/gbm25spr1.HEIC?height=200&width=400",
+      "/gbm25spr2.HEIC?height=200&width=400"
+    ]
   },
   {
     "id": "2",
@@ -30,7 +33,7 @@
     "location": "AD Bruce Religion Center - Atrium",
     "description": "Celebrated Valentine’s Day with a social event hosted by DSA and Psy Chi Club.",
     "tags": ["social", "valentine's", "collaboration"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
+    "image": "/DSAPIC3.jpg?height=200&width=400"
   },
   {
     "id": "4",
@@ -41,7 +44,7 @@
     "location": "Classroom and Business Building - 104",
     "description": "Interfaith dinner in collaboration with Catholic Coogs & Bright Choice Foundation.",
     "tags": ["interfaith", "community", "collaboration"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
+    "image": "/DSAPIC5.jpg?height=200&width=400"
   },
   {
     "id": "5",
@@ -82,7 +85,7 @@
   },
   {
     "id": "8",
-    "title": "General Body Meeting Spring 2025",
+    "title": "General Body Meeting Fall 2025",
     "date": "2025-09-09",
     "startTime": "16:30",
     "endTime": "18:30",
@@ -90,10 +93,9 @@
     "description": "The General Body Meeting 2025 brought together all members to kick off the new academic year, share upcoming plans, and introduce the executive board. Attendees learned about the club’s mission, events, and ways to get involved throughout the semester.",
     "tags": ["club", "kickoff", "students", "community"],
     "images": [
-      "/GBMSpring1.jpg?height=200&width=400",
-      "/GBMSpring2.jpg?height=200&width=400",
-      "/GBMSpring3.jpg?height=200&width=400",
-      "/GBMSpring4.jpg?height=200&width=400"
+      "/gbm25fall1.JPG?height=200&width=400",
+      "/gbm25fall2.JPG?height=200&width=400",
+      "/gbm25fall3.JPG?height=200&width=400"
     ]
   },
   {
