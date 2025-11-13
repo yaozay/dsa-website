@@ -27,6 +27,36 @@ export const metadata: Metadata = {
     "Learn about DSA's mission, history, and leadership team at the University of Houston.",
 };
 
+function WhyItMattersBox() {
+  return (
+    <div className="rounded-2xl border border-neutral-200/70 bg-white shadow-sm hover:shadow-md transition-shadow">
+      <div className="relative px-6 py-6 md:px-8 md:py-8">
+        {/* Decorative accent */}
+        <div className="absolute left-0 top-6 bottom-6 w-1 bg-gradient-to-b from-dsa-red to-rose-400 rounded-r-full" />
+        
+        <div className="pl-6">
+          <h3 className="mb-4 text-xl md:text-2xl font-semibold tracking-tight text-black">
+            Why It Matters
+          </h3>
+
+          <div className="space-y-4 text-base leading-7 text-neutral-700">
+            <p>
+              Polarization and social fragmentation can shrink our sense of
+              community. We create intentional spaces where students discover
+              shared humanity and practice civic empathy.
+            </p>
+            <p className="mb-0">
+              Our approach blends reflection, skill-building, and collaborative
+              action—equipping students to listen deeply, speak thoughtfully, and
+              lead responsibly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const coreValues = [
   {
     icon: Sparkles,
@@ -114,20 +144,9 @@ export default function AboutPage() {
                 </div>
 
                 <div className="mt-8 flex-1 flex flex-col justify-end">
-                <div className="p-[6px] rounded-[1.5rem] bg-gradient-to-r from-neutral-200 via-white to-neutral-200 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                  <div className="rounded-[1.2rem] overflow-hidden">
-                    <ImageSlider
-                      images={[
-                        { url: "/dsaguyspic.JPG", alt: "Guys Pic" },
-                        { url: "/interngrouppic.JPG", alt: "Intern Pic" },
-                        { url: "/dsagrouppic.JPG", alt: "Group Pic" },
-                      ]}
-                      aspect="aspect-[6/5]"
-                      intervalMs={3500}
-                    />
-                  </div>
+                  <WhyItMattersBox />
                 </div>
-              </div>
+
 
 
               </div>
