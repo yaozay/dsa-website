@@ -1,21 +1,75 @@
 [
   {
     "id": "1",
-    "title": "DSA Club & Intern Info Session",
-    "date": "2025-08-23",
-    "startTime": "11:00",
-    "endTime": "13:00",
-    "location": "Student Center South - Astrodome",
-    "description": "The DSA Club & Intern Info Session introduced students to officer positions and internal internship opportunities, giving them a chance to develop leadership skills and get more involved with the club.",
-    "tags": ["career", "leadership", "internship", "students"],
+    "title": "Thanksgiving Dinner & Fall 24 GBM",
+    "date": "2024-11-19",
+    "startTime": "17:30",
+    "endTime": "19:00",
+    "location": "Agnes Arnold Hall 115",
+    "description": "Celebrated Thanksgiving with a dinner and the Fall 24 General Body Meeting.",
+    "tags": ["thanksgiving", "community", "tradition"],
     "images": [
-      "/GBM1.jpg?height=200&width=400",
-      "/GBM2.jpg?height=200&width=400",
-      "/GBM3.jpg?height=200&width=400"
+      "/gbm25spr1.HEIC?height=200&width=400",
+      "/gbm25spr2.HEIC?height=200&width=400"
     ]
   },
   {
     "id": "2",
+    "title": "Game Night & Spring 25 GBM",
+    "date": "2025-02-04",
+    "startTime": "17:30",
+    "endTime": "19:00",
+    "location": "Farish Hall 232",
+    "description": "Enjoyed games and a general body meeting to kick off the spring semester.",
+    "tags": ["game night", "social", "students"],
+    "image": "/DSAPIC1.jpg?height=200&width=400"
+  },
+  {
+    "id": "3",
+    "title": "Valentine’s Day Social w/ Psy Chi Club",
+    "date": "2025-02-13",
+    "startTime": "17:30",
+    "endTime": "19:00",
+    "location": "AD Bruce Religion Center - Atrium",
+    "description": "Celebrated Valentine’s Day with a social event hosted by DSA and Psy Chi Club.",
+    "tags": ["social", "valentine's", "collaboration"],
+    "image": "/DSAPIC3.jpg?height=200&width=400"
+  },
+  {
+    "id": "4",
+    "title": "Interfaith Dinner w/ Catholic Coogs & Bright Choice Foundation",
+    "date": "2025-03-06",
+    "startTime": "17:30",
+    "endTime": "19:00",
+    "location": "Classroom and Business Building - 104",
+    "description": "Interfaith dinner in collaboration with Catholic Coogs & Bright Choice Foundation.",
+    "tags": ["interfaith", "community", "collaboration"],
+    "image": "/DSAPIC5.jpg?height=200&width=400"
+  },
+  {
+    "id": "5",
+    "title": "Houston Grand Iftar w/ MSA",
+    "date": "2025-03-25",
+    "startTime": "17:30",
+    "endTime": "19:00",
+    "location": "Main Hall",
+    "description": "DSA and MSA Houston Grand Iftar celebration.",
+    "tags": ["iftar", "community", "celebration"],
+    "image": "/DSAPIC1.jpg?height=200&width=400"
+  },
+  {
+    "id": "6",
+    "title": "Girls Night Party",
+    "date": "2025-04-24",
+    "startTime": "17:30",
+    "endTime": "19:00",
+    "location": "Student Center South - Multipurpose Room",
+    "description": "Fun-filled Girls Night Party.",
+    "tags": ["party", "social", "students"],
+    "image": "/DSAPIC1.jpg?height=200&width=400"
+  },
+  {
+    "id": "7",
     "title": "Cat's Back",
     "date": "2025-08-28",
     "startTime": "13:00",
@@ -30,8 +84,8 @@
     ]
   },
   {
-    "id": "3",
-    "title": "General Body Meeting Spring 2025",
+    "id": "8",
+    "title": "General Body Meeting Fall 2025",
     "date": "2025-09-09",
     "startTime": "16:30",
     "endTime": "18:30",
@@ -39,25 +93,13 @@
     "description": "The General Body Meeting 2025 brought together all members to kick off the new academic year, share upcoming plans, and introduce the executive board. Attendees learned about the club’s mission, events, and ways to get involved throughout the semester.",
     "tags": ["club", "kickoff", "students", "community"],
     "images": [
-      "/GBMSpring1.jpg?height=200&width=400",
-      "/GBMSpring2.jpg?height=200&width=400",
-      "/GBMSpring3.jpg?height=200&width=400",
-      "/GBMSpring4.jpg?height=200&width=400"
+      "/gbm25fall1.JPG?height=200&width=400",
+      "/gbm25fall2.JPG?height=200&width=400",
+      "/gbm25fall3.JPG?height=200&width=400"
     ]
   },
   {
-    "id": "4",
-    "title": "Tabling Event 1",
-    "date": "2025-09-25",
-    "startTime": "10:00",
-    "endTime": "15:00",
-    "location": "PGH - Breezeway Table 2",
-    "description": "At Tabling Event 1, we handed out free popsicles to students as a fun way to introduce our club, connect with the campus community, and increase our social media following. The event helped spark interest and spread the word about our upcoming activities.",
-    "tags": ["club", "meeting", "networking", "students"],
-    "images": []
-  },
-  {
-    "id": "5",
+    "id": "9",
     "title": "DSA x UMR Project Downtown Collab",
     "date": "2025-09-27",
     "startTime": "12:00",
@@ -73,18 +115,7 @@
     ]
   },
   {
-    "id": "6",
-    "title": "Tabling Event 2",
-    "date": "2025-10-14",
-    "startTime": "10:00",
-    "endTime": "15:00",
-    "location": "PGH - Breezeway Table 2",
-    "description": "At Tabling Event 2, we handed out free cookies to students as a fun way to introduce our club, connect with the campus community, and increase our social media following. The event helped spark interest and spread the word about our upcoming activities.",
-    "tags": ["club", "meeting", "networking", "students"],
-    "images": []
-  },
-  {
-    "id": "7",
+    "id": "10",
     "title": "DSA x Coog Runners Breast Cancer Awareness Marathon",
     "date": "2025-10-16",
     "startTime": "18:00",
@@ -98,14 +129,14 @@
     ]
   },
   {
-    "id": "8",
-    "title": "Tabling Event 3",
-    "date": "2025-10-21",
+    "id": "11",
+    "title": "DSA x Active Minds Goodie Bag Giveaway Tabling",
+    "date": "2025-11-06",
     "startTime": "10:00",
     "endTime": "15:00",
     "location": "PGH - Breezeway Table 2",
-    "description": "At Tabling Event 3, we handed out free shirts to students as a fun way to introduce our club, connect with the campus community, and increase our social media following. The event helped spark interest and spread the word about our upcoming activities.",
-    "tags": ["club", "meeting", "networking", "students"],
-    "images": []
+    "description": "DSA and Active Minds will host a tabling event to distribute goodie bags to students in honor of Mental Health Awareness Month (November) and promote mental health resources on campus.",
+    "tags": ["mental health", "service", "awareness"],
+    "image": "/DSAPIC1.jpg?height=200&width=400"
   }
 ]

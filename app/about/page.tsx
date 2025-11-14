@@ -143,59 +143,64 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="mt-8 flex-1 flex flex-col justify-end">
-                  <WhyItMattersBox />
+                <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
+                  {/* Ensure the paths are relative to the /public directory */}
+                  <ImageSlider
+                    images={[
+                      { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
+                      { url: "/interngrouppic.jpg", alt: "Intern Pic" },
+                      { url: "/dsagrouppic.jpg", alt: "Group Pic" },
+                    ]}
+                    aspect="aspect-[6/5]"
+                    intervalMs={3500}
+                  />
                 </div>
 
 
-
-              </div>
               {/* RIGHT COLUMN */}
-                <div className="flex-1 flex items-center">
-                  <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40 flex flex-col justify-center h-full w-full">
-                    <CardContent className="px-10 py-8 space-y-5 text-neutral-700 leading-relaxed">
-                      <h3 className="text-4xl font-semibold text-black mb-10">Our Story</h3>
+              <div className="flex-1 flex items-center">
+                <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40 flex flex-col justify-center h-full w-full">
+                  <CardContent className="px-10 py-8 space-y-5 text-neutral-700 leading-relaxed">
+                    <h3 className="text-4xl font-semibold text-black mb-10">Our Story</h3>
 
-                      <p>
-                        At the University of Houston, recognized as the most diverse
-                        university in Houston, we noticed something missing. While there
-                        were many specialized clubs for different cultures, religions, and
-                        interests, there wasn’t a single space that truly brought everyone
-                        together. That’s why in October 2024, we founded the Dialogue
-                        Student Association (DSA) to create a home where students from all
-                        races, languages, religions, backgrounds, and cultures could
-                        connect, share their perspectives, and build bridges of
-                        understanding.
-                      </p>
+                    <p>
+                      At the University of Houston, recognized as the most diverse
+                      university in Houston, we noticed something missing. While there
+                      were many specialized clubs for different cultures, religions, and
+                      interests, there wasn’t a single space that truly brought everyone
+                      together. That’s why in October 2024, we founded the Dialogue
+                      Student Association (DSA) to create a home where students from all
+                      races, languages, religions, backgrounds, and cultures could
+                      connect, share their perspectives, and build bridges of
+                      understanding.
+                    </p>
 
-                      <p>
-                        Since our founding, we’ve grown from zero members to over 130 in
-                        less than a year. We believe this rapid growth reflects a deep need
-                        for dialogue — spaces where students feel safe to vocalize their
-                        ideas, learn from one another, and form meaningful connections.
-                        Through general body meetings, tabling events, social services, and
-                        collaborations with other organizations, DSA not only strengthens
-                        our community but also introduces students to the wide variety of
-                        clubs across UH and different perspectives.
-                      </p>
+                    <p>
+                      Since our founding, we’ve grown from zero members to over 130 in
+                      less than a year. We believe this rapid growth reflects a deep need
+                      for dialogue — spaces where students feel safe to vocalize their
+                      ideas, learn from one another, and form meaningful connections.
+                      Through general body meetings, tabling events, social services, and
+                      collaborations with other organizations, DSA not only strengthens
+                      our community but also introduces students to the wide variety of
+                      clubs across UH and different perspectives.
+                    </p>
 
-                      <p className="mb-0">
-                        Looking ahead, we see DSA as more than just a student
-                        organization—it’s a movement to make sure every Cougar feels they
-                        belong. Our vision is to create lasting circles of dialogue and
-                        friendship where everyone is welcome, celebrated, and inspired to
-                        give back. At DSA, we’re not just building a club, we’re building a
-                        community!
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-
+                    <p className="mb-0">
+                      Looking ahead, we see DSA as more than just a student
+                      organization—it’s a movement to make sure every Cougar feels they
+                      belong. Our vision is to create lasting circles of dialogue and
+                      friendship where everyone is welcome, celebrated, and inspired to
+                      give back. At DSA, we’re not just building a club, we’re building a
+                      community!
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Everything below stays unchanged */}
         <SectionDivider />
 
         {/* LEADERSHIP TEAM */}
