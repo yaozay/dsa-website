@@ -27,6 +27,36 @@ export const metadata: Metadata = {
     "Learn about DSA's mission, history, and leadership team at the University of Houston.",
 };
 
+function WhyItMattersBox() {
+  return (
+    <div className="rounded-2xl border border-neutral-200/70 bg-white shadow-sm hover:shadow-md transition-shadow">
+      <div className="relative px-6 py-6 md:px-8 md:py-8">
+        {/* Decorative accent */}
+        <div className="absolute left-0 top-6 bottom-6 w-1 bg-gradient-to-b from-dsa-red to-rose-400 rounded-r-full" />
+        
+        <div className="pl-6">
+          <h3 className="mb-4 text-xl md:text-2xl font-semibold tracking-tight text-black">
+            Why It Matters
+          </h3>
+
+          <div className="space-y-4 text-base leading-7 text-neutral-700">
+            <p>
+              Polarization and social fragmentation can shrink our sense of
+              community. We create intentional spaces where students discover
+              shared humanity and practice civic empathy.
+            </p>
+            <p className="mb-0">
+              Our approach blends reflection, skill-building, and collaborative
+              action—equipping students to listen deeply, speak thoughtfully, and
+              lead responsibly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const coreValues = [
   {
     icon: Sparkles,
@@ -125,7 +155,7 @@ export default function AboutPage() {
                     intervalMs={3500}
                   />
                 </div>
-              </div>
+
 
               {/* RIGHT COLUMN */}
               <div className="flex-1 flex items-center">
