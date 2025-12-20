@@ -1,13 +1,13 @@
 [
   {
-    "id": "10",
-    "title": "Thanksgiving Dinner Fall 2025",
-    "date": "2025-11-20",
-    "startTime": "17:00",
-    "endTime": "19:00",
-    "location": "TBA",
-    "description": "DSA will host its annual Thanksgiving Dinner, bringing together students and community members for food and fellowship.",
-    "tags": ["thanksgiving", "community", "tradition"],
+    "id": "11",
+    "title": "Interfaith Convention",
+    "date": "2026-01-25",
+    "startTime": "08:00",
+    "endTime": "17:00",
+    "location": "Student Center South - Houston Room",
+    "description": "An interfaith convention promoting dialogue and understanding among different religious groups on campus.",
+    "tags": [],
     "image": "/dsalogo.png"
   }
 ]

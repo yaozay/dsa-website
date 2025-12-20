@@ -22,7 +22,10 @@
     "location": "Farish Hall 232",
     "description": "Enjoyed games and a general body meeting to kick off the spring semester.",
     "tags": ["game night", "social", "students"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
+    "images": [
+      "/gbm25spr1.HEIC?height=200&width=400",
+      "/gbm25spr2.HEIC?height=200&width=400"
+    ]
   },
   {
     "id": "3",
@@ -55,17 +58,6 @@
     "location": "Main Hall",
     "description": "DSA and MSA Houston Grand Iftar celebration.",
     "tags": ["iftar", "community", "celebration"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
-  },
-  {
-    "id": "6",
-    "title": "Girls Night Party",
-    "date": "2025-04-24",
-    "startTime": "17:30",
-    "endTime": "19:00",
-    "location": "Student Center South - Multipurpose Room",
-    "description": "Fun-filled Girls Night Party.",
-    "tags": ["party", "social", "students"],
     "image": "/DSAPIC1.jpg?height=200&width=400"
   },
   {
@@ -139,4 +131,5 @@
     "tags": ["mental health", "service", "awareness"],
     "image": "/DSAPIC1.jpg?height=200&width=400"
   }
+
 ]
