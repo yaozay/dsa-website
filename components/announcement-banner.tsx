@@ -16,10 +16,10 @@ export function AnnouncementBanner() {
         <div className="flex items-center justify-between py-3">
           <div className="flex items-center space-x-4">
             <div className="text-sm font-medium">
-              🎉 Next Event: Thanksgiving Dinner | Nov 19, 5:00pm
+              🎉 Next Event: Interfaith Convention | Jan 24, 8:00am
             </div>
             <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLScmoDPlPgBanm9-u1Vg7lQdKRiUH8U-K_kYDsC2eD_QBVT7TA/viewform"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeEJ1w9bK6KRukcdjsdqsCaVGc7LhpM7yDch0c5bW5kSUSBvw/viewform?usp=publish-editor"
               target="_blank"
               rel="noopener noreferrer"
             >

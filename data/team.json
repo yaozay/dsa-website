@@ -14,18 +14,32 @@
     "bio": "Senior, Computer Science"
   },
   {
+    "name": "Ahmet Macan",
+    "role": "Financial Officer",
+    "email": "afmacan@cougarnet.uh.edu",
+    "image": "ahmet.jpg",
+    "bio": "Sophomore, Computer Engineering"
+  },
+  {
+    "name": "Yahya Ozay",
+    "role": "Member Relations",
+    "email": "yaozay@cougarnet.uh.edu",
+    "image": "yahyaa.JPG",
+    "bio": "Senior, Computer Science"
+  },
+  {
+    "name": "Ayse Celik",
+    "role": "Member Relations",
+    "email": "secretary@dsauh.org",
+    "image": "ayse.JPG",
+    "bio": "Senior, Psychology"
+  },
+  {
     "name": "Asli Ozay",
     "role": "Social Media Coordinator",
     "email": "adozay@cougarnet.uh.edu",
     "image": "DSC00892.jpg",
     "bio": "Sophomore, Psychology"
-  },
-  {
-    "name": "Semiha Yilmaz",
-    "role": "Secretary",
-    "email": "snyilma2@cougarnet.uh.edu",
-    "image": "semiha.JPG",
-    "bio": "Junior, Biomedical Engineering"
   },
   {
     "name": "Sena Ugur",
@@ -42,25 +56,12 @@
     "bio": "Senior, Nursing"
   },
   {
-    "name": "Ayse Celik",
-    "role": "Member Relations",
-    "email": "secretary@dsauh.org",
-    "image": "ayse.JPG",
-    "bio": "Senior, Psychology"
-  },
-  {
-    "name": "Yahya Ozay",
-    "role": "Member Relations",
-    "email": "yaozay@cougarnet.uh.edu",
-    "image": "yahyaa.JPG",
-    "bio": "Senior, Computer Science"
-  },
-  {
-    "name": "Ahmet Macan",
-    "role": "Financial Officer",
-    "email": "afmacan@cougarnet.uh.edu",
-    "image": "ahmet.jpg",
-    "bio": "Sophomore, Computer Engineering"
+    "name": "Semiha Yilmaz",
+    "role": "Secretary",
+    "email": "snyilma2@cougarnet.uh.edu",
+    "image": "semiha.JPG",
+    "bio": "Junior, Biomedical Engineering"
   }
+
 
 ]

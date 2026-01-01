@@ -11,8 +11,6 @@ export const metadata: Metadata = {
     "Support DSA's mission of fostering dialogue, community service, and leadership development at the University of Houston.",
 };
 
-const zelleEmail = "donate@dsauh.org"; // placeholder
-const venmoHandle = "@DSA-UH"; // placeholder
 const gofundmeLink =
   "https://www.gofundme.com/f/help-restore-sight-support-cataract-surgeries-in-africa?utm_campaign=fp_sharesheet&utm_content=amp13_c&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3Ab4bd1beb-7571-4d0c-9276-92a638bf9421&ts=1756225240";
 
@@ -67,7 +65,7 @@ export default function DonatePage() {
                   can change a life forever.
                 </p>
                 <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-                  Your donation supports Embrace Relief’s{" "}
+                  Your donation supports Embrace Relief's{" "}
                   <span className="italic">Cure Cataract Program</span>, which has already
                   helped over <span className="font-semibold">40,000 people</span> regain
                   their vision and independence.
@@ -84,37 +82,37 @@ export default function DonatePage() {
                 </div>
               </div>
 
-
-              {/* Zelle & Venmo Card */}
+              {/* Additional Donation Methods Card */}
               <div className="border-2 h-full bg-white rounded-3xl p-10 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
                   <Mail className="h-10 w-10 text-dsa-red" />
                 </div>
                 <h3 className="text-3xl font-bold text-black">
-                  Donate via Zelle or Venmo
+                  Other Ways to Give
                 </h3>
                 <p className="mt-4 text-lg text-muted-foreground">
-                  Send your donation through your preferred method:
+                  We're setting up additional donation methods to make giving easier.
                 </p>
 
                 <div className="mt-8 space-y-6">
-                  <div>
-                    <p className="text-2xl font-bold text-black">Zelle</p>
-                    <p className="text-lg font-semibold mt-1">
-                      <a
-                        href={`mailto:${zelleEmail}`}
-                        className="underline decoration-dsa-red/50 underline-offset-4"
-                      >
-                        {zelleEmail}
-                      </a>
+                  <div className="p-6 bg-neutral-50 rounded-2xl">
+                    <p className="text-xl font-bold text-black mb-2">Coming Soon</p>
+                    <p className="text-base text-muted-foreground">
+                      Additional payment methods are currently being set up. Check back soon or contact us for alternative donation options.
                     </p>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold text-black">Venmo</p>
-                    <p className="text-lg font-semibold text-muted-foreground mt-1">
-                      {venmoHandle} (placeholder)
-                    </p>
-                  </div>
+                </div>
+
+                <div className="mt-8">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="rounded-xl"
+                  >
+                    <Link href="/contact">
+                      Contact Us
+                    </Link>
+                  </Button>
                 </div>
               </div>
 
@@ -128,9 +126,8 @@ export default function DonatePage() {
               >
                 Contact us
               </Link>{" "}
-              and we’ll help.
+              and we'll help.
             </p>
-
 
           </div>
         </section>

@@ -15,7 +15,7 @@ import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover
 type Event = {
   id: string;
   title: string;
-  date: string;
+  date: string; // YYYY-MM-DD
   startTime: string;
   endTime: string;
   location: string;
@@ -23,10 +23,11 @@ type Event = {
   tags: string[];
   image?: string;
   images?: string[];
+  rsvpUrl?: string;
 };
 
-const UPCOMING_EVENTS: Event[] = [...eventsData];
-const PAST_EVENTS: Event[] = [...pastEventsData];
+const UPCOMING_EVENTS: Event[] = [...(eventsData as Event[])];
+const PAST_EVENTS: Event[] = [...(pastEventsData as Event[])];
 const fallbackImages = ["/dsagbm.jpg", "/DSAPIC1.jpg"];
 
 type MonthFilter = string | "All";
@@ -35,19 +36,24 @@ export default function EventsPageClient() {
   const [monthFilter, setMonthFilter] = useState<MonthFilter>("All");
   const [selectedTab, setSelectedTab] = useState("upcoming");
 
+  const parseLocalDate = (date: string) => new Date(`${date}T00:00:00`);
+  const parseLocalDateTime = (date: string, time?: string) => new Date(`${date}T${time || "00:00"}`);
+
   // Sort events
   const { upcomingEvents, pastEvents } = useMemo(() => {
-    const parseDate = (e: Event) => new Date(`${e.date}T${e.startTime || "00:00"}`);
-    const upcoming = UPCOMING_EVENTS.slice().sort((a, b) => parseDate(a).getTime() - parseDate(b).getTime());
-    const past = PAST_EVENTS.slice().sort((a, b) => parseDate(b).getTime() - parseDate(a).getTime());
+    const upcoming = UPCOMING_EVENTS.slice().sort(
+      (a, b) => parseLocalDateTime(a.date, a.startTime).getTime() - parseLocalDateTime(b.date, b.startTime).getTime()
+    );
+    const past = PAST_EVENTS.slice().sort(
+      (a, b) => parseLocalDateTime(b.date, b.startTime).getTime() - parseLocalDateTime(a.date, a.startTime).getTime()
+    );
     return { upcomingEvents: upcoming, pastEvents: past };
   }, []);
 
-  // Filter by month
   const availableMonths = useMemo<MonthFilter[]>(() => {
     const set = new Set<string>();
     upcomingEvents.forEach((e) => {
-      const d = new Date(e.date);
+      const d = parseLocalDate(e.date);
       set.add(`${d.getFullYear()}-${d.getMonth()}`);
     });
     const formatter = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" });
@@ -65,7 +71,7 @@ export default function EventsPageClient() {
   const filteredUpcomingEvents = useMemo(() => {
     if (monthFilter === "All") return upcomingEvents;
     return upcomingEvents.filter((e) => {
-      const d = new Date(e.date);
+      const d = parseLocalDate(e.date);
       const label = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(d);
       return label === monthFilter;
     });
@@ -85,13 +91,15 @@ export default function EventsPageClient() {
 
   const buildSlides = (event: Event, idx: number) => {
     const srcs = event.images && event.images.length > 0 ? event.images : [resolveImage(event.image, idx)];
-    const dateObj = new Date(event.date);
+    const dateObj = parseLocalDate(event.date);
     const monthLabel = new Intl.DateTimeFormat("en-US", { month: "short" }).format(dateObj);
     const dayLabel = new Intl.DateTimeFormat("en-US", { day: "2-digit" }).format(dateObj);
+
     const chip = {
       dateLabel: `${monthLabel} ${dayLabel}`,
       timeLabel: `${formatTime(event.startTime)} – ${formatTime(event.endTime)}`,
     };
+
     return srcs.map((url, i) => ({
       url,
       alt: `${event.title} – ${i + 1}`,
@@ -99,27 +107,15 @@ export default function EventsPageClient() {
     }));
   };
 
-  const handleGoogleCalendar = (event: Event) => {
-    const start = new Date(`${event.date}T${event.startTime}`)
-      .toISOString()
-      .replace(/[-:]/g, "")
-      .split(".")[0] + "Z";
-    const end = new Date(`${event.date}T${event.endTime}`)
-      .toISOString()
-      .replace(/[-:]/g, "")
-      .split(".")[0] + "Z";
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-      event.title
-    )}&dates=${start}/${end}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(
-      event.location
-    )}`;
-    window.open(url, "_blank");
+  const handleRSVP = (event: Event) => {
+    if (!event.rsvpUrl) return;
+    window.open(event.rsvpUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
     <div className="min-h-screen bg-background">
       <main>
-        {/* HERO SECTION with gradient */}
+        {/* HERO SECTION */}
         <section className="relative overflow-hidden bg-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.18),transparent_70%)] before:z-0">
           <div className="relative z-10 container mx-auto px-4 pt-24 lg:pt-32 pb-20">
             <div className="max-w-5xl">
@@ -130,11 +126,10 @@ export default function EventsPageClient() {
                 <span className="text-black">Inspire Connection"</span>
               </h1>
               <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
-                We host events where curiosity meets community. From dialogue nights to service projects,
-                uniting students through empathy, learning, and shared purpose.
+                We host events where curiosity meets community. From dialogue nights to service projects, uniting
+                students through empathy, learning, and shared purpose.
               </p>
 
-              {/* Buttons */}
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button
                   onClick={() => {
@@ -180,20 +175,21 @@ export default function EventsPageClient() {
                     <li key={event.id}>
                       <Card className="overflow-hidden border-neutral-200/70 hover:border-dsa-red/40 hover:shadow-md transition-all">
                         <div className="flex flex-col lg:flex-row lg:items-stretch">
-                          {/* IMAGE */}
-                          <div className="lg:w-1/2 w-full flex-shrink-0 flex items-center justify-center p-4">
+                          {/* IMAGE (smaller like before, cropped) */}
+                         {/* IMAGE (better fit, less cropping) */}
+                         <div className="lg:w-5/12 w-full flex-shrink-0 flex items-center justify-center p-4">
                             <div className="relative w-full overflow-hidden rounded-xl shadow-sm bg-neutral-50">
                               <ImageSlider
                                 images={buildSlides(event, idx)}
-                                className="w-full h-auto object-cover rounded-xl"
-                                aspect="aspect-[16/10] lg:aspect-[16/9]"
+                                className="w-full h-auto object-contain rounded-xl"
+                                aspect="aspect-[4/3]"
                                 intervalMs={3500}
                               />
                             </div>
                           </div>
 
                           {/* TEXT */}
-                          <div className="flex flex-col justify-between p-6 lg:w-1/2">
+                          <div className="flex flex-col justify-between p-6 lg:w-7/12">
                             <CardHeader className="p-0">
                               <CardTitle className="text-xl font-extrabold text-black">{event.title}</CardTitle>
                               <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -225,12 +221,14 @@ export default function EventsPageClient() {
                                       <UserRoundCheck className="h-4 w-4 mr-2" /> Details
                                     </Button>
                                   </PopoverTrigger>
+
                                   <PopoverContent
                                     side="top"
                                     align="start"
                                     className="w-72 bg-white border shadow-lg rounded-xl p-4 text-sm space-y-3"
                                   >
                                     <p className="font-semibold text-black">{event.title}</p>
+
                                     <div className="flex items-start gap-2 text-muted-foreground">
                                       <MapPin className="h-4 w-4 mt-0.5 text-dsa-red" />
                                       <div className="flex flex-col">
@@ -243,7 +241,9 @@ export default function EventsPageClient() {
                                               ? "https://www.google.com/maps/search/?api=1&query=Philip+Guthrie+Hoffman+Hall+University+of+Houston"
                                               : event.location.toLowerCase().includes("rec")
                                               ? "https://www.google.com/maps/place/University+of+Houston+-+Campus+Recreation+and+Wellness+Center/@29.7192851,-95.3423243,17z"
-                                              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`
+                                              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                                  event.location
+                                                )}`
                                           }
                                           target="_blank"
                                           rel="noopener noreferrer"
@@ -258,7 +258,7 @@ export default function EventsPageClient() {
                                       <CalendarDays className="h-4 w-4 mt-0.5 text-dsa-red" />
                                       <div className="flex flex-col">
                                         <span className="font-medium">
-                                          {new Date(event.date).toLocaleDateString("en-US", {
+                                          {parseLocalDate(event.date).toLocaleDateString("en-US", {
                                             weekday: "long",
                                             month: "long",
                                             day: "numeric",
@@ -269,16 +269,30 @@ export default function EventsPageClient() {
                                         </span>
                                       </div>
                                     </div>
+
+                                    {event.rsvpUrl && (
+                                      <a
+                                        href={event.rsvpUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 text-dsa-red font-medium hover:underline"
+                                      >
+                                        <UserRoundCheck className="h-4 w-4" />
+                                        RSVP Link
+                                      </a>
+                                    )}
                                   </PopoverContent>
                                 </Popover>
 
                                 <Button
-                                  onClick={() => handleGoogleCalendar(event)}
+                                  onClick={() => handleRSVP(event)}
                                   variant="outline"
                                   size="sm"
                                   className="rounded-xl"
+                                  disabled={!event.rsvpUrl}
                                 >
-                                  <CalendarDays className="h-4 w-4 mr-2" /> Add to Calendar
+                                  <UserRoundCheck className="h-4 w-4 mr-2" />
+                                  {event.rsvpUrl ? "RSVP" : "RSVP (TBA)"}
                                 </Button>
                               </div>
                             </CardContent>
@@ -297,8 +311,9 @@ export default function EventsPageClient() {
                     <li key={event.id}>
                       <Card className="overflow-hidden border-neutral-200/70 hover:border-neutral-400/60 hover:shadow-md transition-all">
                         <div className="flex flex-col lg:flex-row lg:items-stretch">
-                          <div className="lg:w-1/2 w-full flex-shrink-0 flex items-center justify-center p-4">
-                            <div className="relative w-full overflow-hidden rounded-xl shadow-sm bg-neutral-50">
+                          {/* IMAGE (same sizing/crop) */}
+                          <div className="lg:w-5/12 w-full flex-shrink-0 flex items-center justify-center p-4">
+                            <div className="relative w-full max-w-[560px] overflow-hidden rounded-xl shadow-sm bg-neutral-50">
                               <ImageSlider
                                 images={buildSlides(event, idx)}
                                 className="w-full h-auto object-cover rounded-xl"
@@ -307,7 +322,8 @@ export default function EventsPageClient() {
                               />
                             </div>
                           </div>
-                          <div className="flex flex-col justify-between p-6 lg:w-1/2">
+
+                          <div className="flex flex-col justify-between p-6 lg:w-7/12">
                             <CardHeader className="p-0">
                               <CardTitle className="text-xl font-extrabold text-black">{event.title}</CardTitle>
                               <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -315,10 +331,12 @@ export default function EventsPageClient() {
                                 <span>{event.location}</span>
                               </div>
                             </CardHeader>
+
                             <CardContent className="p-0 mt-5 flex flex-col flex-1">
                               <CardDescription className="text-base font-medium leading-relaxed">
                                 {event.description}
                               </CardDescription>
+
                               {!!event.tags?.length && (
                                 <div className="flex flex-wrap gap-2 mt-4">
                                   {event.tags.map((tag) => (
@@ -328,7 +346,8 @@ export default function EventsPageClient() {
                                   ))}
                                 </div>
                               )}
-                              {/* ✅ PAST EVENTS: Only Details button, calendar removed */}
+
+                              {/* PAST EVENTS: Only Details button */}
                               <div className="mt-auto pt-6 flex flex-wrap gap-2 items-center">
                                 <Popover>
                                   <PopoverTrigger asChild>
@@ -336,12 +355,14 @@ export default function EventsPageClient() {
                                       <UserRoundCheck className="h-4 w-4 mr-2" /> Details
                                     </Button>
                                   </PopoverTrigger>
+
                                   <PopoverContent
                                     side="top"
                                     align="start"
                                     className="w-72 bg-white border shadow-lg rounded-xl p-4 text-sm space-y-3"
                                   >
                                     <p className="font-semibold text-black">{event.title}</p>
+
                                     <div className="flex items-start gap-2 text-muted-foreground">
                                       <MapPin className="h-4 w-4 mt-0.5 text-dsa-red" />
                                       <div className="flex flex-col">
@@ -358,11 +379,12 @@ export default function EventsPageClient() {
                                         </a>
                                       </div>
                                     </div>
+
                                     <div className="flex items-start gap-2 text-muted-foreground">
                                       <CalendarDays className="h-4 w-4 mt-0.5 text-dsa-red" />
                                       <div className="flex flex-col">
                                         <span className="font-medium">
-                                          {new Date(event.date).toLocaleDateString("en-US", {
+                                          {parseLocalDate(event.date).toLocaleDateString("en-US", {
                                             weekday: "long",
                                             month: "long",
                                             day: "numeric",
@@ -373,6 +395,18 @@ export default function EventsPageClient() {
                                         </span>
                                       </div>
                                     </div>
+
+                                    {event.rsvpUrl && (
+                                      <a
+                                        href={event.rsvpUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 text-dsa-red font-medium hover:underline"
+                                      >
+                                        <UserRoundCheck className="h-4 w-4" />
+                                        RSVP Link
+                                      </a>
+                                    )}
                                   </PopoverContent>
                                 </Popover>
                               </div>
@@ -388,6 +422,7 @@ export default function EventsPageClient() {
           </div>
         </section>
       </main>
+
       <Footer />
     </div>
   );

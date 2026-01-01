@@ -100,33 +100,42 @@ export default function AboutPage() {
         <section id="mission" className="py-20 lg:py-28 relative">
           <div className="relative container mx-auto px-4">
             <div className="flex flex-col lg:flex-row gap-14 items-stretch">
-              {/* LEFT COLUMN */}
+            {/* LEFT COLUMN */}
               <div className="flex flex-col lg:w-5/12 h-full">
-                <div>
-                  <h2 className="text-4xl lg:text-5xl font-bold text-black tracking-tight mb-4">
+                <div className="rounded-2xl border-2 border-dsa-red/20 bg-gradient-to-br from-white via-red-50/30 to-white p-8 shadow-lg">
+
+                  <h2 className="text-3xl lg:text-4xl font-bold text-black tracking-tight mb-6 leading-tight">
                     Our Mission
                   </h2>
-                  <p className="text-lg leading-relaxed text-neutral-700">
-                    We exist to build bridges across difference through
-                    meaningful dialogue, collaborative service, and
-                    transformative student leadership formation.
-                  </p>
+                  <div className="space-y-4 text-base leading-relaxed text-neutral-700">
+                    <p>
+                      We exist to build bridges across difference through meaningful dialogue, collaborative service, 
+                      and transformative student leadership formation.
+                    </p>
+                    <p>
+                      At DSA, we believe that authentic connection begins with curiosity and active listening. 
+                      We create intentional spaces where students from all backgrounds can engage in thoughtful 
+                      conversations, challenge their perspectives, and discover common ground.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-md flex flex-col justify-end">
-                  {/* Ensure the paths are relative to the /public directory */}
-                  <ImageSlider
-                    images={[
-                      { url: "/dsaguyspic.jpg", alt: "Guys Pic" },
-                      { url: "/interngrouppic.jpg", alt: "Intern Pic" },
-                      { url: "/dsagrouppic.jpg", alt: "Group Pic" },
-                    ]}
-                    aspect="aspect-[6/5]"
-                    intervalMs={3500}
-                  />
+                <div className="mt-8 flex-1 rounded-2xl overflow-hidden shadow-lg relative min-h-[280px] border border-neutral-200">
+                  <div className="absolute inset-0 bg-gradient-to-br from-neutral-100 via-neutral-50 to-gray-100"></div>
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(220,38,38,0.06),transparent_60%)]"></div>
+                  
+                  <div className="relative h-full p-10 flex flex-col justify-center">
+                    <blockquote className="space-y-6">
+                      <p className="text-2xl lg:text-3xl font-bold text-neutral-800 leading-tight italic">
+                        "Creating spaces where every voice matters and every story has value."
+                      </p>
+                      <footer className="text-neutral-600 font-medium text-lg">
+                        — The DSA Community
+                      </footer>
+                    </blockquote>
+                  </div>
                 </div>
               </div>
-
               {/* RIGHT COLUMN */}
               <div className="flex-1 flex items-center">
                 <Card className="rounded-2xl border border-neutral-200/70 bg-dsa-light-gray/40 flex flex-col justify-center h-full w-full">
