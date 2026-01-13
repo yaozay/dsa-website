@@ -9,8 +9,7 @@
     "description": "Celebrated Thanksgiving with a dinner and the Fall 24 General Body Meeting.",
     "tags": ["thanksgiving", "community", "tradition"],
     "images": [
-      "/gbm25spr1.HEIC?height=200&width=400",
-      "/gbm25spr2.HEIC?height=200&width=400"
+      "/dsagbm.JPG"
     ]
   },
   {
@@ -58,7 +57,7 @@
     "location": "Main Hall",
     "description": "DSA and MSA Houston Grand Iftar celebration.",
     "tags": ["iftar", "community", "celebration"],
-    "image": "/DSAPIC1.jpg?height=200&width=400"
+    "image": "/dsaxmsa.jpeg"
   },
   {
     "id": "7",
@@ -116,8 +115,10 @@
     "description": "We ran a 2.5 mile track for Breast Cancer Awareness with Coog Runners.",
     "tags": ["service", "volunteering", "community", "charity", "collaboration"],
     "images": [
-      "/dsalogo.png?height=200&width=400",
-      "/coogrunners.png?height=200&width=400"
+      "/dsarunners4.jpeg",
+      "/dsarunners2.jpeg",
+      "/dsarunners3.jpeg",
+      "/dsarunners.jpeg"
     ]
   }
 
