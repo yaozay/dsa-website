@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
+
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X } from "lucide-react";
 
 const navigationItems = [
   { name: "About", href: "/about" },
-  { name: "Events", href: "/events" },
   { name: "Contact & Join", href: "/contact" },
 ];
 
@@ -20,156 +20,57 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "backdrop-blur bg-white/80 shadow-sm border-b border-neutral-200"
-          : "backdrop-blur-sm bg-white/60 border-b border-transparent"
-      }`}
-      role="banner"
-    >
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center group"
-          aria-label="Go to homepage"
-        >
-          <div className="relative h-12 w-auto flex items-center">
-            <Image
-              src="/dsalogo.png"
-              alt="Dialogue Student Association"
-              width={140}
-              height={140}
-              priority
-              className="transition-transform duration-300 group-hover:scale-105"
-            />
-          </div>
+    <header className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${scrolled ? "border-black/10 bg-white/95 shadow-[0_1px_18px_rgba(0,0,0,0.05)] backdrop-blur-xl" : "border-black/[0.06] bg-white/90 backdrop-blur-xl"}`}>
+      <div className="site-container flex h-[76px] items-center justify-between">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Dialogue Student Association home">
+          <span className="flex size-10 items-center justify-center rounded-full bg-[#f4efec] transition group-hover:bg-[#ede4df]">
+            <Image src="/dsa-logo.png" alt="" width={29} height={29} className="size-7 object-contain" priority />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-sm font-bold tracking-[-0.02em] text-[#181716]">Dialogue Student Association</span>
+            <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a8580]">University of Houston</span>
+          </span>
         </Link>
 
-        {/* Desktop navigation */}
-        <nav
-          className="hidden md:flex items-center gap-2"
-          aria-label="Main navigation"
-        >
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
           {navigationItems.map((item) => {
             const active = pathname === item.href;
             return (
-              <Link
-                key={item.name}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`relative px-4 py-2 text-sm font-semibold tracking-wide rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-dsa-red/40 ${
-                  active
-                    ? "text-dsa-red"
-                    : "text-neutral-700 hover:text-dsa-red"
-                }`}
-              >
+              <Link key={item.name} href={item.href} aria-current={active ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm font-medium transition ${active ? "bg-[#f4f1ee] text-dsa-red" : "text-[#4e4b48] hover:bg-[#f7f5f2] hover:text-[#171717]"}`}>
                 {item.name}
-                {active && (
-                  <span className="pointer-events-none absolute inset-x-2 -bottom-1 h-0.5 rounded-full bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red" />
-                )}
               </Link>
             );
           })}
-          <div className="pl-2 ml-2 border-l border-neutral-300/60">
-            <Button
-              asChild
-              size="sm"
-              className="rounded-xl bg-dsa-red hover:bg-dsa-red/90 shadow-sm font-semibold"
-            >
-              <Link href="/donate">Donate</Link>
-            </Button>
-          </div>
+          <Button asChild size="sm" className="ml-3 rounded-full bg-dsa-red px-5 font-semibold text-white shadow-none hover:bg-[#a90d27]">
+            <Link href="/donate">Support DSA</Link>
+          </Button>
         </nav>
 
-        {/* Mobile */}
-        <div className="md:hidden flex items-center">
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={isOpen ? "Close menu" : "Open menu"}
-                className="rounded-xl"
-              >
-                {isOpen ? (
-                  <X className="h-5 w-5" />
-                ) : (
-                  <Menu className="h-5 w-5" />
-                )}
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[320px] sm:w-[380px] p-0 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-l border-neutral-200"
-            >
-              <div className="relative h-full flex flex-col">
-                {/* Header */}
-                <div className="p-6 border-b border-neutral-200/70 bg-white/80 backdrop-blur-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold tracking-wide text-dsa-red">
-                      Dialogue Student Association
-                    </span>
-                    
-                  </div>
-                </div>
-                {/* Links */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-6">
-                  <nav
-                    className="flex flex-col gap-1"
-                    aria-label="Mobile navigation"
-                  >
-                    {navigationItems.map((item) => {
-                      const active = pathname === item.href;
-                      return (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          onClick={() => setIsOpen(false)}
-                          aria-current={active ? "page" : undefined}
-                          className={`group relative rounded-lg px-4 py-3 text-sm font-medium tracking-wide transition-colors ${
-                            active
-                              ? "bg-dsa-red/10 text-dsa-red"
-                              : "hover:bg-dsa-red/5 text-neutral-700"
-                          }`}
-                        >
-                          {item.name}
-                          {active && (
-                            <span className="absolute left-2 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-dsa-red" />
-                          )}
-                        </Link>
-                      );
-                    })}
-                  </nav>
-                  <div className="pt-2">
-                    <Button
-                      asChild
-                      className="w-full rounded-xl bg-dsa-red hover:bg-dsa-red/90 font-semibold"
-                      size="sm"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <Link href="/donate">Donate</Link>
-                    </Button>
-                  </div>
-                </div>
-                {/* Footer small text */}
-                <div className="p-4 text-center text-[11px] text-neutral-500 border-t border-neutral-200/70">
-                  © {new Date().getFullYear()} DSA – All rights reserved
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild className="md:hidden">
+            <Button variant="ghost" size="icon" className="rounded-full" aria-label="Open menu"><Menu className="size-5" /></Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[88vw] max-w-sm border-l-black/10 bg-[#f8f6f3] p-0">
+            <div className="flex h-full flex-col px-7 pb-8 pt-24">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#99928c]">Navigate</p>
+              <nav className="mt-8 flex flex-col" aria-label="Mobile navigation">
+                <Link href="/" onClick={() => setIsOpen(false)} className="border-b border-black/10 py-5 text-2xl font-semibold tracking-[-0.03em]">Home</Link>
+                {navigationItems.map((item) => (
+                  <Link key={item.name} href={item.href} onClick={() => setIsOpen(false)} className="border-b border-black/10 py-5 text-2xl font-semibold tracking-[-0.03em]">{item.name}</Link>
+                ))}
+              </nav>
+              <Button asChild className="mt-8 rounded-full bg-dsa-red py-6 font-semibold"><Link href="/donate" onClick={() => setIsOpen(false)}>Support DSA</Link></Button>
+              <p className="mt-auto text-sm leading-6 text-[#827c76]">Building bridges through dialogue at the University of Houston.</p>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );

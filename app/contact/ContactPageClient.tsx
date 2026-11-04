@@ -146,18 +146,14 @@ export default function ContactPageClient() {
   return (
     <div className="min-h-screen bg-background">
       <main>
-        {/* Hero Section (modern white variant with radial gradient bursts) */}
-        <section className="relative overflow-hidden bg-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.18),transparent_70%)] before:z-0">
-          <div className="relative z-10 container mx-auto px-4 pt-24 lg:pt-32 pb-20">
-            <div className="max-w-5xl">
-              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
-                  <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                    "Let’s Keep the
-                  </span>
-                  <br />
-                  Conversation Going"
-            </h1>
-              <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
+        <section className="page-hero">
+          <div className="site-container relative z-10 py-20 sm:py-28 lg:py-32">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Contact & join</p>
+              <h1 className="mt-7 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#171717] sm:text-6xl lg:text-7xl">
+                Let’s keep the conversation going.
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625e59] sm:text-xl">
                 Ready to connect, collaborate, or learn more? Reach out—whether
                 you're a prospective member, campus partner, or just curious
                 about what we do.
@@ -167,12 +163,12 @@ export default function ContactPageClient() {
         </section>
 
         {/* Contact Form and Info */}
-        <section id="contact-form" className="py-16 lg:py-24">
-          <div className="container mx-auto px-4">
+        <section id="contact-form" className="bg-white py-20 lg:py-28">
+          <div className="site-container">
             <div className="grid gap-12 lg:grid-cols-2">
               {/* Contact Form */}
               <div>
-                <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                <Card className="h-full rounded-3xl border border-black/[0.08] bg-white shadow-[0_16px_50px_rgba(30,20,20,0.06)]">
                   <CardHeader>
                     <CardTitle className="text-2xl text-black">
                       Send us an email
@@ -277,7 +273,7 @@ export default function ContactPageClient() {
                               Joining DSA as a member
                             </SelectItem>
                             <SelectItem value="volunteer">
-                              Volunteering for events
+                              Community service opportunities
                             </SelectItem>
                             <SelectItem value="partner">
                               Partnership/Sponsorship opportunities
@@ -320,9 +316,9 @@ export default function ContactPageClient() {
                         tabIndex={-1}
                         autoComplete="off"
                       />
-                      <Button
+                    <Button
                         type="submit"
-                        className="w-full bg-dsa-red hover:bg-dsa-red/90"
+                        className="w-full rounded-full bg-dsa-red hover:bg-[#a90d27]"
                         disabled={formStatus === "loading"}
                       >
                         {formStatus === "loading"
@@ -337,14 +333,14 @@ export default function ContactPageClient() {
               {/* Right column: Become a Member + FAQ aligned */}
               <div className="flex flex-col h-full space-y-12">
                 {/* Become a Member */}
-                <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                <Card className="h-full rounded-3xl border border-black/[0.08] bg-[#f7f5f2] shadow-none">
                   <CardHeader>
                     <CardTitle className="text-2xl text-black">
                       Become a Member
                     </CardTitle>
                     <CardDescription>
-                      Stay updated on events, opportunities, and more by joining
-                      our GroupMe and following us online.
+                      Stay connected with DSA opportunities and community updates
+                      by joining our GroupMe and following us online.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -383,9 +379,7 @@ export default function ContactPageClient() {
                   </CardContent>
                 </Card>
 
-                {/* FAQ */}
-                {/* FAQ */}
-                <Card className="border-2 h-full bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                <Card className="h-full rounded-3xl border border-black/[0.08] bg-[#f7f5f2] shadow-none">
                   <CardHeader>
                     <CardTitle className="text-2xl text-black">
                       FAQ
@@ -406,8 +400,8 @@ export default function ContactPageClient() {
                           a: "Not at all! Just bring your interest.",
                         },
                         {
-                          q: "📅 How often are meetings?",
-                          a: "2 events and 2 tabling events per month, generally :)",
+                          q: "📅 How can I stay informed?",
+                          a: "Join our GroupMe and follow DSA online for current updates.",
                         },
                       ].map((faq, index) => (
                         <div

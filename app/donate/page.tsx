@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Mail, Heart } from "lucide-react";
 import Link from "next/link";
@@ -18,18 +17,14 @@ export default function DonatePage() {
   return (
     <div className="min-h-screen bg-background">
       <main>
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.18),transparent_70%)] before:z-0">
-          <div className="relative z-10 container mx-auto px-4 pt-24 lg:pt-32 pb-20">
-            <div className="max-w-5xl">
-              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
-                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  "Support
-                </span>
-                <br />
-                Our Mission"
+        <section className="page-hero">
+          <div className="site-container relative z-10 py-20 sm:py-28 lg:py-32">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Support DSA</p>
+              <h1 className="mt-7 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#171717] sm:text-6xl lg:text-7xl">
+                Invest in a more connected community.
               </h1>
-              <p className="mt-6 text-base lg:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625e59] sm:text-xl">
                 Your generosity sustains student-led dialogue, inclusive
                 leadership development, and service projects that build trust
                 across our campus community.
@@ -37,7 +32,7 @@ export default function DonatePage() {
               <div className="mt-10 flex flex-wrap gap-4 items-center">
                 <Button
                   asChild
-                  className="rounded-xl bg-dsa-red hover:bg-dsa-red/90"
+                  className="h-12 rounded-full bg-dsa-red px-7 font-semibold hover:bg-[#a90d27]"
                 >
                   <Link href="#donate-now">Donate Now</Link>
                 </Button>
@@ -47,12 +42,12 @@ export default function DonatePage() {
         </section>
 
         {/* Donation Options Section */}
-        <section id="donate-now" className="py-20 bg-dsa-light-gray lg:py-28">
-          <div className="container mx-auto px-4">
+        <section id="donate-now" className="bg-dsa-light-gray py-20 lg:py-28">
+          <div className="site-container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
               
               {/* GoFundMe Card */}
-              <div className="border-2 h-full bg-white rounded-3xl p-10 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+              <div className="h-full rounded-3xl border border-black/[0.08] bg-white p-10 text-center shadow-[0_16px_50px_rgba(30,20,20,0.06)]">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
                   <Heart className="h-10 w-10 text-dsa-red" />
                 </div>
@@ -73,7 +68,7 @@ export default function DonatePage() {
                 <div className="mt-8">
                   <Button
                     asChild
-                    className="rounded-xl bg-dsa-red hover:bg-dsa-red/90 text-white font-semibold"
+                    className="rounded-full bg-dsa-red px-6 text-white font-semibold hover:bg-[#a90d27]"
                   >
                     <Link href={gofundmeLink} target="_blank">
                       Donate on GoFundMe
@@ -83,7 +78,7 @@ export default function DonatePage() {
               </div>
 
               {/* Additional Donation Methods Card */}
-              <div className="border-2 h-full bg-white rounded-3xl p-10 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+              <div className="h-full rounded-3xl border border-black/[0.08] bg-white p-10 text-center shadow-[0_16px_50px_rgba(30,20,20,0.06)]">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
                   <Mail className="h-10 w-10 text-dsa-red" />
                 </div>
@@ -107,7 +102,7 @@ export default function DonatePage() {
                   <Button
                     asChild
                     variant="outline"
-                    className="rounded-xl"
+                    className="rounded-full"
                   >
                     <Link href="/contact">
                       Contact Us

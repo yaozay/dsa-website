@@ -2,8 +2,6 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const schema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
@@ -15,6 +13,18 @@ const schema = z.object({
 
 export async function POST(req: Request) {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+    const contactFrom = process.env.CONTACT_FROM;
+    const contactTo = process.env.CONTACT_TO;
+
+    if (!apiKey || !contactFrom || !contactTo) {
+      console.error("Contact form email settings are not configured.");
+      return NextResponse.json(
+        { error: "Contact form is temporarily unavailable" },
+        { status: 503 }
+      );
+    }
+
     const json = await req.json();
     const parsed = schema.safeParse(json);
     if (!parsed.success) {
@@ -28,9 +38,10 @@ export async function POST(req: Request) {
     // honeypot
     if (website && website.trim()) return NextResponse.json({ ok: true });
 
+    const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM!,
-      to: process.env.CONTACT_TO!,
+      from: contactFrom,
+      to: contactTo,
       replyTo: email,
       subject: `DSA Contact: ${subject} — from ${name}`,
       text:

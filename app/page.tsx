@@ -1,201 +1,122 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { AnnouncementBanner } from "@/components/announcement-banner";
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
-import {
-  MessageCircle,
-  Heart,
-  Users,
-  UserPlus,
-  Handshake,
-  ArrowRight,
-  Star,
-  Quote,
-  Sparkles,
-  Globe,
-  Target,
-} from "lucide-react";
-import Link from "next/link";
-import eventsData from "@/data/events.json";
-import { useState, useEffect } from "react";
-import { ImageSlider } from "@/components/ImageSlider";
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  HeartHandshake,
+  MessageCircleMore,
+  Network,
+  Quote,
+} from "lucide-react";
 
-const stats = [
-  { number: "150+", label: "Active Members" },
-  { number: "10+", label: "Events This Year" },
-  { number: "1+", label: "Years at UH" },
-  { number: "500+", label: "People Reached" },
-];
+import { Footer } from "@/components/footer";
+import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import { Button } from "@/components/ui/button";
 
 const pillars = [
   {
-    icon: MessageCircle,
+    icon: MessageCircleMore,
+    number: "01",
     title: "Dialogue",
     description:
-      "Foster meaningful conversations across diverse perspectives and build understanding through respectful discourse.",
+      "We create welcoming spaces for thoughtful conversations across different backgrounds, beliefs, and perspectives.",
   },
   {
-    icon: Heart,
+    icon: HeartHandshake,
+    number: "02",
     title: "Service",
     description:
-      "Make a positive impact in our community through volunteer work and collaborative service projects.",
+      "We turn conversation into action through student-led service and meaningful engagement with our wider community.",
   },
   {
-    icon: Users,
+    icon: Network,
+    number: "03",
     title: "Collaboration",
     description:
-      "Collaborate with other student organizations and community groups to amplify our impact and reach.",
-  },
-];
-
-const getInvolvedOptions = [
-  {
-    icon: UserPlus,
-    title: "Join the Club",
-    description:
-      "Become a member and participate in all our activities and events.",
-    cta: "Learn More",
-    href: "/contact",
-  },
-  {
-    icon: Heart,
-    title: "Volunteer",
-    description:
-      "Help with events and community service projects as your schedule allows.",
-    cta: "Get Started",
-    href: "/contact",
-  },
-  {
-    icon: Handshake,
-    title: "Partner/Sponsor",
-    description:
-      "Support our mission through partnerships or sponsorship opportunities.",
-    cta: "Contact Us",
-    href: "/contact",
+      "We work alongside campus organizations and community partners to build relationships with lasting impact.",
   },
 ];
 
 const testimonials = [
   {
     quote:
-      "DSA is a joy to be a part of. I love the opportunity I get to converse with people from different backgrounds. Hearing their stories, purposes, and dreams inspire me to strive to be the best version of myself.",
+      "DSA is a joy to be a part of. Hearing people’s stories, purposes, and dreams inspires me to strive to be the best version of myself.",
     author: "Sameeha O.",
     role: "Junior",
-    rating: 5,
   },
   {
     quote:
-      "Being part of DSA has been a great experience. It has allowed me to meet new people from different backgrounds, have meaningful conversations and exchange new ideas. It has also given me opportunity to get out of my comfort zone while learning from others and growing as a person.",
+      "Being part of DSA has allowed me to meet people from different backgrounds, exchange new ideas, and grow outside my comfort zone.",
     author: "Mildred J.",
     role: "Junior",
-    rating: 5,
   },
   {
     quote:
-      "DSA is such a wonderful organization to be a part of. I found them at their first tabling event, at the library, and I have been here ever since. I feel like I can authentically be me and I don't have to hide who I am because they respect everyone equally and genuinely regardless of who you are.",
+      "I feel like I can authentically be myself. DSA respects everyone genuinely, regardless of who they are.",
     author: "Trinity D.",
     role: "Junior",
-    rating: 5,
   },
 ];
 
-// Removed typing effect component per request; using static hero heading now.
+const campuses = [
+  { src: "/ut-austin-logo.png", alt: "UT Austin" },
+  { src: "/ut-dallas-logo.png", alt: "UT Dallas" },
+  { src: "/nau-logo.png", alt: "North American University" },
+  { src: "/tamu-logo.png", alt: "Texas A&M University" },
+  { src: "/unt.png", alt: "University of North Texas" },
+  { src: "/collin2.webp", alt: "Collin College" },
+  { src: "/dallascollege.png", alt: "Dallas College" },
+  { src: "/smu.png", alt: "Southern Methodist University" },
+];
 
 export default function HomePage() {
-  const [isVisible, setIsVisible] = useState(false);
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const upcomingEvents = eventsData.slice(0, 3);
-
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBanner />
-
-      <main className="relative">
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-red-50/30">
-          <div className="container mx-auto px-4 py-12 lg:py-20 relative">
-            <div className="grid gap-16 lg:grid-cols-2 lg:gap-20 items-center">
-              {/* LEFT: text column */}
-              <div
-                className={`relative z-10 space-y-3 transition-all duration-1000 ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
-              >
-                <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-left">
-                  <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                    "Connections begin
-                  </span>
-                  <br />
-                  with Conversations"
-                </h1>
-
-                <p className="text-lg text-muted-foreground leading-relaxed lg:text-xl max-w-prose">
-                  We're a student-led community hosting conversations, service
-                  projects, and collaborations that is open to everyone.
-                </p>
-
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="bg-dsa-red hover:bg-dsa-red/90 shadow-lg hover:shadow-xl transition-all duration-300 group"
-                  >
-                    <Link href="/contact">
-                      Join Us
-                      <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="border-2 hover:border-dsa-red hover:text-dsa-red transition-all duration-300"
-                  >
-                    <Link href="/events">View Events</Link>
-                  </Button>
-                </div>
+      <main>
+        <section className="relative overflow-hidden border-b border-black/5 bg-[#f7f5f2]">
+          <div className="absolute inset-y-0 right-0 hidden w-[46%] bg-[#efe9e5] lg:block" />
+          <div className="site-container relative grid min-h-[760px] items-center gap-14 py-20 lg:grid-cols-[0.93fr_1.07fr] lg:py-24">
+            <div className="relative z-10 max-w-2xl">
+              <p className="eyebrow">Dialogue Student Association · UH</p>
+              <h1 className="mt-7 text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-[#171717] sm:text-6xl lg:text-[5.6rem]">
+                Connections begin with conversation.
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-[#5e5b57] sm:text-xl">
+                A student-led community at the University of Houston bringing
+                people together through dialogue, service, and collaboration.
+              </p>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-12 rounded-full bg-dsa-red px-7 font-semibold text-white shadow-none hover:bg-[#a90d27]"
+                >
+                  <Link href="/contact">
+                    Join the community <ArrowRight className="ml-1 size-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="h-12 rounded-full border-black/15 bg-transparent px-7 font-semibold hover:bg-white"
+                >
+                  <Link href="/about">Learn about DSA</Link>
+                </Button>
               </div>
+            </div>
 
-              {/* RIGHT: slider */}
-              <div
-                className={`relative z-0 transition-all duration-1000 delay-300 ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
-              >
-                <div className="relative">
-                  {/* Decorative rotated plate behind the card */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-dsa-red to-dsa-red/80 rounded-3xl transform rotate-6 opacity-20 -z-10"></div>
-
-                  <div className="relative bg-white p-2 rounded-3xl shadow-2xl">
-                    <ImageSlider
-                      images={[
-                        {
-                          url: "/dsagbm.JPG",
-                          alt: "DSA members engaging in dialogue",
-                        },
-                        { url: "/dsaxumr.jpeg", alt: "Collaboration on Project Downtown" },
-                        { url: "/DSAPIC3.jpg", alt: "DSA members having fun" },
-                        { url: "/DSAPIC5.jpg", alt: "DSA is the best!" },
-                      ]}
-                      className="aspect-[6/5]"
-                    />
+            <div className="relative lg:pl-8">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_24px_70px_rgba(30,20,20,0.12)] sm:aspect-[5/4] lg:aspect-[4/5]">
+                <PhotoPlaceholder label="Hero community photo" />
+              </div>
+              <div className="absolute -bottom-7 -left-2 hidden rounded-2xl border border-black/5 bg-white p-5 shadow-[0_18px_50px_rgba(30,20,20,0.12)] sm:block lg:-left-5">
+                <div className="flex items-center gap-4">
+                  <div className="flex size-11 items-center justify-center rounded-full bg-red-50 text-dsa-red">
+                    <MessageCircleMore className="size-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-[#171717]">Open to every student</p>
+                    <p className="mt-0.5 text-xs text-[#77736f]">Every voice adds value.</p>
                   </div>
                 </div>
               </div>
@@ -203,313 +124,150 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Enhanced Stats Section */}
-        <section className="py-24 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10"></div>
-
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dsa-red/10 border border-dsa-red/20 text-dsa-red text-sm font-medium mb-6">
-                <Target className="w-4 h-4" />
-                <span>Our Impact</span>
-              </div>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-6 tracking-tight">
-                Our Impact in{" "}
-                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  Numbers
-                </span>
-              </h2>
-              <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Building connections that matter!
-              </p>
+        <section className="border-b border-black/5 bg-white">
+          <div className="site-container grid gap-8 py-10 sm:grid-cols-3 sm:divide-x sm:divide-black/10">
+            <div className="sm:px-8 sm:first:pl-0">
+              <p className="text-3xl font-semibold tracking-[-0.04em] text-[#171717]">150+</p>
+              <p className="mt-1 text-sm text-[#706c68]">Active members</p>
             </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-              {stats.map((stat, index) => (
-                <div key={index} className="group">
-                  <Card className="text-center border-0 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-2 bg-white/80 backdrop-blur-sm">
-                    <CardContent className="p-6 lg:p-8">
-                      <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-dsa-red to-red-400 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        {index === 0 && (
-                          <Users className="w-8 h-8 text-white" />
-                        )}
-                        {index === 1 && (
-                          <Target className="w-8 h-8 text-white" />
-                        )}
-                        {index === 2 && (
-                          <Globe className="w-8 h-8 text-white" />
-                        )}
-                        {index === 3 && (
-                          <Heart className="w-8 h-8 text-white" />
-                        )}
-                      </div>
-                      <div className="text-3xl lg:text-4xl font-bold text-dsa-red mb-2 group-hover:scale-105 transition-transform duration-300">
-                        {stat.number}
-                      </div>
-                      <div className="text-slate-600 font-medium text-sm lg:text-base">
-                        {stat.label}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
+            <div className="sm:px-8">
+              <p className="text-3xl font-semibold tracking-[-0.04em] text-[#171717]">8</p>
+              <p className="mt-1 text-sm text-[#706c68]">Campuses in the growing network</p>
+            </div>
+            <div className="sm:px-8">
+              <p className="text-3xl font-semibold tracking-[-0.04em] text-[#171717]">1</p>
+              <p className="mt-1 text-sm text-[#706c68]">Shared mission to build understanding</p>
             </div>
           </div>
         </section>
 
-        {/* Enhanced Mission Section */}
-        <section className="py-20 lg:py-28 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50/50 to-white -z-10"></div>
-
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dsa-red/10 border border-dsa-red/20 text-dsa-red text-sm font-medium mb-6">
-                <Target className="w-4 h-4" />
-                <span>Our Foundation</span>
+        <section className="bg-white py-24 sm:py-32">
+          <div className="site-container">
+            <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+              <div>
+                <p className="eyebrow">Our foundation</p>
+                <h2 className="mt-5 max-w-md text-4xl font-semibold leading-tight tracking-[-0.045em] text-[#171717] sm:text-5xl">
+                  Three principles guide everything we do.
+                </h2>
               </div>
-
-              <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-                Built on Three{" "}
-                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  Core Pillars
-                </span>
-              </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                We believe in the power of meaningful dialogue, community
-                service, and collaborations to create lasting positive
-                change in our world.
+              <p className="max-w-2xl text-lg leading-8 text-[#625f5b] lg:pt-10">
+                DSA is built around a simple idea: when students have the space
+                to listen with curiosity and act with purpose, stronger campus
+                communities follow.
               </p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-3 lg:gap-12">
-              {pillars.map((pillar, index) => {
+            <div className="mt-16 grid border-y border-black/10 lg:grid-cols-3 lg:divide-x lg:divide-black/10">
+              {pillars.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
-                  <Card
+                  <article
                     key={pillar.title}
-                    className="group text-center border-0 shadow-lg hover:shadow-2xl transition-all duration-700 hover:-translate-y-3 bg-white/80 backdrop-blur-sm overflow-hidden relative"
+                    className="border-b border-black/10 py-10 last:border-b-0 lg:border-b-0 lg:px-9 lg:first:pl-0 lg:last:pr-0"
                   >
-                    {/* Gradient overlay on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-dsa-red/0 via-dsa-red/0 to-dsa-red/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                    <CardHeader className="pb-4 relative z-10">
-                      <div className="mx-auto mb-6 relative">
-                        <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-dsa-red to-red-400 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg">
-                          <Icon className="h-10 w-10 text-white" />
-                        </div>
-                        {/* Floating ring */}
-                        <div className="absolute inset-0 rounded-3xl border-2 border-dsa-red/20 scale-125 opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700"></div>
-                      </div>
-                      <CardTitle className="text-2xl text-slate-800 mb-3 group-hover:text-dsa-red transition-colors duration-300">
-                        {pillar.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="relative z-10">
-                      <CardDescription className="text-base leading-relaxed text-slate-600 group-hover:text-slate-700 transition-colors duration-300">
-                        {pillar.description}
-                      </CardDescription>
-
-                      {/* Hover indicator */}
-                      <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div className="w-12 h-0.5 bg-gradient-to-r from-dsa-red to-red-400 mx-auto rounded-full"></div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                    <div className="flex items-center justify-between">
+                      <Icon className="size-6 text-dsa-red" strokeWidth={1.7} />
+                      <span className="text-xs font-semibold tracking-[0.16em] text-[#aaa39d]">
+                        {pillar.number}
+                      </span>
+                    </div>
+                    <h3 className="mt-10 text-2xl font-semibold tracking-[-0.03em] text-[#171717]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-4 leading-7 text-[#6b6763]">{pillar.description}</p>
+                  </article>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Partner Universities Section */}
-        <section className="py-16 lg:py-24 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50/40 to-white -z-10" />
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12 lg:mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dsa-red/10 border border-dsa-red/20 text-dsa-red text-sm font-medium mb-6">
-                <Target className="w-4 h-4" />
-                <span>Growing Presence</span>
+        <section className="bg-[#1d1c1b] py-24 text-white sm:py-32">
+          <div className="site-container grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-24">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-3xl">
+                <PhotoPlaceholder label="Community feature" />
               </div>
-              <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4">
-                DSA at Other{" "}
-                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  Universities
-                </span>
-              </h2>
-              <p className="text-slate-600 max-w-2xl mx-auto text-base lg:text-lg leading-relaxed">
-                Expanding dialogue and service beyond our home campus.
-              </p>
+              <div className="relative aspect-square overflow-hidden rounded-3xl">
+                <PhotoPlaceholder label="Service photo" />
+              </div>
+              <div className="relative aspect-square overflow-hidden rounded-3xl">
+                <PhotoPlaceholder label="Student life photo" />
+              </div>
             </div>
+            <div>
+              <p className="eyebrow text-red-300">Student experience</p>
+              <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
+                Community is built in the moments between us.
+              </h2>
+              <p className="mt-7 text-lg leading-8 text-white/65">
+                DSA gives students room to meet beyond their usual circles,
+                practice genuine curiosity, and build friendships rooted in
+                mutual respect.
+              </p>
+              <Link href="/about" className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/30 underline-offset-8 transition hover:decoration-white">
+                Learn more about DSA <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-10 md:gap-12 items-center">
-              {[
-                { src: "/ut-austin-logo.png", alt: "UT Austin" },
-                { src: "/ut-dallas-logo.png", alt: "UT Dallas" },
-                { src: "/nau-logo.png", alt: "North American University" },
-                // Filename uses underscore in /public, adjust path accordingly
-                { src: "/tamu-logo.png", alt: "Texas A&M University" },
-                { src: "/unt.png", alt: "University of North Texas" },
-                { src: "/collin2.webp", alt: "Collin College" },
-                { src: "/dallascollege.png", alt: "Dallas College" },
-                { src: "/smu.png", alt: "Southern Methodist University" },
-              ].map((logo) => (
-                <div
-                  key={logo.src}
-                  className="relative group flex items-center justify-center"
-                >
-                  <Image
-                    src={logo.src}
-                    alt={logo.alt}
-                    width={250}
-                    height={150}
-                    loading="lazy"
-                  />
+        <section className="bg-[#f7f5f2] py-24 sm:py-32">
+          <div className="site-container">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Student voices</p>
+              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#171717] sm:text-5xl">
+                What belonging feels like.
+              </h2>
+            </div>
+            <div className="mt-14 grid gap-5 lg:grid-cols-3">
+              {testimonials.map((testimonial) => (
+                <figure key={testimonial.author} className="flex min-h-80 flex-col rounded-3xl border border-black/[0.07] bg-white p-8 shadow-[0_12px_40px_rgba(30,20,20,0.05)]">
+                  <Quote className="size-7 text-dsa-red" strokeWidth={1.5} />
+                  <blockquote className="mt-7 flex-1 text-lg leading-8 text-[#403d39]">“{testimonial.quote}”</blockquote>
+                  <figcaption className="mt-8 border-t border-black/10 pt-5">
+                    <p className="font-semibold text-[#171717]">{testimonial.author}</p>
+                    <p className="mt-1 text-sm text-[#807b76]">{testimonial.role}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-20 sm:py-24">
+          <div className="site-container">
+            <div className="flex flex-col gap-5 border-b border-black/10 pb-10 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="eyebrow">A growing network</p>
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-[#171717] sm:text-4xl">Dialogue beyond one campus.</h2>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-[#77726d]">Student communities carrying the spirit of dialogue and service across Texas and beyond.</p>
+            </div>
+            <div className="mt-12 grid grid-cols-2 items-center gap-x-10 gap-y-12 sm:grid-cols-4 lg:grid-cols-8">
+              {campuses.map((campus) => (
+                <div key={campus.src} className="flex h-16 items-center justify-center grayscale transition duration-300 hover:grayscale-0">
+                  <Image src={campus.src} alt={campus.alt} width={140} height={70} className="max-h-14 w-auto object-contain" />
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Enhanced Testimonials */}
-        <section className="py-20 lg:py-28 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
-          {/* Background Elements */}
-          <div className="absolute inset-0">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-dsa-red/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium mb-6 backdrop-blur-sm">
-                <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                <span>Student Voices</span>
-              </div>
-
-              <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-                Stories from Our{" "}
-                <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">
-                  Community
-                </span>
-              </h2>
-              <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-                Hear from students who have found their voice and purpose
-                through DSA.
-              </p>
+        <section className="bg-dsa-red py-20 text-white sm:py-24">
+          <div className="site-container flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/65">Your voice belongs here</p>
+              <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">Start a conversation that matters.</h2>
+              <p className="mt-5 text-lg leading-8 text-white/75">Join DSA, volunteer, or partner with us to help build a more connected campus.</p>
             </div>
-
-            <div className="grid gap-8 md:grid-cols-3 lg:gap-10">
-              {testimonials.map((testimonial, index) => (
-                <Card
-                  key={index}
-                  className="group border-0 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-all duration-700 hover:-translate-y-3 hover:shadow-2xl hover:shadow-dsa-red/10 overflow-hidden relative"
-                >
-                  {/* Gradient border effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-dsa-red/50 via-transparent to-blue-500/50 p-[1px] rounded-lg">
-                    <div className="w-full h-full bg-slate-800/90 rounded-lg"></div>
-                  </div>
-
-                  <CardContent className="p-8 relative z-10">
-                    <div className="mb-6">
-                      {/* Enhanced quote icon */}
-                      <div className="w-12 h-12 bg-gradient-to-r from-dsa-red to-red-400 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                        <Quote className="h-6 w-6 text-white" />
-                      </div>
-                      <blockquote className="text-base leading-relaxed text-slate-200 mb-6 font-light italic">
-                        "{testimonial.quote}"
-                      </blockquote>
-                    </div>
-
-                    <div className="flex items-center gap-2 mb-6">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-5 h-5 fill-yellow-400 text-yellow-400 group-hover:scale-110 transition-transform duration-300"
-                          style={{ transitionDelay: `${i * 100}ms` }}
-                        />
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 bg-gradient-to-r from-dsa-red to-red-400 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                        <span className="text-white font-bold text-lg">
-                          {testimonial.author.charAt(0)}
-                        </span>
-                      </div>
-                      <div>
-                        <cite className="text-white font-semibold not-italic block">
-                          {testimonial.author}
-                        </cite>
-                        <span className="text-slate-400 text-sm">
-                          {testimonial.role}
-                        </span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Get Involved / CTA Section */}
-        <section className="py-24 lg:py-32 relative overflow-hidden bg-white">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-[-10%] left-[5%] w-[40rem] h-[40rem] bg-gradient-to-br from-dsa-red/20 via-red-400/10 to-transparent rounded-full blur-3xl"></div>
-            <div className="absolute bottom-[-15%] right-[0%] w-[46rem] h-[46rem] bg-gradient-to-tr from-red-500/20 via-dsa-red/10 to-transparent rounded-full blur-3xl"></div>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(200,16,46,0.10),transparent_60%)]" />
-          </div>
-          <div className="container mx-auto px-4 text-center relative z-10">
-            <div className="max-w-4xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dsa-red/10 border border-dsa-red/20 text-dsa-red text-sm font-medium mb-8 backdrop-blur-sm">
-                <Sparkles className="w-4 h-4" />
-                <span>Join Our Movement</span>
-              </div>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight tracking-tight">
-                Ready to Make a <span className="bg-gradient-to-r from-dsa-red via-red-500 to-dsa-red bg-clip-text text-transparent">Difference?</span>
-              </h2>
-              <p className="text-xl text-slate-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-                Whether you want to join our community, volunteer for causes you
-                care about, or support our mission through partnerships, there's
-                a place for you here.
-              </p>
-              <div className="grid gap-6 md:grid-cols-3 mb-12">
-                {getInvolvedOptions.map((option) => {
-                  const Icon = option.icon;
-                  return (
-                    <Card
-                      key={option.title}
-                      className="bg-white/70 text-slate-800 border border-white/60 backdrop-blur-sm hover:bg-white/90 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl group"
-                    >
-                      <CardContent className="p-8 text-center">
-                        <div className="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-dsa-red/15 to-red-500/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                          <Icon className="w-8 h-8 text-dsa-red" />
-                        </div>
-                        <h3 className="text-xl font-bold mb-3 text-slate-800 group-hover:text-dsa-red transition-colors">
-                          {option.title}
-                        </h3>
-                        <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                          {option.description}
-                        </p>
-                        <Button
-                          asChild
-                          variant="outline"
-                          className="border-dsa-red/30 text-dsa-red hover:bg-dsa-red hover:text-white font-semibold"
-                        >
-                          <Link href={option.href}>{option.cta}</Link>
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-              
-            </div>
+            <Button asChild size="lg" className="h-12 shrink-0 rounded-full bg-white px-7 font-semibold text-dsa-red hover:bg-white/90">
+              <Link href="/contact">Get involved <ArrowRight className="ml-1 size-4" /></Link>
+            </Button>
           </div>
         </section>
       </main>
-
       <Footer />
-
     </div>
   );
 }
