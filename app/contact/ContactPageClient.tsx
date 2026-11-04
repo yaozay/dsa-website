@@ -147,13 +147,13 @@ export default function ContactPageClient() {
     <div className="min-h-screen bg-background">
       <main>
         <section className="page-hero">
-          <div className="site-container relative z-10 py-20 sm:py-28 lg:py-32">
+          <div className="site-container py-20 sm:py-24 lg:py-28">
             <div className="max-w-3xl">
               <p className="eyebrow">Contact & join</p>
-              <h1 className="mt-7 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#171717] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 max-w-2xl font-serif text-5xl leading-[1.04] tracking-[-0.035em] text-[#28231f] sm:text-6xl">
                 Let’s keep the conversation going.
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625e59] sm:text-xl">
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-[#625b55] sm:text-xl">
                 Ready to connect, collaborate, or learn more? Reach out—whether
                 you're a prospective member, campus partner, or just curious
                 about what we do.
@@ -168,7 +168,7 @@ export default function ContactPageClient() {
             <div className="grid gap-12 lg:grid-cols-2">
               {/* Contact Form */}
               <div>
-                <Card className="h-full rounded-3xl border border-black/[0.08] bg-white shadow-[0_16px_50px_rgba(30,20,20,0.06)]">
+                <Card className="h-full rounded-lg border border-black/10 bg-white shadow-none">
                   <CardHeader>
                     <CardTitle className="text-2xl text-black">
                       Send us an email
@@ -318,7 +318,7 @@ export default function ContactPageClient() {
                       />
                     <Button
                         type="submit"
-                        className="w-full rounded-full bg-dsa-red hover:bg-[#a90d27]"
+                        className="w-full rounded-md bg-dsa-red hover:bg-[#a20d29]"
                         disabled={formStatus === "loading"}
                       >
                         {formStatus === "loading"
@@ -333,7 +333,7 @@ export default function ContactPageClient() {
               {/* Right column: Become a Member + FAQ aligned */}
               <div className="flex flex-col h-full space-y-12">
                 {/* Become a Member */}
-                <Card className="h-full rounded-3xl border border-black/[0.08] bg-[#f7f5f2] shadow-none">
+                <Card className="h-full rounded-lg border border-black/10 bg-[#f5eee5] shadow-none">
                   <CardHeader>
                     <CardTitle className="text-2xl text-black">
                       Become a Member
@@ -347,7 +347,7 @@ export default function ContactPageClient() {
                     <div className="space-y-6">
                       <Link
                         href={contactInfo[0].href}
-                        className="flex items-center gap-3 w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-dsa-red hover:bg-dsa-red hover:text-white transition-colors"
+                        className="flex w-full items-center gap-3 border-b border-black/10 bg-white px-4 py-3 text-dsa-red transition-colors hover:bg-[#fbfaf7]"
                       >
                         <SiGroupme className="h-5 w-5" />
                         <span className="font-medium">Join our GroupMe</span>
@@ -364,7 +364,7 @@ export default function ContactPageClient() {
                               <Link
                                 key={social.name}
                                 href={social.href}
-                                className="flex items-center gap-3 w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-dsa-red hover:bg-dsa-red hover:text-white transition-colors"
+                                className="flex w-full items-center gap-3 border-b border-black/10 bg-white px-4 py-3 text-dsa-red transition-colors hover:bg-[#fbfaf7]"
                               >
                                 <Icon className="h-5 w-5" />
                                 <span className="font-medium">
@@ -379,7 +379,7 @@ export default function ContactPageClient() {
                   </CardContent>
                 </Card>
 
-                <Card className="h-full rounded-3xl border border-black/[0.08] bg-[#f7f5f2] shadow-none">
+                <Card className="h-full rounded-lg border border-black/10 bg-[#f5eee5] shadow-none">
                   <CardHeader>
                     <CardTitle className="text-2xl text-black">
                       FAQ
@@ -404,15 +404,9 @@ export default function ContactPageClient() {
                           a: "Join our GroupMe and follow DSA online for current updates.",
                         },
                       ].map((faq, index) => (
-                        <div
-                          key={index}
-                          className="group relative flex items-center w-full px-4 py-3 border rounded-lg bg-dsa-red/10 text-black hover:bg-dsa-red hover:text-white transition-colors cursor-pointer"
-                        >
-                          <span className="font-medium">{faq.q}</span>
-                          {/* Hover answer */}
-                          <div className="absolute inset-0 flex items-center justify-center text-center px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-dsa-red text-white rounded-lg">
-                            <span className="text-sm">{faq.a}</span>
-                          </div>
+                        <div key={index} className="border-b border-black/10 bg-white px-4 py-4 last:border-0">
+                          <p className="font-medium text-[#2d2925]">{faq.q}</p>
+                          <p className="mt-2 text-sm leading-6 text-[#6e6761]">{faq.a}</p>
                         </div>
                       ))}
                     </div>

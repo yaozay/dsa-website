@@ -18,13 +18,13 @@ export default function DonatePage() {
     <div className="min-h-screen bg-background">
       <main>
         <section className="page-hero">
-          <div className="site-container relative z-10 py-20 sm:py-28 lg:py-32">
+          <div className="site-container py-20 sm:py-24 lg:py-28">
             <div className="max-w-3xl">
               <p className="eyebrow">Support DSA</p>
-              <h1 className="mt-7 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#171717] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 max-w-3xl font-serif text-5xl leading-[1.04] tracking-[-0.035em] text-[#28231f] sm:text-6xl">
                 Invest in a more connected community.
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625e59] sm:text-xl">
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-[#625b55] sm:text-xl">
                 Your generosity sustains student-led dialogue, inclusive
                 leadership development, and service projects that build trust
                 across our campus community.
@@ -32,7 +32,7 @@ export default function DonatePage() {
               <div className="mt-10 flex flex-wrap gap-4 items-center">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-dsa-red px-7 font-semibold hover:bg-[#a90d27]"
+                  className="h-12 rounded-md bg-dsa-red px-6 font-semibold hover:bg-[#a20d29]"
                 >
                   <Link href="#donate-now">Donate Now</Link>
                 </Button>
@@ -47,11 +47,11 @@ export default function DonatePage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
               
               {/* GoFundMe Card */}
-              <div className="h-full rounded-3xl border border-black/[0.08] bg-white p-10 text-center shadow-[0_16px_50px_rgba(30,20,20,0.06)]">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
-                  <Heart className="h-10 w-10 text-dsa-red" />
+              <div className="h-full border border-black/10 bg-white p-8 text-left sm:p-10">
+                <div className="mb-6 flex h-12 w-12 items-center justify-center border border-dsa-red/20 text-dsa-red">
+                  <Heart className="h-6 w-6" />
                 </div>
-                <h3 className="text-3xl font-bold text-black">
+                <h3 className="font-serif text-3xl text-[#28231f]">
                   Support on GoFundMe
                 </h3>
                 <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
@@ -68,7 +68,7 @@ export default function DonatePage() {
                 <div className="mt-8">
                   <Button
                     asChild
-                    className="rounded-full bg-dsa-red px-6 text-white font-semibold hover:bg-[#a90d27]"
+                    className="rounded-md bg-dsa-red px-6 text-white font-semibold hover:bg-[#a20d29]"
                   >
                     <Link href={gofundmeLink} target="_blank">
                       Donate on GoFundMe
@@ -78,11 +78,11 @@ export default function DonatePage() {
               </div>
 
               {/* Additional Donation Methods Card */}
-              <div className="h-full rounded-3xl border border-black/[0.08] bg-white p-10 text-center shadow-[0_16px_50px_rgba(30,20,20,0.06)]">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-dsa-red/10">
-                  <Mail className="h-10 w-10 text-dsa-red" />
+              <div className="h-full border border-black/10 bg-white p-8 text-left sm:p-10">
+                <div className="mb-6 flex h-12 w-12 items-center justify-center border border-dsa-red/20 text-dsa-red">
+                  <Mail className="h-6 w-6" />
                 </div>
-                <h3 className="text-3xl font-bold text-black">
+                <h3 className="font-serif text-3xl text-[#28231f]">
                   Other Ways to Give
                 </h3>
                 <p className="mt-4 text-lg text-muted-foreground">
@@ -90,7 +90,7 @@ export default function DonatePage() {
                 </p>
 
                 <div className="mt-8 space-y-6">
-                  <div className="p-6 bg-neutral-50 rounded-2xl">
+                  <div className="border-l-2 border-dsa-red bg-[#f5eee5] p-6">
                     <p className="text-xl font-bold text-black mb-2">Coming Soon</p>
                     <p className="text-base text-muted-foreground">
                       Additional payment methods are currently being set up. Check back soon or contact us for alternative donation options.
@@ -102,7 +102,7 @@ export default function DonatePage() {
                   <Button
                     asChild
                     variant="outline"
-                    className="rounded-full"
+                    className="rounded-md"
                   >
                     <Link href="/contact">
                       Contact Us

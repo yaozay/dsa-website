@@ -5,28 +5,29 @@ import { cn } from "@/lib/utils";
 type PhotoPlaceholderProps = {
   label: string;
   className?: string;
+  tone?: "light" | "dark";
 };
 
-export function PhotoPlaceholder({ label, className }: PhotoPlaceholderProps) {
+export function PhotoPlaceholder({ label, className, tone = "light" }: PhotoPlaceholderProps) {
   return (
     <div
       className={cn(
-        "relative flex h-full w-full items-center justify-center overflow-hidden bg-[#e9e5e1]",
+        "relative flex h-full w-full items-center justify-center overflow-hidden",
+        tone === "dark" ? "bg-[#3b3632]" : "bg-[#e9e2da]",
         className
       )}
       aria-label={`${label} photo placeholder`}
       role="img"
     >
-      <div className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(255,255,255,.28)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.28)_1px,transparent_1px)] [background-size:28px_28px]" />
       <div className="relative flex flex-col items-center px-6 text-center">
-        <span className="flex size-14 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[#77706a] shadow-sm backdrop-blur">
+        <span className={cn("flex size-12 items-center justify-center rounded-full border", tone === "dark" ? "border-white/15 text-white/55" : "border-black/10 text-[#77706a]")}>
           <ImageIcon className="size-5" strokeWidth={1.6} />
         </span>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#756f69]">
+        <p className={cn("mt-4 text-xs font-semibold uppercase tracking-[0.16em]", tone === "dark" ? "text-white/65" : "text-[#756f69]")}>
           {label}
         </p>
-        <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#98918b]">
-          <Plus className="size-3" /> Add photo later
+        <span className={cn("mt-2 inline-flex items-center gap-1 text-xs", tone === "dark" ? "text-white/35" : "text-[#98918b]")}>
+          <Plus className="size-3" /> Photo coming soon
         </span>
       </div>
     </div>

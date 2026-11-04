@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Compass, HeartHandshake, Mail, MessageCircleMore, Network, Sparkles } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 
 import { Footer } from "@/components/footer";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
@@ -12,116 +12,96 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { icon: Sparkles, title: "Curiosity first", description: "We ask before we assume. Inquiry is where understanding begins." },
-  { icon: Compass, title: "Purposeful action", description: "Dialogue matters most when it inspires action rooted in empathy." },
-  { icon: HeartHandshake, title: "Radical welcome", description: "We create spaces where every student feels seen, safe, and valued." },
+  { number: "01", title: "Curiosity first", description: "We ask before we assume. Inquiry is where understanding begins." },
+  { number: "02", title: "Purposeful action", description: "Dialogue matters most when it inspires action rooted in empathy." },
+  { number: "03", title: "Radical welcome", description: "We create spaces where every student feels seen, safe, and valued." },
 ];
 
-const leadershipGroups = [
-  { icon: MessageCircleMore, title: "Executive leadership", description: "Guiding the organization’s mission, strategy, and campus presence." },
-  { icon: HeartHandshake, title: "Community & membership", description: "Supporting members and shaping a culture of genuine belonging." },
-  { icon: Network, title: "Communications & outreach", description: "Building relationships across campus and with community partners." },
+const teams = [
+  ["Executive leadership", "Mission, strategy, and campus presence"],
+  ["Community & membership", "Member support and belonging"],
+  ["Communications & outreach", "Campus and community relationships"],
 ];
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <main>
-        <section className="page-hero">
-          <div className="site-container relative z-10 py-20 sm:py-28 lg:py-32">
-            <div className="max-w-3xl">
-              <p className="eyebrow">About DSA</p>
-              <h1 className="mt-7 text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#171717] sm:text-6xl lg:text-7xl">Building bridges through dialogue.</h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625e59] sm:text-xl">We create spaces where curiosity wins over division and students lead with empathy, service, and intellectual courage.</p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild className="h-12 rounded-full bg-dsa-red px-7 font-semibold hover:bg-[#a90d27]"><Link href="/contact">Join DSA <ArrowRight className="ml-1 size-4" /></Link></Button>
-                <Button asChild variant="outline" className="h-12 rounded-full border-black/15 bg-white/40 px-7 font-semibold"><Link href="#mission">Our mission</Link></Button>
-              </div>
+        <section className="border-b border-black/10 bg-[#f5eee5]">
+          <div className="site-container grid gap-10 py-20 sm:py-24 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:py-28">
+            <p className="eyebrow lg:pt-3">About DSA</p>
+            <div>
+              <h1 className="font-serif text-5xl leading-[1.04] tracking-[-0.035em] text-[#28231f] sm:text-6xl lg:text-7xl">Building bridges through dialogue.</h1>
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625b55] sm:text-xl">We create spaces where curiosity wins over division and students lead with empathy, service, and intellectual courage.</p>
+              <Button asChild className="mt-9 h-12 rounded-md bg-dsa-red px-6 font-semibold hover:bg-[#a20d29]"><Link href="/contact">Join DSA <ArrowRight className="ml-1 size-4" /></Link></Button>
             </div>
           </div>
         </section>
 
-        <section id="mission" className="bg-white py-24 sm:py-32">
-          <div className="site-container grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+        <section className="bg-white py-20 sm:py-24">
+          <div className="site-container grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
               <p className="eyebrow">Our mission</p>
-              <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.045em] text-[#171717] sm:text-5xl">Difference should be the beginning of connection—not the end of it.</h2>
+              <h2 className="mt-5 font-serif text-4xl leading-tight text-[#28231f] sm:text-5xl">Difference can be the beginning of connection.</h2>
             </div>
-            <div className="space-y-6 text-lg leading-8 text-[#5f5b57]">
-              <p>We exist to build bridges across difference through meaningful dialogue, collaborative service, and transformative student leadership.</p>
-              <p>At DSA, authentic connection begins with curiosity and active listening. We create intentional spaces where students from all backgrounds can engage thoughtfully, challenge their perspectives, and discover common ground.</p>
+            <div className="space-y-5 text-lg leading-8 text-[#625c56]">
+              <p>We exist to build bridges across difference through meaningful dialogue, collaborative service, and student leadership.</p>
+              <p>Authentic connection begins with curiosity and active listening. We make room for students to engage thoughtfully, challenge their perspectives, and discover common ground.</p>
             </div>
           </div>
         </section>
 
-        <section className="bg-[#f7f5f2] py-24 sm:py-32">
-          <div className="site-container grid items-stretch gap-8 lg:grid-cols-2">
-            <div className="relative min-h-[420px] overflow-hidden rounded-[2rem]">
-              <PhotoPlaceholder label="DSA story photo" />
-            </div>
-            <div className="rounded-[2rem] bg-[#1d1c1b] p-8 text-white sm:p-12 lg:p-14">
-              <p className="eyebrow text-red-300">Our story</p>
-              <h2 className="mt-6 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">A home for conversations that cross boundaries.</h2>
-              <div className="mt-7 space-y-5 leading-7 text-white/65">
-                <p>DSA was founded at the University of Houston in October 2024 to create a shared space where students across cultures, beliefs, languages, and interests could meet one another with openness.</p>
-                <p>What began as an idea has grown into a community centered on belonging, thoughtful exchange, service, and collaboration across campus.</p>
-                <p>Our vision is simple: every Cougar should have a place where their story is welcomed and their perspective can help someone else see the world differently.</p>
+        <section className="bg-[#2b2724] py-20 text-white sm:py-24">
+          <div className="site-container grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+            <div className="aspect-[4/3] overflow-hidden border border-white/15"><PhotoPlaceholder label="DSA story photo" tone="dark" /></div>
+            <div>
+              <p className="eyebrow text-[#e7a6b0]">Our story</p>
+              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">A shared space for a diverse campus.</h2>
+              <div className="mt-6 space-y-4 leading-7 text-white/65">
+                <p>DSA was founded at the University of Houston in October 2024 to create a place where students across cultures, beliefs, languages, and interests could meet with openness.</p>
+                <p>What began as an idea has grown into a community centered on belonging, thoughtful exchange, service, and collaboration.</p>
+                <p>Our vision is simple: every Cougar should have a place where their story is welcomed and their perspective can help someone else see differently.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="leadership" className="bg-white py-24 sm:py-32">
-          <div className="site-container">
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-              <div>
-                <p className="eyebrow">Leadership</p>
-                <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#171717] sm:text-5xl">A new chapter is taking shape.</h2>
-              </div>
-              <p className="max-w-2xl text-lg leading-8 text-[#67625e]">Our leadership roster is currently being updated for the new term. Meet the functional teams that keep DSA moving forward; individual officer profiles will return once the transition is complete.</p>
+        <section className="bg-[#fbfaf7] py-20 sm:py-24">
+          <div className="site-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <p className="eyebrow">Leadership</p>
+              <h2 className="mt-5 font-serif text-4xl leading-tight text-[#28231f]">A new chapter is taking shape.</h2>
+              <p className="mt-5 leading-7 text-[#6b645e]">The individual officer roster is being updated for the new term. In the meantime, these functional teams continue DSA’s work.</p>
             </div>
-
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
-              {leadershipGroups.map((group) => {
-                const Icon = group.icon;
-                return (
-                  <article key={group.title} className="rounded-3xl border border-black/[0.08] bg-[#faf9f7] p-8">
-                    <div className="flex size-12 items-center justify-center rounded-2xl bg-white text-dsa-red shadow-[0_8px_25px_rgba(30,20,20,0.06)]"><Icon className="size-5" strokeWidth={1.7} /></div>
-                    <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.18em] text-dsa-red">Roster update in progress</p>
-                    <h3 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[#171717]">{group.title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-[#706b66]">{group.description}</p>
-                  </article>
-                );
-              })}
-            </div>
-
-            <div className="mt-8 flex flex-col gap-5 rounded-3xl border border-dsa-red/15 bg-red-50/60 p-7 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="font-semibold text-[#171717]">Need to reach the organization?</p>
-                <p className="mt-1 text-sm text-[#6c6661]">Contact DSA directly while the leadership transition is underway.</p>
+            <div className="border-y border-black/10">
+              {teams.map(([title, description]) => (
+                <div key={title} className="grid gap-2 border-b border-black/10 py-6 last:border-0 sm:grid-cols-[1fr_1.2fr] sm:items-center">
+                  <h3 className="font-semibold text-[#2d2925]">{title}</h3>
+                  <p className="text-sm text-[#736c66]">{description}</p>
+                </div>
+              ))}
+              <div className="flex flex-col gap-4 border-t border-black/10 py-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-[#655f59]">Questions during the transition?</p>
+                <Link href="mailto:uhdsaclub@gmail.com" className="inline-flex items-center gap-2 text-sm font-semibold text-dsa-red"><Mail className="size-4" /> Email DSA</Link>
               </div>
-              <Button asChild variant="outline" className="rounded-full border-dsa-red/25 bg-white text-dsa-red hover:bg-white"><Link href="mailto:uhdsaclub@gmail.com"><Mail className="mr-1 size-4" /> Email DSA</Link></Button>
             </div>
           </div>
         </section>
 
-        <section className="bg-[#f7f5f2] py-24 sm:py-28">
+        <section className="bg-white py-20 sm:py-24">
           <div className="site-container">
             <div className="max-w-2xl">
               <p className="eyebrow">What grounds us</p>
-              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#171717] sm:text-5xl">Values that make meaningful dialogue possible.</h2>
+              <h2 className="mt-5 font-serif text-4xl leading-tight text-[#28231f]">Values that make dialogue possible.</h2>
             </div>
-            <div className="mt-14 grid gap-5 md:grid-cols-3">
-              {values.map((value) => {
-                const Icon = value.icon;
-                return (
-                  <article key={value.title} className="rounded-3xl bg-white p-8 shadow-[0_12px_40px_rgba(30,20,20,0.045)]">
-                    <Icon className="size-6 text-dsa-red" strokeWidth={1.7} />
-                    <h3 className="mt-8 text-xl font-semibold text-[#171717]">{value.title}</h3>
-                    <p className="mt-3 leading-7 text-[#6d6863]">{value.description}</p>
-                  </article>
-                );
-              })}
+            <div className="mt-12 divide-y divide-black/10 border-y border-black/10">
+              {values.map((value) => (
+                <article key={value.title} className="grid gap-3 py-7 sm:grid-cols-[5rem_0.7fr_1.3fr] sm:items-center">
+                  <span className="text-xs font-bold tracking-[0.16em] text-dsa-red">{value.number}</span>
+                  <h3 className="text-lg font-semibold text-[#2d2925]">{value.title}</h3>
+                  <p className="text-sm leading-6 text-[#6e6761]">{value.description}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
