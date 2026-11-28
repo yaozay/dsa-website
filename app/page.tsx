@@ -44,7 +44,7 @@ export default function HomePage() {
             <div className="max-w-3xl">
               <p className="eyebrow">University of Houston</p>
               <h1 className="mt-6 font-serif text-5xl leading-[1.04] tracking-[-0.035em] text-[#28231f] sm:text-6xl lg:text-7xl">
-                A welcoming place for thoughtful conversation.
+                A welcoming place for thoughtful and beautiful conversation.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-[#625b55] sm:text-xl">
                 Dialogue Student Association brings students together across
