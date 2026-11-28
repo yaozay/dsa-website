@@ -70,8 +70,12 @@ export default function AboutPage() {
           <div className="site-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
               <p className="eyebrow">Leadership</p>
-              <h2 className="mt-5 font-serif text-4xl leading-tight text-[#28231f]">A new chapter is taking shape.</h2>
-              <p className="mt-5 leading-7 text-[#6b645e]">The individual officer roster is being updated for the new term. In the meantime, these functional teams continue DSA’s work.</p>
+              <h2 className="mt-5 font-serif text-4xl leading-tight text-[#28231f]">Officers</h2>
+              <article className="mt-6 border-l-2 border-dsa-red bg-white px-5 py-4">
+                <h3 className="text-lg font-semibold text-[#2d2925]">Abdulazim Yalcin</h3>
+                <p className="mt-1 font-semibold text-dsa-red">President</p>
+                <p className="mt-1 text-sm leading-6 text-[#655f59]">Junior · Industrial Engineering</p>
+              </article>
             </div>
             <div className="border-y border-black/10">
               {teams.map(([title, description]) => (
